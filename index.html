@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassTrack Pro — Student Attendance & Fee Management</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+            dark: {
+              base: '#080c14',
+              surface: '#0f172a',
+              card: '#141e33',
+              border: 'rgba(255, 255, 255, 0.08)',
+              hover: 'rgba(255, 255, 255, 0.04)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #25334d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+
+    /* Sticky columns in attendance register */
+    .sticky-col-1 {
+      position: sticky;
+      left: 0;
+      z-index: 20;
+    }
+    .sticky-col-2 {
+      position: sticky;
+      left: 64px;
+      z-index: 20;
+    }
+    .sticky-shadow {
+      box-shadow: 6px 0 12px -2px rgba(0, 0, 0, 0.6);
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .sticky-header-col-1 {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 40;
+    }
+    .sticky-header-col-2 {
+      position: sticky;
+      top: 0;
+      left: 64px;
+      z-index: 40;
+    }
+
+    /* Print styles for export / physical register output */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .sticky-col-1, .sticky-col-2, .sticky-header {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      table, th, td {
+        border: 1px solid #ddd !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#080c14] text-slate-100 font-sans min-h-screen antialiased selection:bg-brand-500 selection:text-white flex flex-col">
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <header class="no-print sticky top-0 z-50 bg-[#0c1220]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Left: Branding & Tagline -->
+        <div class="flex items-center space-x-3.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 ring-1 ring-white/20">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h1 class="text-xl sm:text-2xl font-display font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-slate-300">
+                ClassTrack <span class="text-indigo-400">Pro</span>
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 tracking-wide uppercase">
+                RTDB v10
+              </span>
+            </div>
+            <p class="hidden sm:block text-xs text-slate-400 font-medium">Student Attendance & Fee Management System</p>
+          </div>
+        </div>
+
+        <!-- Center: Month & Year Selector -->
+        <div class="flex items-center bg-[#141e33] border border-white/[0.08] rounded-xl px-2 py-1.5 shadow-inner">
+          <button id="btn-prev-month" title="Previous Month" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          
+          <div class="relative mx-1">
+            <button id="btn-month-display" class="flex items-center space-x-2 px-2.5 py-1 rounded-lg text-sm font-semibold text-white hover:bg-white/5 transition-colors">
+              <span id="active-month-text">September 2026</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <input type="month" id="month-picker-input" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+          </div>
+
+          <button id="btn-next-month" title="Next Month" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <button id="btn-today" title="Jump to Current Month" class="hidden md:inline-flex ml-1.5 px-2 py-1 text-[11px] font-medium text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 rounded-lg transition-colors">
+            Today
+          </button>
+        </div>
+
+        <!-- Right: Status, Firebase Config & User Profile -->
+        <div class="flex items-center space-x-3">
+          
+          <!-- Real-time Sync Indicator Badge -->
+          <div id="sync-status-badge" class="hidden sm:flex items-center space-x-2 px-2.5 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="sync-status-text">Cloud Sync</span>
+          </div>
+
+          <!-- Firebase Config / Settings Button -->
+          <button id="btn-open-config" title="Firebase Settings / Status" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 border border-white/[0.08] transition-colors relative">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+
+          <!-- User Section (Unauthenticated / Authenticated) -->
+          <div id="auth-section">
+            <!-- Rendered dynamically -->
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs Bar -->
+    <div class="border-t border-white/[0.06] bg-[#090e1a]/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex space-x-2 sm:space-x-4 py-2">
+          <button id="tab-btn-students" class="tab-btn active flex items-center space-x-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150 bg-brand-600/20 text-indigo-300 border border-brand-500/30 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>Registration & Fees</span>
+            <span id="tab-student-badge" class="ml-1.5 px-1.5 py-0.5 text-[11px] rounded-md bg-indigo-500/20 text-indigo-300 font-mono">0</span>
+          </button>
+
+          <button id="tab-btn-attendance" class="tab-btn flex items-center space-x-2.5 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] border border-transparent">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+            <span>Attendance Register (Grid)</span>
+            <span id="tab-attendance-status-badge" class="hidden sm:inline-flex ml-1.5 px-1.5 py-0.5 text-[11px] rounded-md bg-emerald-500/20 text-emerald-400 font-mono">30 Days</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- UNAUTHENTICATED HERO SCREEN (Shown when logged out) -->
+    <section id="unauth-view" class="hidden py-12 sm:py-20 flex flex-col items-center text-center">
+      <div class="max-w-3xl mx-auto">
+        
+        <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-indigo-300 border border-brand-500/20 mb-6">
+          <span class="flex h-2 w-2 rounded-full bg-indigo-400 animate-ping"></span>
+          <span>Firebase Realtime Database & Google Identity Protected</span>
+        </div>
+
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white mb-6">
+          Effortless Student Attendance &amp; <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400">Fee Management</span>
+        </h2>
+
+        <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+          The physical attendance register reimagined as a lightning-fast digital grid. Real-time multi-device cloud synchronization, automated fee status tracking, and instant monthly reporting.
+        </p>
+
+        <!-- Auth Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <button id="btn-google-login" class="w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-6 py-3.5 rounded-xl text-base font-semibold bg-white text-slate-900 hover:bg-slate-100 transition-all duration-200 shadow-xl shadow-white/10 hover:scale-[1.02] active:scale-[0.98]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Sign in with Google</span>
+          </button>
+
+          <button id="btn-demo-mode" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl text-base font-semibold bg-[#141e33] hover:bg-[#1a2742] text-indigo-300 border border-indigo-500/30 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]">
+            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Try Interactive Demo Mode</span>
+          </button>
+        </div>
+
+        <!-- Features Showcase Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          
+          <div class="p-6 rounded-2xl bg-[#0f172a]/70 border border-white/[0.08] backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Physical Register Grid</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Exact school/coaching register layout with freeze-pane sticky student names and 31 clickable day cells for instant attendance marking.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0f172a]/70 border border-white/[0.08] backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Automated Monthly Fees</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Dynamic fee tracking per month. Mark Paid or Pending with a single click, record payment dates, and review complete transaction history.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0f172a]/70 border border-white/[0.08] backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Real-Time Cloud Sync</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Powered by Firebase RTDB. Multiple tabs, phones, and computers stay synced live with zero page refreshes and offline resilience.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED APP VIEW -->
+    <div id="auth-view" class="space-y-6">
+
+      <!-- ==================== TAB 1: REGISTRATION & FEE MANAGEMENT ==================== -->
+      <section id="tab-content-students" class="space-y-6">
+        
+        <!-- Summary Stats Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#0f172a] border border-white/[0.08] relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Students</span>
+              <div class="p-2 rounded-xl bg-indigo-500/10 text-indigo-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 flex items-baseline space-x-2">
+              <span id="stat-total-students" class="text-2xl sm:text-3xl font-display font-extrabold text-white">0</span>
+              <span class="text-xs text-slate-400">active</span>
+            </div>
+            <div class="mt-2 text-xs text-slate-400">Enrolled in institute</div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#0f172a] border border-white/[0.08] relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Fees Collected</span>
+              <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 flex items-baseline space-x-2">
+              <span id="stat-fees-collected" class="text-2xl sm:text-3xl font-display font-extrabold text-emerald-400">₹0</span>
+              <span id="stat-paid-count" class="text-xs text-emerald-400/80">(0 paid)</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-xs text-slate-400">
+              <span id="stat-active-month-label-1">For active month</span>
+              <span id="stat-collection-rate" class="font-mono text-emerald-400">0%</span>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#0f172a] border border-white/[0.08] relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Fees Pending</span>
+              <div class="p-2 rounded-xl bg-rose-500/10 text-rose-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 flex items-baseline space-x-2">
+              <span id="stat-fees-pending" class="text-2xl sm:text-3xl font-display font-extrabold text-rose-400">₹0</span>
+              <span id="stat-pending-count" class="text-xs text-rose-400/80">(0 pending)</span>
+            </div>
+            <div class="mt-2 text-xs text-slate-400">Awaiting collection</div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#0f172a] border border-white/[0.08] relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Avg Attendance</span>
+              <div class="p-2 rounded-xl bg-cyan-500/10 text-cyan-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 flex items-baseline space-x-2">
+              <span id="stat-avg-attendance" class="text-2xl sm:text-3xl font-display font-extrabold text-cyan-400">0%</span>
+            </div>
+            <div class="mt-2 text-xs text-slate-400">Overall class presence</div>
+          </div>
+
+        </div>
+
+        <!-- Student Action Bar (Add, Search, Filters, Export) -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-2xl bg-[#0f172a] border border-white/[0.08]">
+          
+          <!-- Left: Add Student & Batch Sample Action -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btn-add-student" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              <span>+ Add New Student</span>
+            </button>
+
+            <button id="btn-seed-sample" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/[0.08] transition-colors">
+              <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+              <span>Load Sample Data</span>
+            </button>
+          </div>
+
+          <!-- Right: Search Bar & Fee Filters & CSV Export -->
+          <div class="flex flex-wrap items-center gap-3">
+            
+            <!-- Search Input -->
+            <div class="relative flex-1 sm:w-64">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </span>
+              <input type="text" id="search-student-input" placeholder="Search by name or phone..." class="w-full pl-9 pr-8 py-2 text-sm bg-[#141e33] text-white placeholder-slate-400 rounded-xl border border-white/[0.08] focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors" />
+              <button id="btn-clear-search" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-white">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <!-- Fee Status Filter Pill Buttons -->
+            <div class="flex items-center bg-[#141e33] p-1 rounded-xl border border-white/[0.08]">
+              <button data-filter="all" class="filter-btn active px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-brand-600/30 text-indigo-300 transition-colors">All</button>
+              <button data-filter="Paid" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-colors">Paid</button>
+              <button data-filter="Pending" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-colors">Pending</button>
+            </div>
+
+            <!-- Export CSV Button -->
+            <button id="btn-export-students-csv" title="Export Student Fee Register to CSV" class="p-2 rounded-xl text-slate-300 hover:text-white bg-[#141e33] hover:bg-[#1a2742] border border-white/[0.08] transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Students Register Table Card -->
+        <div class="rounded-2xl bg-[#0f172a] border border-white/[0.08] overflow-hidden shadow-xl shadow-black/20">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/[0.08] bg-[#141e33]/60 text-slate-300 text-xs font-semibold uppercase tracking-wider">
+                  <th scope="col" class="py-3.5 px-4 w-16 text-center">S.No</th>
+                  <th scope="col" class="py-3.5 px-4">Student Name</th>
+                  <th scope="col" class="py-3.5 px-4">Date of Joining</th>
+                  <th scope="col" class="py-3.5 px-4">Contact / Tel</th>
+                  <th scope="col" class="py-3.5 px-4">Current Month Fee Status</th>
+                  <th scope="col" class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body" class="divide-y divide-white/[0.04] text-sm">
+                <!-- Dynamic Rows Inserted Here -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State Container -->
+          <div id="students-empty-state" class="hidden py-16 px-4 text-center">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-[#141e33] text-indigo-400 border border-white/[0.08] flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-1">No Students Found</h3>
+            <p id="empty-state-subtitle" class="text-sm text-slate-400 max-w-sm mx-auto mb-6">
+              Get started by adding your first student to track attendance and fee status.
+            </p>
+            <button id="btn-empty-add-student" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-500 text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              <span>Add First Student</span>
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 2: ATTENDANCE REGISTER GRID ==================== -->
+      <section id="tab-content-attendance" class="hidden space-y-4">
+        
+        <!-- Attendance Control Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-2xl bg-[#0f172a] border border-white/[0.08]">
+          
+          <!-- Left: Month Info & Legend -->
+          <div class="flex flex-wrap items-center gap-4">
+            <div>
+              <h2 class="text-lg font-display font-bold text-white flex items-center space-x-2">
+                <span id="attendance-month-heading">September 2026</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-mono font-normal">Physical Grid Mode</span>
+              </h2>
+              <p class="text-xs text-slate-400">Click any day cell to cycle: <strong class="text-slate-300">P &rarr; A &rarr; L &rarr; Empty</strong></p>
+            </div>
+
+            <!-- Legend Pills -->
+            <div class="flex items-center space-x-2 text-xs">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold font-mono">
+                P = Present
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold font-mono">
+                A = Absent
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold font-mono">
+                L = Leave
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: Batch Actions & Export -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            
+            <button id="btn-mark-today-present" class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600/30 border border-emerald-500/30 transition-all hover:scale-[1.02] active:scale-[0.98]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Mark Today All Present</span>
+            </button>
+
+            <button id="btn-export-attendance-csv" title="Export Attendance Grid to CSV" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-[#141e33] hover:bg-[#1a2742] border border-white/[0.08] transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>CSV Export</span>
+            </button>
+
+            <button id="btn-print-register" title="Print Attendance Register Sheet" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-[#141e33] hover:bg-[#1a2742] border border-white/[0.08] transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>Print</span>
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Attendance Register Grid Table -->
+        <div class="rounded-2xl bg-[#0f172a] border border-white/[0.08] overflow-hidden shadow-2xl shadow-black/40">
+          <div class="overflow-x-auto max-h-[72vh] relative" id="attendance-table-container">
+            <table class="w-full text-center border-separate border-spacing-0" id="attendance-table">
+              <thead id="attendance-table-head" class="sticky-header">
+                <!-- Dynamically Generated Day Headers -->
+              </thead>
+              <tbody id="attendance-table-body" class="divide-y divide-white/[0.04] text-xs">
+                <!-- Dynamically Generated Attendance Rows -->
+              </tbody>
+              <tfoot id="attendance-table-foot" class="sticky bottom-0 bg-[#10192e] text-slate-300 text-xs font-semibold border-t border-white/[0.1]">
+                <!-- Dynamically Generated Daily Summary Row -->
+              </tfoot>
+            </table>
+          </div>
+          
+          <div id="attendance-empty-state" class="hidden py-16 px-4 text-center">
+            <p class="text-sm text-slate-400">No students available for attendance. Add students in the Registration tab first.</p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. ADD / EDIT STUDENT MODAL -->
+  <div id="modal-student" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-white/[0.1] rounded-2xl max-w-lg w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+        <h3 id="modal-student-title" class="text-lg font-display font-bold text-white">Add New Student</h3>
+        <button id="btn-close-student-modal" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="student-form" class="mt-4 space-y-4">
+        <input type="hidden" id="student-form-id" value="">
+
+        <div class="grid grid-cols-3 gap-4">
+          <div class="col-span-1">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">S.No #</label>
+            <input type="number" id="student-sNo" required class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white font-mono text-sm focus:outline-none focus:border-brand-500" placeholder="1" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Student Full Name *</label>
+            <input type="text" id="student-name" required class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white text-sm focus:outline-none focus:border-brand-500" placeholder="e.g. Aarav Sharma" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Contact / Tel *</label>
+            <input type="tel" id="student-phone" required class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white text-sm focus:outline-none focus:border-brand-500" placeholder="+91 98765 43210" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Date of Joining *</label>
+            <input type="date" id="student-joining" required class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white text-sm focus:outline-none focus:border-brand-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Monthly Tuition / Base Fee (₹)</label>
+          <input type="number" id="student-fee-amount" class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white text-sm focus:outline-none focus:border-brand-500" placeholder="1500" value="1500" />
+        </div>
+
+        <div class="pt-4 border-t border-white/[0.08] flex items-center justify-end space-x-3">
+          <button type="button" id="btn-cancel-student-modal" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors">Cancel</button>
+          <button type="submit" id="btn-save-student" class="inline-flex items-center space-x-2 px-5 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-500 text-white transition-colors shadow-lg shadow-indigo-500/20">
+            <span id="btn-save-student-text">Save Student</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 2. FEE MANAGEMENT MODAL -->
+  <div id="modal-fee" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-white/[0.1] rounded-2xl max-w-lg w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+        <div>
+          <h3 class="text-lg font-display font-bold text-white">Fee Management</h3>
+          <p id="fee-modal-student-subtitle" class="text-xs text-indigo-400 font-medium">Aarav Sharma (#1)</p>
+        </div>
+        <button id="btn-close-fee-modal" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="fee-form" class="mt-4 space-y-4">
+        <input type="hidden" id="fee-student-id" value="">
+        
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Month</label>
+          <div class="flex items-center space-x-2">
+            <input type="month" id="fee-month-input" class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white text-sm focus:outline-none focus:border-brand-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Fee Status</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" id="fee-status-btn-paid" class="py-2.5 px-4 rounded-xl text-sm font-semibold border transition-all flex items-center justify-center space-x-2 bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Mark as Paid</span>
+            </button>
+            <button type="button" id="fee-status-btn-pending" class="py-2.5 px-4 rounded-xl text-sm font-medium border transition-all flex items-center justify-center space-x-2 bg-[#141e33] text-slate-400 border-white/[0.08]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Pending</span>
+            </button>
+          </div>
+          <input type="hidden" id="fee-status-value" value="Paid">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Fee Amount (₹)</label>
+            <input type="number" id="fee-amount" required class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white font-mono text-sm focus:outline-none focus:border-brand-500" placeholder="1500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Payment Date</label>
+            <input type="date" id="fee-paid-date" class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white text-sm focus:outline-none focus:border-brand-500" />
+          </div>
+        </div>
+
+        <!-- History Preview Accordion -->
+        <div class="pt-3 border-t border-white/[0.08]">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">Past Recorded Months</span>
+          <div id="fee-history-list" class="max-h-32 overflow-y-auto space-y-1 text-xs divide-y divide-white/[0.04]">
+            <!-- Dynamic Past Months -->
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+          <button type="button" id="btn-print-receipt" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-medium text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Print Receipt</span>
+          </button>
+
+          <div class="flex items-center space-x-2">
+            <button type="button" id="btn-cancel-fee-modal" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-lg shadow-emerald-500/20">
+              Save Fee Record
+            </button>
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 3. FIREBASE CONFIG / SETTINGS MODAL -->
+  <div id="modal-config" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-white/[0.1] rounded-2xl max-w-xl w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+        <div>
+          <h3 class="text-lg font-display font-bold text-white">Firebase RTDB &amp; Auth Configuration</h3>
+          <p class="text-xs text-slate-400">Configure your project credentials for cloud synchronization</p>
+        </div>
+        <button id="btn-close-config-modal" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        
+        <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-300 leading-relaxed">
+          <p class="font-semibold mb-1">How to connect your Firebase project:</p>
+          <ol class="list-decimal list-inside space-y-1 text-slate-300">
+            <li>Create a project at <a href="https://console.firebase.google.com" target="_blank" class="underline text-indigo-400 hover:text-indigo-300">Firebase Console</a></li>
+            <li>Enable <strong>Authentication &rarr; Google Provider</strong></li>
+            <li>Enable <strong>Realtime Database</strong> in test or user-scoped mode</li>
+            <li>Copy your <code class="font-mono bg-black/40 px-1 py-0.5 rounded">firebaseConfig</code> below or edit the placeholder in script</li>
+          </ol>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-semibold text-slate-300 mb-1">API Key (apiKey)</label>
+            <input type="text" id="cfg-apiKey" class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white font-mono text-xs focus:outline-none focus:border-brand-500" placeholder="AIzaSy..." />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-300 mb-1">Auth Domain (authDomain)</label>
+            <input type="text" id="cfg-authDomain" class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white font-mono text-xs focus:outline-none focus:border-brand-500" placeholder="my-app.firebaseapp.com" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-300 mb-1">Database URL (databaseURL) *</label>
+            <input type="text" id="cfg-databaseURL" class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white font-mono text-xs focus:outline-none focus:border-brand-500" placeholder="https://my-app-default-rtdb.firebaseio.com" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Project ID</label>
+              <input type="text" id="cfg-projectId" class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white font-mono text-xs focus:outline-none focus:border-brand-500" placeholder="my-app" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">App ID</label>
+              <input type="text" id="cfg-appId" class="w-full px-3 py-2 bg-[#141e33] border border-white/[0.08] rounded-xl text-white font-mono text-xs focus:outline-none focus:border-brand-500" placeholder="1:123456:web:..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+          <button id="btn-reset-demo-storage" class="text-xs text-rose-400 hover:text-rose-300 py-1">
+            Reset All Local Data
+          </button>
+          
+          <div class="flex items-center space-x-2">
+            <button id="btn-save-config" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white transition-colors">
+              Save &amp; Reconnect
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. DELETE CONFIRMATION MODAL -->
+  <div id="modal-delete" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-white/[0.1] rounded-2xl max-w-md w-full p-6 shadow-2xl relative text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-400 border border-rose-500/20 mx-auto flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+      </div>
+      <h3 class="text-lg font-display font-bold text-white mb-2">Delete Student?</h3>
+      <p id="delete-modal-msg" class="text-sm text-slate-300 mb-6">
+        Are you sure you want to delete this student? All historical attendance and fee records for this student will be permanently removed.
+      </p>
+      <div class="flex items-center justify-center space-x-3">
+        <button id="btn-cancel-delete" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors">Cancel</button>
+        <button id="btn-confirm-delete" class="px-5 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors shadow-lg shadow-rose-500/20">
+          Yes, Delete Student
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PRINTABLE FEE RECEIPT MODAL -->
+  <div id="modal-receipt" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl relative print-card">
+      <div class="no-print flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+        <span class="text-xs font-bold uppercase text-slate-500">Official Payment Receipt</span>
+        <button id="btn-close-receipt-modal" class="text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="receipt-content" class="space-y-4 font-sans text-sm">
+        <div class="text-center pb-3 border-b border-slate-200">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900">ClassTrack Pro Academy</h2>
+          <p class="text-xs text-slate-500">Student Fee Acknowledgment Voucher</p>
+          <div class="mt-2 inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+            FEE PAID &bull; VERIFIED
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs py-2">
+          <div><span class="text-slate-500">Receipt No:</span> <strong id="rec-number" class="font-mono text-slate-800">#CT-2026-001</strong></div>
+          <div><span class="text-slate-500">Date:</span> <strong id="rec-date" class="text-slate-800">14 Sep 2026</strong></div>
+          <div><span class="text-slate-500">Student S.No:</span> <strong id="rec-sno" class="text-slate-800">#1</strong></div>
+          <div><span class="text-slate-500">Billing Month:</span> <strong id="rec-month" class="text-slate-800">September 2026</strong></div>
+        </div>
+
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-600">Student Name:</span>
+            <strong id="rec-name" class="text-slate-900 font-semibold">Aarav Sharma</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">Contact Tel:</span>
+            <span id="rec-phone" class="font-mono text-slate-800">+91 98765 43210</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-slate-200 text-sm">
+            <span class="font-bold text-slate-800">Total Amount Received:</span>
+            <span id="rec-amount" class="font-mono font-bold text-emerald-700 text-base">₹1,500</span>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-center text-slate-500 italic">This is an automated digital receipt generated by ClassTrack Pro.</p>
+      </div>
+
+      <div class="no-print mt-6 pt-3 border-t border-slate-200 flex justify-end space-x-2">
+        <button onclick="window.print()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== FIREBASE V10+ MODULAR WEB APP ==================== -->
+  <script type="module">
+    // =========================================================================
+    // 1. LIVE FIREBASE CONFIGURATION
+    // Connected to Project: gen-lang-client-0444919395
+    // =========================================================================
+    const defaultFirebaseConfig = {
+      apiKey: "AIzaSyCEyYWfOIWH_7Y3lOGE_jM9dYiM3Ctr6Hc",
+      authDomain: "gen-lang-client-0444919395.firebaseapp.com",
+      databaseURL: "https://gen-lang-client-0444919395-default-rtdb.firebaseio.com",
+      projectId: "gen-lang-client-0444919395",
+      storageBucket: "gen-lang-client-0444919395.firebasestorage.app",
+      messagingSenderId: "298029099413",
+      appId: "1:298029099413:web:1cbbaf948d5858429cee9c"
+    };
+
+    // Attempt to load user-saved custom Firebase config from localStorage
+    let savedConfigStr = localStorage.getItem("classtrack_firebase_config");
+    let firebaseConfig = defaultFirebaseConfig;
+    if (savedConfigStr) {
+      try {
+        const parsed = JSON.parse(savedConfigStr);
+        if (parsed.databaseURL) {
+          firebaseConfig = parsed;
+        }
+      } catch (e) {
+        console.warn("Could not parse saved firebase config", e);
+      }
+    }
+
+    // Check if configuration has been supplied
+    const isConfigPlaceholder = (cfg) => {
+      return !cfg || !cfg.apiKey || cfg.apiKey.includes("YOUR_API_KEY") || !cfg.databaseURL || cfg.databaseURL.includes("YOUR_PROJECT_ID");
+    };
+
+    // =========================================================================
+    // 2. FIREBASE SDK IMPORTS (v10+ Modular via CDN)
+    // =========================================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+      getAuth, 
+      signInWithPopup, 
+      GoogleAuthProvider, 
+      signOut, 
+      onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { 
+      getDatabase, 
+      ref, 
+      set, 
+      get, 
+      update, 
+      remove, 
+      push, 
+      onValue, 
+      off 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // Application State
+    const state = {
+      currentUser: null,
+      isDemoMode: false,
+      activeYearMonth: "2026-09", // YYYY-MM
+      activeTab: "students",      // 'students' | 'attendance'
+      students: {},               // { [studentId]: studentData }
+      attendance: {},             // { [studentId]: { [day]: 'P' | 'A' | 'L' } }
+      filterStatus: "all",        // 'all' | 'Paid' | 'Pending'
+      searchQuery: "",
+      isConnected: false,
+      rtdbListeners: []
+    };
+
+    // Initialize Active Year Month to current calendar month
+    const initCurrentCalendarMonth = () => {
+      const now = new Date();
+      const yr = now.getFullYear();
+      const mo = String(now.getMonth() + 1).padStart(2, "0");
+      state.activeYearMonth = `${yr}-${mo}`;
+    };
+    initCurrentCalendarMonth();
+
+    // Firebase instances
+    let app = null;
+    let auth = null;
+    let database = null;
+    let googleProvider = null;
+
+    // Toast Manager
+    function showToast(message, type = "info", duration = 3500) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto flex items-center space-x-2.5 px-4 py-3 rounded-xl text-xs font-medium border shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 max-w-sm`;
+
+      let icon = "";
+      if (type === "success") {
+        toast.className += " bg-[#0c1d1a] text-emerald-300 border-emerald-500/30";
+        icon = `<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+      } else if (type === "error") {
+        toast.className += " bg-[#261016] text-rose-300 border-rose-500/30";
+        icon = `<svg class="w-4 h-4 text-rose-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`;
+      } else if (type === "warning") {
+        toast.className += " bg-[#261c0c] text-amber-300 border-amber-500/30";
+        icon = `<svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+      } else {
+        toast.className += " bg-[#121c33] text-indigo-300 border-indigo-500/30";
+        icon = `<svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      }
+
+      toast.innerHTML = `${icon}<span class="flex-1">${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, duration);
+    }
+
+    // Initialize Firebase
+    function initFirebase() {
+      if (!isConfigPlaceholder(firebaseConfig)) {
+        try {
+          app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          database = getDatabase(app);
+          googleProvider = new GoogleAuthProvider();
+          
+          // Connection status listener (.info/connected)
+          const connectedRef = ref(database, ".info/connected");
+          onValue(connectedRef, (snap) => {
+            state.isConnected = snap.val() === true;
+            updateSyncBadge();
+          });
+
+          // Auth State Listener
+          onAuthStateChanged(auth, (user) => {
+            if (user) {
+              state.currentUser = user;
+              state.isDemoMode = false;
+              onUserAuthenticated(user.uid);
+            } else {
+              if (!state.isDemoMode) {
+                state.currentUser = null;
+                onUserLoggedOut();
+              }
+            }
+          });
+
+          return true;
+        } catch (err) {
+          console.error("Firebase init failed:", err);
+          showToast("Firebase initialization error: " + err.message, "error");
+          return false;
+        }
+      }
+      return false;
+    }
+
+    // Update Sync Badge
+    function updateSyncBadge() {
+      const badge = document.getElementById("sync-status-badge");
+      const text = document.getElementById("sync-status-text");
+      if (!badge || !text) return;
+
+      if (state.isDemoMode) {
+        badge.className = "flex items-center space-x-2 px-2.5 py-1.5 rounded-full text-xs font-medium bg-purple-500/10 text-purple-300 border border-purple-500/20";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-purple-400"></span><span>Demo Mode (Local)</span>`;
+      } else if (state.isConnected) {
+        badge.className = "flex items-center space-x-2 px-2.5 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Live RTDB Connected</span>`;
+      } else if (state.currentUser) {
+        badge.className = "flex items-center space-x-2 px-2.5 py-1.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span><span>Connecting Cloud...</span>`;
+      } else {
+        badge.className = "hidden";
+      }
+    }
+
+    // =========================================================================
+    // 3. RTDB REAL-TIME DATA LISTENERS (Scoped to users/{uid}/...)
+    // =========================================================================
+    function detachRTDBListeners() {
+      state.rtdbListeners.forEach(listener => {
+        try { off(listener); } catch(e) {}
+      });
+      state.rtdbListeners = [];
+    }
+
+    function attachRTDBListeners(uid) {
+      if (!database || state.isDemoMode) return;
+      detachRTDBListeners();
+
+      // 1. Listen to /users/{uid}/students
+      const studentsRef = ref(database, `users/${uid}/students`);
+      onValue(studentsRef, (snapshot) => {
+        state.students = snapshot.val() || {};
+        renderStudentsTable();
+        renderAttendanceRegister();
+        updateStats();
+      }, (error) => {
+        showToast("Error loading students: " + error.message, "error");
+      });
+      state.rtdbListeners.push(studentsRef);
+
+      // 2. Listen to /users/{uid}/attendance/{yearMonth}
+      attachAttendanceListener(uid, state.activeYearMonth);
+    }
+
+    function attachAttendanceListener(uid, yearMonth) {
+      if (!database || state.isDemoMode) return;
+      const attendanceRef = ref(database, `users/${uid}/attendance/${yearMonth}`);
+      onValue(attendanceRef, (snapshot) => {
+        state.attendance = snapshot.val() || {};
+        renderAttendanceRegister();
+        updateStats();
+      }, (error) => {
+        showToast("Error syncing attendance: " + error.message, "error");
+      });
+      state.rtdbListeners.push(attendanceRef);
+    }
+
+    // =========================================================================
+    // 4. AUTHENTICATION & DEMO MODE CONTROLLER
+    // =========================================================================
+    function onUserAuthenticated(uid) {
+      document.getElementById("unauth-view").classList.add("hidden");
+      document.getElementById("auth-view").classList.remove("hidden");
+      renderAuthSection();
+      updateSyncBadge();
+      attachRTDBListeners(uid);
+      showToast("Signed in as " + (state.currentUser.displayName || "User"), "success");
+    }
+
+    function onUserLoggedOut() {
+      detachRTDBListeners();
+      state.students = {};
+      state.attendance = {};
+      state.currentUser = null;
+      document.getElementById("unauth-view").classList.remove("hidden");
+      document.getElementById("auth-view").classList.add("hidden");
+      renderAuthSection();
+      updateSyncBadge();
+    }
+
+    // Google Sign-In with Popup
+    async function handleGoogleSignIn() {
+      if (isConfigPlaceholder(firebaseConfig)) {
+        showToast("Please configure your Firebase credentials or launch Demo Mode", "warning");
+        openConfigModal();
+        return;
+      }
+      try {
+        if (!auth) initFirebase();
+        const result = await signInWithPopup(auth, googleProvider);
+        state.currentUser = result.user;
+      } catch (error) {
+        console.error("Sign-in error:", error);
+        showToast("Google Sign-In failed: " + error.message, "error");
+      }
+    }
+
+    // Logout
+    async function handleSignOut() {
+      if (state.isDemoMode) {
+        state.isDemoMode = false;
+        onUserLoggedOut();
+        showToast("Exited Demo Mode", "info");
+      } else if (auth) {
+        await signOut(auth);
+        showToast("Signed out successfully", "info");
+      }
+    }
+
+    // Demo Mode Launcher (Zero Config testing)
+    function launchDemoMode() {
+      state.isDemoMode = true;
+      state.currentUser = {
+        uid: "demo_user_777",
+        displayName: "Prof. Vikram Malhotra",
+        email: "vikram@classtrack.demo",
+        photoURL: null
+      };
+
+      // Load sample or existing demo data from localStorage
+      const cached = localStorage.getItem("classtrack_demo_data");
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          state.students = parsed.students || {};
+          state.attendance = parsed.attendance?.[state.activeYearMonth] || {};
+        } catch(e) {
+          seedSampleData(false);
+        }
+      } else {
+        seedSampleData(false);
+      }
+
+      onUserAuthenticated(state.currentUser.uid);
+      showToast("Interactive Demo Mode activated!", "success");
+    }
+
+    function saveDemoState() {
+      if (!state.isDemoMode) return;
+      const demoData = {
+        students: state.students,
+        attendance: { [state.activeYearMonth]: state.attendance }
+      };
+      localStorage.setItem("classtrack_demo_data", JSON.stringify(demoData));
+    }
+
+    // Header User Profile UI
+    function renderAuthSection() {
+      const container = document.getElementById("auth-section");
+      if (!container) return;
+
+      if (!state.currentUser) {
+        container.innerHTML = `
+          <button id="btn-header-login" class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-900 hover:bg-slate-100 transition-colors shadow-sm">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Sign In</span>
+          </button>
+        `;
+        document.getElementById("btn-header-login")?.addEventListener("click", handleGoogleSignIn);
+      } else {
+        const initials = (state.currentUser.displayName || "User")
+          .split(" ")
+          .map(n => n[0])
+          .slice(0, 2)
+          .join("")
+          .toUpperCase();
+
+        const avatarMarkup = state.currentUser.photoURL
+          ? `<img src="${state.currentUser.photoURL}" alt="User Avatar" class="w-8 h-8 rounded-full border border-indigo-400/40 object-cover" />`
+          : `<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-500 text-white text-xs font-bold flex items-center justify-center border border-white/20">${initials}</div>`;
+
+        container.innerHTML = `
+          <div class="relative group">
+            <button id="btn-user-dropdown" class="flex items-center space-x-2 p-1.5 rounded-xl hover:bg-white/5 transition-colors">
+              ${avatarMarkup}
+              <div class="hidden md:block text-left">
+                <p class="text-xs font-semibold text-white leading-none">${state.currentUser.displayName || "Teacher"}</p>
+                <p class="text-[10px] text-slate-400 leading-none mt-0.5">${state.currentUser.email || ""}</p>
+              </div>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="user-menu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-[#0f172a] border border-white/[0.1] shadow-2xl py-2 z-50 text-xs">
+              <div class="px-4 py-2 border-b border-white/[0.08]">
+                <p class="font-semibold text-white">${state.currentUser.displayName || "Teacher"}</p>
+                <p class="text-slate-400 truncate">${state.currentUser.email || ""}</p>
+                <div class="mt-1.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${state.isDemoMode ? 'bg-purple-500/20 text-purple-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                    ${state.isDemoMode ? 'Demo Sandbox' : 'Firebase RTDB Sync'}
+                  </span>
+                </div>
+              </div>
+
+              <div class="py-1">
+                <button id="menu-btn-backup" class="w-full text-left px-4 py-2 hover:bg-white/5 text-slate-300 flex items-center space-x-2">
+                  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  <span>Export Backup (JSON)</span>
+                </button>
+              </div>
+
+              <div class="py-1 border-t border-white/[0.08]">
+                <button id="menu-btn-logout" class="w-full text-left px-4 py-2 hover:bg-rose-500/10 text-rose-400 flex items-center space-x-2 font-medium">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                  <span>${state.isDemoMode ? 'Exit Demo' : 'Sign Out'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Attach Dropdown toggle & actions
+        const btnDropdown = document.getElementById("btn-user-dropdown");
+        const userMenu = document.getElementById("user-menu");
+        btnDropdown?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          userMenu?.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", () => {
+          userMenu?.classList.add("hidden");
+        });
+
+        document.getElementById("menu-btn-logout")?.addEventListener("click", handleSignOut);
+        document.getElementById("menu-btn-backup")?.addEventListener("click", exportFullBackupJSON);
+      }
+    }
+
+    // =========================================================================
+    // 5. DATA OPERATIONS (Students & Fees & Attendance)
+    // =========================================================================
+
+    // Add or Update Student in RTDB
+    async function saveStudent(studentData, studentId = null) {
+      if (!state.currentUser) return;
+      const uid = state.currentUser.uid;
+
+      const existing = (studentId && state.students[studentId]) ? state.students[studentId] : {};
+
+      const record = {
+        sNo: Number(studentData.sNo) || 1,
+        name: studentData.name.trim(),
+        phone: studentData.phone.trim(),
+        dateOfJoining: studentData.dateOfJoining,
+        feeAmount: Number(studentData.feeAmount) || 1500,
+        feeStatus: studentData.feeStatus || existing.feeStatus || {},
+        createdAt: existing.createdAt || studentData.createdAt || Date.now()
+      };
+
+      if (state.isDemoMode) {
+        const id = studentId || "std_" + Date.now();
+        state.students[id] = record;
+        saveDemoState();
+        renderStudentsTable();
+        renderAttendanceRegister();
+        updateStats();
+        showToast("Student saved successfully (Demo)", "success");
+        return;
+      }
+
+      try {
+        if (!studentId) {
+          const newStudentRef = push(ref(database, `users/${uid}/students`));
+          await set(newStudentRef, record);
+        } else {
+          await update(ref(database, `users/${uid}/students/${studentId}`), record);
+        }
+        showToast("Student saved in Realtime Database", "success");
+      } catch (err) {
+        console.error("Save error:", err);
+        showToast("Failed to save student: " + err.message, "error");
+      }
+    }
+
+    // Delete Student
+    async function deleteStudent(studentId) {
+      if (!state.currentUser) return;
+      const uid = state.currentUser.uid;
+
+      if (state.isDemoMode) {
+        delete state.students[studentId];
+        if (state.attendance[studentId]) delete state.attendance[studentId];
+        saveDemoState();
+        renderStudentsTable();
+        renderAttendanceRegister();
+        updateStats();
+        showToast("Student deleted", "info");
+        return;
+      }
+
+      try {
+        await remove(ref(database, `users/${uid}/students/${studentId}`));
+        // Optionally clean up attendance for this student
+        await remove(ref(database, `users/${uid}/attendance/${state.activeYearMonth}/${studentId}`));
+        showToast("Student deleted from cloud", "info");
+      } catch (err) {
+        showToast("Delete failed: " + err.message, "error");
+      }
+    }
+
+    // Update Fee Status for a given Student and Month
+    async function updateStudentFee(studentId, yearMonth, status, amount, paidDate) {
+      if (!state.currentUser) return;
+      const uid = state.currentUser.uid;
+
+      const feeEntry = {
+        status: status, // 'Paid' | 'Pending'
+        amount: Number(amount) || 1500,
+        paidDate: status === "Paid" ? (paidDate || new Date().toISOString().split("T")[0]) : ""
+      };
+
+      if (state.isDemoMode) {
+        if (state.students[studentId]) {
+          if (!state.students[studentId].feeStatus) state.students[studentId].feeStatus = {};
+          state.students[studentId].feeStatus[yearMonth] = feeEntry;
+          saveDemoState();
+          renderStudentsTable();
+          updateStats();
+          showToast(`Fee marked ${status} for ${yearMonth}`, "success");
+        }
+        return;
+      }
+
+      try {
+        await set(ref(database, `users/${uid}/students/${studentId}/feeStatus/${yearMonth}`), feeEntry);
+        showToast(`Fee status updated to ${status}`, "success");
+      } catch (err) {
+        showToast("Fee update failed: " + err.message, "error");
+      }
+    }
+
+    // Update Day Attendance Cell
+    // users/{uid}/attendance/{yearMonth}/{studentId}/{day} = "P" | "A" | "L"
+    async function setAttendanceValue(studentId, day, value) {
+      if (!state.currentUser) return;
+      const uid = state.currentUser.uid;
+      const yearMonth = state.activeYearMonth;
+
+      // Optimistic Local Update
+      if (!state.attendance[studentId]) state.attendance[studentId] = {};
+      if (value) {
+        state.attendance[studentId][day] = value;
+      } else {
+        delete state.attendance[studentId][day];
+      }
+      renderAttendanceRegister();
+      updateStats();
+
+      if (state.isDemoMode) {
+        saveDemoState();
+        return;
+      }
+
+      try {
+        const cellRef = ref(database, `users/${uid}/attendance/${yearMonth}/${studentId}/${day}`);
+        if (value) {
+          await set(cellRef, value);
+        } else {
+          await remove(cellRef);
+        }
+      } catch (err) {
+        showToast("Attendance sync error: " + err.message, "error");
+      }
+    }
+
+    // Mark Today All Present
+    async function markTodayAllPresent() {
+      const studentIds = Object.keys(state.students);
+      if (studentIds.length === 0) {
+        showToast("No students registered yet", "warning");
+        return;
+      }
+
+      const today = new Date();
+      const currentYearMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+      
+      let targetDay;
+      if (state.activeYearMonth === currentYearMonth) {
+        targetDay = today.getDate();
+      } else {
+        targetDay = 1; // Default to 1st of that month if inspecting past/future
+      }
+
+      if (state.isDemoMode) {
+        studentIds.forEach(id => {
+          if (!state.attendance[id]) state.attendance[id] = {};
+          state.attendance[id][targetDay] = "P";
+        });
+        saveDemoState();
+        renderAttendanceRegister();
+        updateStats();
+        showToast(`Marked Day ${targetDay} as ALL PRESENT!`, "success");
+        return;
+      }
+
+      try {
+        const updates = {};
+        studentIds.forEach(id => {
+          updates[`users/${state.currentUser.uid}/attendance/${state.activeYearMonth}/${id}/${targetDay}`] = "P";
+        });
+        await update(ref(database), updates);
+        showToast(`Marked Day ${targetDay} as ALL PRESENT!`, "success");
+      } catch (err) {
+        showToast("Batch update failed: " + err.message, "error");
+      }
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING: TAB 1 (Students & Fees)
+    // =========================================================================
+    function renderStudentsTable() {
+      const tbody = document.getElementById("students-table-body");
+      const emptyState = document.getElementById("students-empty-state");
+      const countBadge = document.getElementById("tab-student-badge");
+      if (!tbody) return;
+
+      const entries = Object.entries(state.students);
+      if (countBadge) countBadge.textContent = entries.length;
+
+      // Filter and Search logic
+      const filtered = entries.filter(([id, s]) => {
+        // Status filter for active month
+        const fee = s.feeStatus?.[state.activeYearMonth] || { status: "Pending" };
+        if (state.filterStatus !== "all" && fee.status !== state.filterStatus) {
+          return false;
+        }
+        // Search query
+        if (state.searchQuery) {
+          const q = state.searchQuery.toLowerCase();
+          const matchName = (s.name || "").toLowerCase().includes(q);
+          const matchPhone = (s.phone || "").toLowerCase().includes(q);
+          const matchSNo = String(s.sNo || "").includes(q);
+          return matchName || matchPhone || matchSNo;
+        }
+        return true;
+      });
+
+      // Sort by S.No
+      filtered.sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = "";
+        emptyState?.classList.remove("hidden");
+        const emptySub = document.getElementById("empty-state-subtitle");
+        if (emptySub) {
+          if (entries.length > 0) {
+            emptySub.textContent = "No students match the current search or fee filter.";
+          } else {
+            emptySub.textContent = "Get started by adding your first student to track attendance and fee status.";
+          }
+        }
+        return;
+      }
+
+      emptyState?.classList.add("hidden");
+
+      let html = "";
+      filtered.forEach(([id, student]) => {
+        const feeRecord = student.feeStatus?.[state.activeYearMonth];
+        const isPaid = feeRecord?.status === "Paid";
+        const feeAmount = feeRecord?.amount || student.feeAmount || 1500;
+        const paidDate = feeRecord?.paidDate || "";
+
+        // Format Join Date
+        let joinedDateStr = student.dateOfJoining || "-";
+        try {
+          if (student.dateOfJoining) {
+            const parts = student.dateOfJoining.split("-");
+            if (parts.length === 3) {
+              const d = new Date(parts[0], parts[1] - 1, parts[2]);
+              joinedDateStr = d.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
+            }
+          }
+        } catch(e) {}
+
+        // Avatar Initials
+        const initials = student.name
+          ? student.name.split(" ").map(n => n[0]).slice(0, 2).join("").toUpperCase()
+          : "ST";
+
+        html += `
+          <tr class="hover:bg-white/[0.02] transition-colors group">
+            
+            <!-- S.No -->
+            <td class="py-3.5 px-4 text-center font-mono font-semibold text-slate-400">
+              #${student.sNo || "-"}
+            </td>
+
+            <!-- Student Name -->
+            <td class="py-3.5 px-4">
+              <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-900/60 to-brand-700/60 text-indigo-300 font-bold text-xs flex items-center justify-center border border-white/10 shrink-0">
+                  ${initials}
+                </div>
+                <div>
+                  <p class="font-semibold text-white group-hover:text-indigo-300 transition-colors">${escapeHtml(student.name)}</p>
+                  <p class="text-[11px] text-slate-400">ID: ${id.substring(0, 8)}...</p>
+                </div>
+              </div>
+            </td>
+
+            <!-- Date of Joining -->
+            <td class="py-3.5 px-4 text-slate-300 whitespace-nowrap">
+              <span class="inline-flex items-center space-x-1.5 text-xs text-slate-400">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>${joinedDateStr}</span>
+              </span>
+            </td>
+
+            <!-- Contact / Phone -->
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="flex items-center space-x-2">
+                <a href="tel:${escapeHtml(student.phone)}" class="font-mono text-xs text-indigo-300 hover:text-white flex items-center space-x-1">
+                  <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <span>${escapeHtml(student.phone)}</span>
+                </a>
+              </div>
+            </td>
+
+            <!-- Fee Status Pill -->
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <button data-action="toggle-fee" data-id="${id}" class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold transition-all border ${
+                isPaid 
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25' 
+                  : 'bg-rose-500/15 text-rose-300 border-rose-500/30 hover:bg-rose-500/25'
+              }">
+                <span class="w-1.5 h-1.5 rounded-full ${isPaid ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
+                <span>${isPaid ? 'Paid' : 'Pending'} &bull; ₹${feeAmount.toLocaleString()}</span>
+                ${isPaid && paidDate ? `<span class="text-[10px] opacity-75 font-mono">(${paidDate.split('-').slice(1).join('/')})</span>` : ''}
+              </button>
+            </td>
+
+            <!-- Action Buttons -->
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center space-x-1.5">
+                <button data-action="manage-fee" data-id="${id}" title="Manage Fee History" class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </button>
+                <button data-action="edit-student" data-id="${id}" title="Edit Student Info" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-300 hover:bg-white/5 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                </button>
+                <button data-action="delete-student" data-id="${id}" title="Delete Student" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+            </td>
+
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+
+      // Attach row event listeners
+      tbody.querySelectorAll("[data-action]").forEach(btn => {
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        btn.addEventListener("click", () => {
+          if (action === "toggle-fee") {
+            const currentFee = state.students[id]?.feeStatus?.[state.activeYearMonth];
+            const newStatus = currentFee?.status === "Paid" ? "Pending" : "Paid";
+            const amount = currentFee?.amount || state.students[id]?.feeAmount || 1500;
+            const today = new Date().toISOString().split("T")[0];
+            updateStudentFee(id, state.activeYearMonth, newStatus, amount, today);
+          } else if (action === "manage-fee") {
+            openFeeModal(id);
+          } else if (action === "edit-student") {
+            openStudentModal(id);
+          } else if (action === "delete-student") {
+            openDeleteModal(id);
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. UI RENDERING: TAB 2 (Interactive Physical Attendance Register Grid)
+    // =========================================================================
+    function getDaysInMonth(yearMonth) {
+      const [y, m] = yearMonth.split("-").map(Number);
+      return new Date(y, m, 0).getDate();
+    }
+
+    function getDayOfWeek(yearMonth, day) {
+      const [y, m] = yearMonth.split("-").map(Number);
+      return new Date(y, m - 1, day).getDay(); // 0 = Sun, 6 = Sat
+    }
+
+    function renderAttendanceRegister() {
+      const container = document.getElementById("attendance-table-container");
+      const savedScrollLeft = container ? container.scrollLeft : 0;
+      const savedScrollTop = container ? container.scrollTop : 0;
+
+      const thead = document.getElementById("attendance-table-head");
+      const tbody = document.getElementById("attendance-table-body");
+      const tfoot = document.getElementById("attendance-table-foot");
+      const emptyState = document.getElementById("attendance-empty-state");
+      if (!thead || !tbody) return;
+
+      const studentEntries = Object.entries(state.students);
+      studentEntries.sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
+
+      const daysCount = getDaysInMonth(state.activeYearMonth);
+      const daysOfWeekShort = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+
+      // Today's date for highlight
+      const now = new Date();
+      const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const isCurrentMonth = state.activeYearMonth === currentYearMonth;
+      const todayDay = now.getDate();
+
+      // 1. Render Table Header
+      let headHtml = `
+        <tr class="bg-[#141e33] border-b border-white/[0.08] text-slate-300 text-xs select-none">
+          <th class="sticky-header-col-1 bg-[#141e33] py-3 px-2 w-16 text-center border-r border-white/[0.06] font-mono">S.No</th>
+          <th class="sticky-header-col-2 sticky-shadow bg-[#141e33] py-3 px-3 w-48 text-left border-r border-white/[0.08] font-semibold">Student Name</th>
+      `;
+
+      for (let day = 1; day <= daysCount; day++) {
+        const dow = getDayOfWeek(state.activeYearMonth, day);
+        const isSunday = dow === 0;
+        const isToday = isCurrentMonth && day === todayDay;
+
+        headHtml += `
+          <th class="p-1 min-w-[36px] text-center border-r border-white/[0.04] ${isToday ? 'bg-indigo-500/20 text-indigo-200' : isSunday ? 'bg-rose-500/10 text-rose-300' : ''}">
+            <div class="font-mono text-xs font-bold leading-tight">${day}</div>
+            <div class="text-[9px] uppercase font-semibold text-slate-400">${daysOfWeekShort[dow]}</div>
+          </th>
+        `;
+      }
+
+      // Summary Columns Header
+      headHtml += `
+          <th class="p-2 w-12 text-center text-emerald-400 font-mono font-bold bg-[#141e33] border-l border-white/[0.08]" title="Total Presents">P</th>
+          <th class="p-2 w-12 text-center text-rose-400 font-mono font-bold bg-[#141e33]" title="Total Absents">A</th>
+          <th class="p-2 w-12 text-center text-amber-400 font-mono font-bold bg-[#141e33]" title="Total Leaves">L</th>
+          <th class="p-2 w-16 text-center text-indigo-300 font-mono font-bold bg-[#141e33]" title="Attendance Percentage">%</th>
+        </tr>
+      `;
+      thead.innerHTML = headHtml;
+
+      // 2. Render Table Body
+      if (studentEntries.length === 0) {
+        tbody.innerHTML = "";
+        if (tfoot) tfoot.innerHTML = "";
+        emptyState?.classList.remove("hidden");
+        return;
+      }
+      emptyState?.classList.add("hidden");
+
+      let bodyHtml = "";
+      const dailyPresentTotals = new Array(daysCount + 1).fill(0);
+
+      studentEntries.forEach(([studentId, student]) => {
+        const studentAttendance = state.attendance[studentId] || {};
+
+        let presentsCount = 0;
+        let absentsCount = 0;
+        let leavesCount = 0;
+
+        let rowDayCells = "";
+
+        for (let day = 1; day <= daysCount; day++) {
+          const val = studentAttendance[day] || "";
+          if (val === "P") {
+            presentsCount++;
+            dailyPresentTotals[day]++;
+          } else if (val === "A") {
+            absentsCount++;
+          } else if (val === "L") {
+            leavesCount++;
+          }
+
+          const dow = getDayOfWeek(state.activeYearMonth, day);
+          const isSunday = dow === 0;
+          const isToday = isCurrentMonth && day === todayDay;
+
+          // Styling pill based on value
+          let cellBadgeClass = "text-slate-600 bg-slate-800/30 hover:bg-slate-700/40 hover:text-slate-300";
+          let cellText = "-";
+          if (val === "P") {
+            cellBadgeClass = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shadow-sm shadow-emerald-500/20";
+            cellText = "P";
+          } else if (val === "A") {
+            cellBadgeClass = "bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold shadow-sm shadow-rose-500/20";
+            cellText = "A";
+          } else if (val === "L") {
+            cellBadgeClass = "bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold shadow-sm shadow-amber-500/20";
+            cellText = "L";
+          }
+
+          rowDayCells += `
+            <td class="p-1 border-r border-white/[0.04] text-center ${isToday ? 'bg-indigo-500/5' : isSunday ? 'bg-rose-500/[0.02]' : ''}">
+              <button 
+                data-action="cycle-day" 
+                data-id="${studentId}" 
+                data-day="${day}" 
+                data-val="${val}"
+                title="${escapeHtml(student.name)}: Day ${day} (${val || 'Unmarked'})"
+                class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs transition-all active:scale-90 select-none ${cellBadgeClass}">
+                ${cellText}
+              </button>
+            </td>
+          `;
+        }
+
+        const totalMarked = presentsCount + absentsCount + leavesCount;
+        const attendancePct = totalMarked > 0 ? Math.round((presentsCount / totalMarked) * 100) : 0;
+
+        bodyHtml += `
+          <tr class="hover:bg-white/[0.02] transition-colors group">
+            
+            <!-- Sticky S.No Column -->
+            <td class="sticky-col-1 bg-[#0f172a] group-hover:bg-[#15203b] py-2 px-2 text-center font-mono text-xs font-semibold text-slate-400 border-r border-white/[0.06]">
+              #${student.sNo || "-"}
+            </td>
+
+            <!-- Sticky Student Name Column -->
+            <td class="sticky-col-2 sticky-shadow bg-[#0f172a] group-hover:bg-[#15203b] py-2 px-3 text-left border-r border-white/[0.08] whitespace-nowrap">
+              <p class="font-semibold text-white text-xs truncate max-w-[150px]">${escapeHtml(student.name)}</p>
+            </td>
+
+            <!-- Day Cells -->
+            ${rowDayCells}
+
+            <!-- Summary Columns -->
+            <td class="p-2 text-center font-mono font-bold text-emerald-400 border-l border-white/[0.08] bg-[#0c1220]">${presentsCount}</td>
+            <td class="p-2 text-center font-mono font-bold text-rose-400 bg-[#0c1220]">${absentsCount}</td>
+            <td class="p-2 text-center font-mono font-bold text-amber-400 bg-[#0c1220]">${leavesCount}</td>
+            <td class="p-2 text-center font-mono font-bold text-xs bg-[#0c1220]">
+              <span class="px-1.5 py-0.5 rounded ${attendancePct >= 75 ? 'text-emerald-400 bg-emerald-500/10' : attendancePct >= 50 ? 'text-amber-400 bg-amber-500/10' : 'text-rose-400 bg-rose-500/10'}">
+                ${attendancePct}%
+              </span>
+            </td>
+
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = bodyHtml;
+
+      // 3. Render Daily Summary Footer Row
+      if (tfoot) {
+        let footHtml = `
+          <tr>
+            <td class="sticky-col-1 bg-[#10192e] py-2.5 px-2 text-center font-mono text-[11px] text-slate-400 border-r border-white/[0.06]">TOTAL</td>
+            <td class="sticky-col-2 sticky-shadow bg-[#10192e] py-2.5 px-3 text-left text-xs font-semibold text-slate-300 border-r border-white/[0.08]">Present Today</td>
+        `;
+
+        for (let day = 1; day <= daysCount; day++) {
+          const count = dailyPresentTotals[day];
+          footHtml += `
+            <td class="p-1 border-r border-white/[0.04] text-center font-mono text-[11px] ${count > 0 ? 'text-emerald-400 font-bold' : 'text-slate-500'}">
+              ${count || '-'}
+            </td>
+          `;
+        }
+
+        footHtml += `
+            <td colspan="4" class="p-2 text-center text-slate-400 font-mono text-[11px] bg-[#10192e] border-l border-white/[0.08]">Daily Aggregates</td>
+          </tr>
+        `;
+        tfoot.innerHTML = footHtml;
+      }
+
+      // Attach Click Listener to Day Buttons (Cycle: Empty -> P -> A -> L -> Empty)
+      tbody.querySelectorAll("[data-action='cycle-day']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const studentId = btn.dataset.id;
+          const day = Number(btn.dataset.day);
+          const currentVal = btn.dataset.val;
+
+          let nextVal = "";
+          if (!currentVal) nextVal = "P";
+          else if (currentVal === "P") nextVal = "A";
+          else if (currentVal === "A") nextVal = "L";
+          else if (currentVal === "L") nextVal = "";
+
+          setAttendanceValue(studentId, day, nextVal);
+        });
+      });
+
+      if (container) {
+        container.scrollLeft = savedScrollLeft;
+        container.scrollTop = savedScrollTop;
+      }
+    }
+
+    // =========================================================================
+    // 8. STATS & ANALYTICS CALCULATION
+    // =========================================================================
+    function updateStats() {
+      const studentEntries = Object.entries(state.students);
+      const totalStudents = studentEntries.length;
+
+      let paidCount = 0;
+      let totalFeesCollected = 0;
+      let pendingCount = 0;
+      let totalFeesPending = 0;
+
+      studentEntries.forEach(([id, student]) => {
+        const fee = student.feeStatus?.[state.activeYearMonth];
+        const defaultFee = Number(student.feeAmount) || 1500;
+        const amount = Number(fee?.amount) || defaultFee;
+
+        if (fee?.status === "Paid") {
+          paidCount++;
+          totalFeesCollected += amount;
+        } else {
+          pendingCount++;
+          totalFeesPending += amount;
+        }
+      });
+
+      // Overall Class Attendance % this month
+      let totalPresents = 0;
+      let totalMarkedEntries = 0;
+      Object.values(state.attendance).forEach(daysObj => {
+        if (daysObj) {
+          Object.values(daysObj).forEach(val => {
+            if (val === "P") {
+              totalPresents++;
+              totalMarkedEntries++;
+            } else if (val === "A" || val === "L") {
+              totalMarkedEntries++;
+            }
+          });
+        }
+      });
+      const avgAttendance = totalMarkedEntries > 0 ? Math.round((totalPresents / totalMarkedEntries) * 100) : 0;
+
+      // Update DOM
+      const statStudents = document.getElementById("stat-total-students");
+      const statCollected = document.getElementById("stat-fees-collected");
+      const statPaidCount = document.getElementById("stat-paid-count");
+      const statPending = document.getElementById("stat-fees-pending");
+      const statPendingCount = document.getElementById("stat-pending-count");
+      const statRate = document.getElementById("stat-collection-rate");
+      const statAttendance = document.getElementById("stat-avg-attendance");
+
+      if (statStudents) statStudents.textContent = totalStudents;
+      if (statCollected) statCollected.textContent = "₹" + totalFeesCollected.toLocaleString();
+      if (statPaidCount) statPaidCount.textContent = `(${paidCount} paid)`;
+      if (statPending) statPending.textContent = "₹" + totalFeesPending.toLocaleString();
+      if (statPendingCount) statPendingCount.textContent = `(${pendingCount} pending)`;
+      
+      const ratePct = totalStudents > 0 ? Math.round((paidCount / totalStudents) * 100) : 0;
+      if (statRate) statRate.textContent = `${ratePct}% collected`;
+      if (statAttendance) statAttendance.textContent = `${avgAttendance}%`;
+    }
+
+    // =========================================================================
+    // 9. MONTH & YEAR NAVIGATION
+    // =========================================================================
+    function setMonthAndYear(yearMonthStr) {
+      state.activeYearMonth = yearMonthStr;
+      
+      const [y, m] = yearMonthStr.split("-").map(Number);
+      const dateObj = new Date(y, m - 1, 1);
+      const monthFormatted = dateObj.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+      const display = document.getElementById("active-month-text");
+      if (display) display.textContent = monthFormatted;
+
+      const picker = document.getElementById("month-picker-input");
+      if (picker) picker.value = yearMonthStr;
+
+      const attendHeading = document.getElementById("attendance-month-heading");
+      if (attendHeading) attendHeading.textContent = monthFormatted;
+
+      const daysCount = getDaysInMonth(yearMonthStr);
+      const attendBadge = document.getElementById("tab-attendance-status-badge");
+      if (attendBadge) attendBadge.textContent = `${daysCount} Days`;
+
+      // Re-attach RTDB attendance listener if authenticated
+      if (state.currentUser && !state.isDemoMode && database) {
+        attachAttendanceListener(state.currentUser.uid, yearMonthStr);
+      } else if (state.isDemoMode) {
+        const cached = localStorage.getItem("classtrack_demo_data");
+        if (cached) {
+          try {
+            const parsed = JSON.parse(cached);
+            state.attendance = parsed.attendance?.[yearMonthStr] || {};
+          } catch(e) {}
+        }
+      }
+
+      renderStudentsTable();
+      renderAttendanceRegister();
+      updateStats();
+    }
+
+    function stepMonth(delta) {
+      const [y, m] = state.activeYearMonth.split("-").map(Number);
+      const date = new Date(y, m - 1 + delta, 1);
+      const newYear = date.getFullYear();
+      const newMonth = String(date.getMonth() + 1).padStart(2, "0");
+      setMonthAndYear(`${newYear}-${newMonth}`);
+    }
+
+    // =========================================================================
+    // 10. MODAL CONTROLLERS & FORM HANDLING
+    // =========================================================================
+
+    // Student Modal (Add/Edit)
+    function openStudentModal(studentId = null) {
+      const modal = document.getElementById("modal-student");
+      const title = document.getElementById("modal-student-title");
+      const form = document.getElementById("student-form");
+      const idInput = document.getElementById("student-form-id");
+      const sNoInput = document.getElementById("student-sNo");
+      const nameInput = document.getElementById("student-name");
+      const phoneInput = document.getElementById("student-phone");
+      const joinInput = document.getElementById("student-joining");
+      const feeInput = document.getElementById("student-fee-amount");
+
+      if (studentId && state.students[studentId]) {
+        const s = state.students[studentId];
+        title.textContent = "Edit Student Information";
+        idInput.value = studentId;
+        sNoInput.value = s.sNo || "";
+        nameInput.value = s.name || "";
+        phoneInput.value = s.phone || "";
+        joinInput.value = s.dateOfJoining || new Date().toISOString().split("T")[0];
+        feeInput.value = s.feeAmount || 1500;
+      } else {
+        title.textContent = "Add New Student";
+        form.reset();
+        idInput.value = "";
+        
+        // Auto-increment next S.No
+        const existingSNos = Object.values(state.students).map(s => Number(s.sNo) || 0);
+        const nextSNo = existingSNos.length > 0 ? Math.max(...existingSNos) + 1 : 1;
+        sNoInput.value = nextSNo;
+        joinInput.value = new Date().toISOString().split("T")[0];
+        feeInput.value = 1500;
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeStudentModal() {
+      document.getElementById("modal-student")?.classList.add("hidden");
+    }
+
+    // Fee Modal
+    let activeFeeStudentId = null;
+    function openFeeModal(studentId) {
+      const student = state.students[studentId];
+      if (!student) return;
+
+      activeFeeStudentId = studentId;
+      const modal = document.getElementById("modal-fee");
+      const sub = document.getElementById("fee-modal-student-subtitle");
+      const idInput = document.getElementById("fee-student-id");
+      const monthInput = document.getElementById("fee-month-input");
+      const amountInput = document.getElementById("fee-amount");
+      const dateInput = document.getElementById("fee-paid-date");
+
+      idInput.value = studentId;
+      sub.textContent = `${student.name} (S.No #${student.sNo || '-'})`;
+      monthInput.value = state.activeYearMonth;
+
+      const record = student.feeStatus?.[state.activeYearMonth];
+      const isPaid = record?.status === "Paid";
+      setFeeModalStatusUI(isPaid ? "Paid" : "Pending");
+
+      amountInput.value = record?.amount || student.feeAmount || 1500;
+      dateInput.value = record?.paidDate || new Date().toISOString().split("T")[0];
+
+      renderFeeHistoryList(student);
+      modal.classList.remove("hidden");
+    }
+
+    function setFeeModalStatusUI(status) {
+      const statusInput = document.getElementById("fee-status-value");
+      const btnPaid = document.getElementById("fee-status-btn-paid");
+      const btnPending = document.getElementById("fee-status-btn-pending");
+      statusInput.value = status;
+
+      if (status === "Paid") {
+        btnPaid.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border transition-all flex items-center justify-center space-x-2 bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-sm";
+        btnPending.className = "py-2.5 px-4 rounded-xl text-sm font-medium border transition-all flex items-center justify-center space-x-2 bg-[#141e33] text-slate-400 border-white/[0.08]";
+      } else {
+        btnPaid.className = "py-2.5 px-4 rounded-xl text-sm font-medium border transition-all flex items-center justify-center space-x-2 bg-[#141e33] text-slate-400 border-white/[0.08]";
+        btnPending.className = "py-2.5 px-4 rounded-xl text-sm font-semibold border transition-all flex items-center justify-center space-x-2 bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-sm";
+      }
+    }
+
+    function renderFeeHistoryList(student) {
+      const container = document.getElementById("fee-history-list");
+      if (!container) return;
+
+      const feeStatusObj = student.feeStatus || {};
+      const months = Object.keys(feeStatusObj).sort().reverse();
+
+      if (months.length === 0) {
+        container.innerHTML = `<p class="text-slate-500 py-1">No recorded fee history yet.</p>`;
+        return;
+      }
+
+      let html = "";
+      months.forEach(m => {
+        const item = feeStatusObj[m];
+        const isPaid = item.status === "Paid";
+        html += `
+          <div class="flex items-center justify-between py-1.5">
+            <span class="font-mono text-slate-300 font-semibold">${m}</span>
+            <div class="flex items-center space-x-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isPaid ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
+                ${item.status} &bull; ₹${(item.amount || 0).toLocaleString()}
+              </span>
+              ${item.paidDate ? `<span class="text-slate-500 text-[10px] font-mono">Paid on ${item.paidDate}</span>` : ''}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function closeFeeModal() {
+      document.getElementById("modal-fee")?.classList.add("hidden");
+    }
+
+    // Receipt Modal
+    function openReceiptModal(studentId, yearMonth) {
+      const student = state.students[studentId];
+      if (!student) return;
+
+      const fee = student.feeStatus?.[yearMonth] || { amount: student.feeAmount || 1500, paidDate: new Date().toISOString().split("T")[0] };
+
+      const [y, m] = yearMonth.split("-").map(Number);
+      const monthName = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+      document.getElementById("rec-number").textContent = `#CT-${yearMonth.replace('-', '')}-${String(student.sNo).padStart(3, '0')}`;
+      document.getElementById("rec-date").textContent = fee.paidDate || new Date().toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
+      document.getElementById("rec-sno").textContent = `#${student.sNo}`;
+      document.getElementById("rec-month").textContent = monthName;
+      document.getElementById("rec-name").textContent = student.name;
+      document.getElementById("rec-phone").textContent = student.phone;
+      document.getElementById("rec-amount").textContent = `₹${(fee.amount || 1500).toLocaleString()}`;
+
+      document.getElementById("modal-receipt")?.classList.remove("hidden");
+    }
+
+    // Delete Modal
+    let pendingDeleteStudentId = null;
+    function openDeleteModal(studentId) {
+      const student = state.students[studentId];
+      if (!student) return;
+
+      pendingDeleteStudentId = studentId;
+      const msg = document.getElementById("delete-modal-msg");
+      if (msg) msg.textContent = `Are you sure you want to delete ${student.name} (#${student.sNo})? All historical attendance and fee records will be lost.`;
+      document.getElementById("modal-delete")?.classList.remove("hidden");
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteStudentId = null;
+      document.getElementById("modal-delete")?.classList.add("hidden");
+    }
+
+    // Firebase Config Modal
+    function openConfigModal() {
+      const modal = document.getElementById("modal-config");
+      document.getElementById("cfg-apiKey").value = firebaseConfig.apiKey || "";
+      document.getElementById("cfg-authDomain").value = firebaseConfig.authDomain || "";
+      document.getElementById("cfg-databaseURL").value = firebaseConfig.databaseURL || "";
+      document.getElementById("cfg-projectId").value = firebaseConfig.projectId || "";
+      document.getElementById("cfg-appId").value = firebaseConfig.appId || "";
+      modal?.classList.remove("hidden");
+    }
+
+    function closeConfigModal() {
+      document.getElementById("modal-config")?.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 11. EXPORT & BACKUP MODULES
+    // =========================================================================
+
+    // Export Attendance to CSV
+    function exportAttendanceCSV() {
+      const studentEntries = Object.entries(state.students);
+      if (studentEntries.length === 0) {
+        showToast("No students to export", "warning");
+        return;
+      }
+      studentEntries.sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
+
+      const daysCount = getDaysInMonth(state.activeYearMonth);
+      let csv = `S.No,Student Name,Contact`;
+      for (let d = 1; d <= daysCount; d++) {
+        csv += `,Day ${d}`;
+      }
+      csv += `,Total Present,Total Absent,Total Leave,Attendance %\n`;
+
+      studentEntries.forEach(([id, s]) => {
+        const att = state.attendance[id] || {};
+        let p = 0, a = 0, l = 0;
+        let dayCols = "";
+        for (let d = 1; d <= daysCount; d++) {
+          const v = att[d] || "-";
+          if (v === "P") p++;
+          else if (v === "A") a++;
+          else if (v === "L") l++;
+          dayCols += `,${v}`;
+        }
+        const total = p + a + l;
+        const pct = total > 0 ? Math.round((p / total) * 100) : 0;
+        csv += `"${s.sNo || ''}","${(s.name || '').replace(/"/g, '""')}","${s.phone || ''}"${dayCols},${p},${a},${l},${pct}%\n`;
+      });
+
+      downloadFile(csv, `ClassTrack_Attendance_${state.activeYearMonth}.csv`, "text/csv;charset=utf-8;");
+      showToast("Attendance CSV downloaded", "success");
+    }
+
+    // Export Students & Fee Register to CSV
+    function exportStudentsCSV() {
+      const studentEntries = Object.entries(state.students);
+      if (studentEntries.length === 0) {
+        showToast("No students to export", "warning");
+        return;
+      }
+      studentEntries.sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
+
+      let csv = `S.No,Student Name,Phone,Date of Joining,Active Month,Fee Status,Amount,Payment Date\n`;
+      studentEntries.forEach(([id, s]) => {
+        const fee = s.feeStatus?.[state.activeYearMonth] || { status: "Pending", amount: s.feeAmount || 1500, paidDate: "" };
+        csv += `"${s.sNo || ''}","${(s.name || '').replace(/"/g, '""')}","${s.phone || ''}","${s.dateOfJoining || ''}","${state.activeYearMonth}","${fee.status || 'Pending'}",${fee.amount || 1500},"${fee.paidDate || ''}"\n`;
+      });
+
+      downloadFile(csv, `ClassTrack_Students_Fees_${state.activeYearMonth}.csv`, "text/csv;charset=utf-8;");
+      showToast("Students & Fees CSV downloaded", "success");
+    }
+
+    // Full JSON Backup
+    function exportFullBackupJSON() {
+      const backup = {
+        app: "ClassTrack Pro",
+        version: "2.0",
+        exportDate: new Date().toISOString(),
+        students: state.students,
+        attendance: { [state.activeYearMonth]: state.attendance }
+      };
+      const jsonStr = JSON.stringify(backup, null, 2);
+      downloadFile(jsonStr, `ClassTrack_Backup_${state.activeYearMonth}.json`, "application/json");
+      showToast("Database backup downloaded", "success");
+    }
+
+    function downloadFile(content, fileName, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Helper: HTML Escaping
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // 12. SAMPLE DATA SEEDER (Instant Demonstration)
+    // =========================================================================
+    function seedSampleData(showAlert = true) {
+      const sampleStudents = {
+        std_01: {
+          sNo: 1,
+          name: "Aarav Sharma",
+          phone: "+91 98765 43210",
+          dateOfJoining: "2026-01-10",
+          feeAmount: 1800,
+          feeStatus: {
+            [state.activeYearMonth]: { status: "Paid", amount: 1800, paidDate: `${state.activeYearMonth}-05` }
+          }
+        },
+        std_02: {
+          sNo: 2,
+          name: "Diya Patel",
+          phone: "+91 98123 45678",
+          dateOfJoining: "2026-02-15",
+          feeAmount: 1500,
+          feeStatus: {
+            [state.activeYearMonth]: { status: "Paid", amount: 1500, paidDate: `${state.activeYearMonth}-08` }
+          }
+        },
+        std_03: {
+          sNo: 3,
+          name: "Kabir Verma",
+          phone: "+91 97654 32109",
+          dateOfJoining: "2026-03-01",
+          feeAmount: 2000,
+          feeStatus: {
+            [state.activeYearMonth]: { status: "Pending", amount: 2000, paidDate: "" }
+          }
+        },
+        std_04: {
+          sNo: 4,
+          name: "Ananya Iyer",
+          phone: "+91 96543 21098",
+          dateOfJoining: "2026-04-12",
+          feeAmount: 1500,
+          feeStatus: {
+            [state.activeYearMonth]: { status: "Paid", amount: 1500, paidDate: `${state.activeYearMonth}-03` }
+          }
+        },
+        std_05: {
+          sNo: 5,
+          name: "Rohan Kulkarni",
+          phone: "+91 95432 10987",
+          dateOfJoining: "2026-05-20",
+          feeAmount: 1600,
+          feeStatus: {
+            [state.activeYearMonth]: { status: "Pending", amount: 1600, paidDate: "" }
+          }
+        },
+        std_06: {
+          sNo: 6,
+          name: "Saanvi Gupta",
+          phone: "+91 94321 09876",
+          dateOfJoining: "2026-06-05",
+          feeAmount: 1800,
+          feeStatus: {
+            [state.activeYearMonth]: { status: "Paid", amount: 1800, paidDate: `${state.activeYearMonth}-07` }
+          }
+        }
+      };
+
+      // Populate realistic sample attendance for the month
+      const sampleAttendance = {};
+      const daysInMo = getDaysInMonth(state.activeYearMonth);
+      const now = new Date();
+      const maxDay = (state.activeYearMonth === `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`) 
+        ? Math.min(now.getDate(), daysInMo) 
+        : Math.min(18, daysInMo);
+
+      Object.keys(sampleStudents).forEach((id, idx) => {
+        sampleAttendance[id] = {};
+        for (let d = 1; d <= maxDay; d++) {
+          const dow = getDayOfWeek(state.activeYearMonth, d);
+          if (dow === 0) continue; // Skip Sundays
+          const rand = Math.random();
+          if (rand > 0.15) {
+            sampleAttendance[id][d] = "P";
+          } else if (rand > 0.05) {
+            sampleAttendance[id][d] = "A";
+          } else {
+            sampleAttendance[id][d] = "L";
+          }
+        }
+      });
+
+      if (state.isDemoMode || !database) {
+        state.students = sampleStudents;
+        state.attendance = sampleAttendance;
+        saveDemoState();
+        renderStudentsTable();
+        renderAttendanceRegister();
+        updateStats();
+        if (showAlert) showToast("Loaded 6 sample students with attendance & fee records!", "success");
+      } else if (state.currentUser && database) {
+        const uid = state.currentUser.uid;
+        const updates = {};
+        Object.entries(sampleStudents).forEach(([id, s]) => {
+          updates[`users/${uid}/students/${id}`] = s;
+        });
+        updates[`users/${uid}/attendance/${state.activeYearMonth}`] = sampleAttendance;
+        update(ref(database), updates).then(() => {
+          if (showAlert) showToast("Loaded sample data into your Firebase Realtime Database!", "success");
+        }).catch(e => {
+          showToast("Failed to write sample data: " + e.message, "error");
+        });
+      }
+    }
+
+    // =========================================================================
+    // 13. DOM INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Month navigation buttons
+      document.getElementById("btn-prev-month")?.addEventListener("click", () => stepMonth(-1));
+      document.getElementById("btn-next-month")?.addEventListener("click", () => stepMonth(1));
+      document.getElementById("btn-today")?.addEventListener("click", () => {
+        initCurrentCalendarMonth();
+        setMonthAndYear(state.activeYearMonth);
+      });
+
+      const monthPicker = document.getElementById("month-picker-input");
+      monthPicker?.addEventListener("change", (e) => {
+        if (e.target.value) setMonthAndYear(e.target.value);
+      });
+
+      // Tabs switcher
+      const tabStudents = document.getElementById("tab-btn-students");
+      const tabAttendance = document.getElementById("tab-btn-attendance");
+      const contentStudents = document.getElementById("tab-content-students");
+      const contentAttendance = document.getElementById("tab-content-attendance");
+
+      tabStudents?.addEventListener("click", () => {
+        state.activeTab = "students";
+        tabStudents.className = "tab-btn active flex items-center space-x-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150 bg-brand-600/20 text-indigo-300 border border-brand-500/30 shadow-sm";
+        tabAttendance.className = "tab-btn flex items-center space-x-2.5 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] border border-transparent";
+        contentStudents?.classList.remove("hidden");
+        contentAttendance?.classList.add("hidden");
+      });
+
+      tabAttendance?.addEventListener("click", () => {
+        state.activeTab = "attendance";
+        tabAttendance.className = "tab-btn active flex items-center space-x-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150 bg-brand-600/20 text-indigo-300 border border-brand-500/30 shadow-sm";
+        tabStudents.className = "tab-btn flex items-center space-x-2.5 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] border border-transparent";
+        contentAttendance?.classList.remove("hidden");
+        contentStudents?.classList.add("hidden");
+        renderAttendanceRegister();
+      });
+
+      // Search and Filter Controls
+      const searchInput = document.getElementById("search-student-input");
+      const clearSearchBtn = document.getElementById("btn-clear-search");
+      searchInput?.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        if (state.searchQuery) {
+          clearSearchBtn?.classList.remove("hidden");
+        } else {
+          clearSearchBtn?.classList.add("hidden");
+        }
+        renderStudentsTable();
+      });
+
+      clearSearchBtn?.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        state.searchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        renderStudentsTable();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => {
+            b.className = "filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-colors";
+          });
+          btn.className = "filter-btn active px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-brand-600/30 text-indigo-300 transition-colors";
+          state.filterStatus = btn.dataset.filter;
+          renderStudentsTable();
+        });
+      });
+
+      // Student Modal Events
+      document.getElementById("btn-add-student")?.addEventListener("click", () => openStudentModal());
+      document.getElementById("btn-empty-add-student")?.addEventListener("click", () => openStudentModal());
+      document.getElementById("btn-close-student-modal")?.addEventListener("click", closeStudentModal);
+      document.getElementById("btn-cancel-student-modal")?.addEventListener("click", closeStudentModal);
+
+      document.getElementById("student-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const studentId = document.getElementById("student-form-id").value || null;
+        const studentData = {
+          sNo: document.getElementById("student-sNo").value,
+          name: document.getElementById("student-name").value,
+          phone: document.getElementById("student-phone").value,
+          dateOfJoining: document.getElementById("student-joining").value,
+          feeAmount: document.getElementById("student-fee-amount").value,
+        };
+        await saveStudent(studentData, studentId);
+        closeStudentModal();
+      });
+
+      // Fee Modal Events
+      document.getElementById("btn-close-fee-modal")?.addEventListener("click", closeFeeModal);
+      document.getElementById("btn-cancel-fee-modal")?.addEventListener("click", closeFeeModal);
+      document.getElementById("fee-status-btn-paid")?.addEventListener("click", () => setFeeModalStatusUI("Paid"));
+      document.getElementById("fee-status-btn-pending")?.addEventListener("click", () => setFeeModalStatusUI("Pending"));
+
+      document.getElementById("fee-month-input")?.addEventListener("change", (e) => {
+        if (!activeFeeStudentId) return;
+        const student = state.students[activeFeeStudentId];
+        const m = e.target.value;
+        const record = student?.feeStatus?.[m];
+        setFeeModalStatusUI(record?.status === "Paid" ? "Paid" : "Pending");
+        document.getElementById("fee-amount").value = record?.amount || student?.feeAmount || 1500;
+        document.getElementById("fee-paid-date").value = record?.paidDate || new Date().toISOString().split("T")[0];
+      });
+
+      document.getElementById("fee-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const studentId = document.getElementById("fee-student-id").value;
+        const month = document.getElementById("fee-month-input").value;
+        const status = document.getElementById("fee-status-value").value;
+        const amount = document.getElementById("fee-amount").value;
+        const paidDate = document.getElementById("fee-paid-date").value;
+
+        await updateStudentFee(studentId, month, status, amount, paidDate);
+        closeFeeModal();
+      });
+
+      document.getElementById("btn-print-receipt")?.addEventListener("click", () => {
+        const studentId = document.getElementById("fee-student-id").value;
+        const month = document.getElementById("fee-month-input").value;
+        openReceiptModal(studentId, month);
+      });
+
+      document.getElementById("btn-close-receipt-modal")?.addEventListener("click", () => {
+        document.getElementById("modal-receipt")?.classList.add("hidden");
+      });
+
+      // Delete Modal Events
+      document.getElementById("btn-close-delete")?.addEventListener("click", closeDeleteModal);
+      document.getElementById("btn-cancel-delete")?.addEventListener("click", closeDeleteModal);
+      document.getElementById("btn-confirm-delete")?.addEventListener("click", async () => {
+        if (pendingDeleteStudentId) {
+          await deleteStudent(pendingDeleteStudentId);
+          closeDeleteModal();
+        }
+      });
+
+      // Firebase Config Modal Events
+      document.getElementById("btn-open-config")?.addEventListener("click", openConfigModal);
+      document.getElementById("btn-close-config-modal")?.addEventListener("click", closeConfigModal);
+      
+      document.getElementById("btn-save-config")?.addEventListener("click", () => {
+        const newCfg = {
+          apiKey: document.getElementById("cfg-apiKey").value.trim(),
+          authDomain: document.getElementById("cfg-authDomain").value.trim(),
+          databaseURL: document.getElementById("cfg-databaseURL").value.trim(),
+          projectId: document.getElementById("cfg-projectId").value.trim(),
+          storageBucket: `${document.getElementById("cfg-projectId").value.trim()}.appspot.com`,
+          appId: document.getElementById("cfg-appId").value.trim()
+        };
+
+        if (!newCfg.apiKey || !newCfg.databaseURL) {
+          showToast("API Key and Database URL are required", "warning");
+          return;
+        }
+
+        firebaseConfig = newCfg;
+        localStorage.setItem("classtrack_firebase_config", JSON.stringify(newCfg));
+        closeConfigModal();
+        showToast("Configuration saved. Initializing Firebase...", "info");
+        
+        detachRTDBListeners();
+        const ok = initFirebase();
+        if (ok) {
+          showToast("Firebase initialized! Please Sign In with Google.", "success");
+        }
+      });
+
+      document.getElementById("btn-reset-demo-storage")?.addEventListener("click", () => {
+        if (confirm("Reset all local demo students and attendance?")) {
+          localStorage.removeItem("classtrack_demo_data");
+          state.students = {};
+          state.attendance = {};
+          renderStudentsTable();
+          renderAttendanceRegister();
+          updateStats();
+          closeConfigModal();
+          showToast("Local data reset", "info");
+        }
+      });
+
+      // Quick Actions
+      document.getElementById("btn-mark-today-present")?.addEventListener("click", markTodayAllPresent);
+      document.getElementById("btn-seed-sample")?.addEventListener("click", () => seedSampleData(true));
+      document.getElementById("btn-export-students-csv")?.addEventListener("click", exportStudentsCSV);
+      document.getElementById("btn-export-attendance-csv")?.addEventListener("click", exportAttendanceCSV);
+      document.getElementById("btn-print-register")?.addEventListener("click", () => window.print());
+
+      // Landing View Buttons
+      document.getElementById("btn-google-login")?.addEventListener("click", handleGoogleSignIn);
+      document.getElementById("btn-demo-mode")?.addEventListener("click", launchDemoMode);
+
+      // Start initial state
+      setMonthAndYear(state.activeYearMonth);
+
+      // Try initial Firebase initialization
+      const firebaseReady = initFirebase();
+      if (!firebaseReady) {
+        // If credentials are placeholder, show unauth view or let user pick demo mode
+        onUserLoggedOut();
+      }
+    });
+
+  </script>
+</body>
+</html>
