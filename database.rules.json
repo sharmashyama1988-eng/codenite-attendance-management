@@ -1,9 +1,63 @@
 {
   "rules": {
     "users": {
-      "$uid": {
-        ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid"
+      "$userId": {
+        ".read": "auth != null && (auth.token.email === 'sharmashyama1988@gmail.com' || $userId === auth.uid)",
+        ".write": "auth != null && (auth.token.email === 'sharmashyama1988@gmail.com' || $userId === auth.uid)",
+        "chats": {
+          ".read": "$userId === auth.uid",
+          ".write": "$userId === auth.uid"
+        },
+        "archived": {
+          ".read": "auth != null && (auth.token.email === 'sharmashyama1988@gmail.com' || $userId === auth.uid)",
+          ".write": "$userId === auth.uid"
+        },
+        "profile": {
+          ".read": "$userId === auth.uid",
+          ".write": "$userId === auth.uid"
+        },
+        "settings": {
+          ".read": "$userId === auth.uid",
+          ".write": "$userId === auth.uid"
+        },
+        "memories": {
+          ".read": "$userId === auth.uid",
+          ".write": "$userId === auth.uid"
+        },
+        "analytics": {
+          ".write": "$userId === auth.uid"
+        }
+      }
+    },
+    "attendance": {
+      ".read": "auth != null && auth.token.email === 'sharmashyama1988@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'sharmashyama1988@gmail.com'",
+      "$userId": {
+        ".read": "auth != null && (auth.token.email === 'sharmashyama1988@gmail.com' || $userId === auth.uid)",
+        ".write": "auth != null && (auth.token.email === 'sharmashyama1988@gmail.com' || $userId === auth.uid)"
+      }
+    },
+    "telemetry": {
+      "$userId": {
+        ".read": "auth != null && (auth.token.email === 'sharmashyama1988@gmail.com' || $userId === auth.uid)",
+        ".write": "$userId === auth.uid"
+      }
+    },
+    "payment_requests": {
+      ".read": "auth != null && auth.token.email === 'sharmashyama1988@gmail.com'",
+      ".write": "auth != null",
+      ".indexOn": [
+        "status",
+        "timestamp"
+      ]
+    },
+    "topperbasti": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "uid"
+      ],
+      "$username": {
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid) && (!newData.exists() || newData.child('uid').val() === auth.uid)"
       }
     }
   }
