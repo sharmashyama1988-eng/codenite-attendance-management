@@ -419,9 +419,9 @@
             <span class="hidden xl:inline">Install</span>
           </button>
 
-          <button id="btn-open-agent" type="button" title="Open ClassTrack Agent (Local AI)" class="hidden agent-sparkle-glow items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white ring-1 ring-white/25 active:scale-95 transition-all shrink-0">
+          <button id="btn-open-agent" type="button" title="Open Copilot Receptionist" class="hidden agent-sparkle-glow items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white ring-1 ring-white/25 active:scale-95 transition-all shrink-0">
             <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.05 2.95L23 18l-2.95 1.05L19 22l-1.05-2.95L15 18l2.95-1.05L19 14zM5 15l.75 2.25L8 18l-2.25.75L5 21l-.75-2.25L2 18l2.25-.75L5 15z"/></svg>
-            <span class="hidden lg:inline">Agent</span>
+            <span class="hidden lg:inline">Copilot</span>
           </button>
 
           <button id="btn-open-tuition" type="button" title="Tuition / Fee Slip Setup" class="hidden glass-pill w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 rounded-full flex items-center justify-center sm:space-x-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 active:scale-95 transition-all">
@@ -890,7 +890,7 @@
         <span>Attendance</span>
       </button>
 
-      <button id="dock-btn-agent" type="button" title="ClassTrack Agent (Local AI)" class="agent-sparkle-glow w-10 h-10 rounded-full text-white flex items-center justify-center ring-1 ring-white/30 active:scale-90 transition-all shrink-0">
+      <button id="dock-btn-agent" type="button" title="Copilot Receptionist" class="agent-sparkle-glow w-10 h-10 rounded-full text-white flex items-center justify-center ring-1 ring-white/30 active:scale-90 transition-all shrink-0">
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.05 2.95L23 18l-2.95 1.05L19 22l-1.05-2.95L15 18l2.95-1.05L19 14z"/></svg>
       </button>
     </div>
@@ -1598,33 +1598,99 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
     </div>
   </div>
 
-  <!-- 12. CLASSTRACK AGENT: 100% LOCAL AGENTIC AI BOTTOM SHEET / SIDE DRAWER -->
+  <!-- 12. COPILOT RECEPTIONIST: ON-DEVICE SMOLLM2-135M + TOOL-CALLING AI DRAWER -->
   <div id="agent-drawer" class="modal-overlay no-print fixed inset-0 z-[55] hidden flex items-end md:items-stretch md:justify-end">
     <div id="agent-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
-    <aside id="agent-panel" role="dialog" aria-modal="true" aria-label="ClassTrack Agent"
+    <aside id="agent-panel" role="dialog" aria-modal="true" aria-label="Copilot Receptionist"
       class="glass-sheet relative w-full md:w-[460px] h-[88vh] md:h-full rounded-t-[28px] md:rounded-t-none md:rounded-l-[28px] flex flex-col overflow-hidden border-t md:border-t-0 md:border-l border-white/[0.16]">
 
       <!-- Mobile grabber -->
       <div class="md:hidden w-10 h-1 rounded-full bg-white/25 mx-auto mt-2.5 mb-1 shrink-0"></div>
 
-      <!-- Header -->
+      <!-- Header (clean, minimal) -->
       <div class="px-4 sm:px-5 pt-2.5 pb-3 border-b border-white/[0.1] flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center space-x-2.5 min-w-0">
           <div class="squircle agent-sparkle-glow w-9 h-9 flex items-center justify-center text-white shrink-0">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.05 2.95L23 18l-2.95 1.05L19 22l-1.05-2.95L15 18l2.95-1.05L19 14z"/></svg>
           </div>
           <div class="min-w-0">
-            <h3 class="text-sm sm:text-base font-display font-bold text-white leading-tight">ClassTrack Agent</h3>
+            <h3 class="text-sm sm:text-base font-display font-bold text-white leading-tight truncate">Copilot Receptionist</h3>
           </div>
         </div>
         <div class="flex items-center space-x-1 shrink-0">
+          <button id="btn-copilot-brain" type="button" title="SmolLM2-135M Model, System Prompt &amp; Tools" class="glass-pill relative w-8 h-8 rounded-full flex items-center justify-center text-violet-200 hover:text-white active:scale-90 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            <span id="copilot-llm-dot" class="w-2 h-2 rounded-full bg-slate-400 border border-slate-900 absolute -top-0.5 -right-0.5"></span>
+          </button>
           <button id="btn-agent-clear" type="button" title="Clear conversation" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition-all">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M4 7h16"/></svg>
           </button>
-          <button id="btn-close-agent" type="button" aria-label="Close Agent" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition-all">
+          <button id="btn-close-agent" type="button" aria-label="Close Copilot Receptionist" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition-all">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
+      </div>
+
+      <!-- Collapsible Full-Pane SmolLM2-135M Brain, System Prompt & Tool Registry View (no dual-scroll clipping!) -->
+      <div id="copilot-brain-panel" class="hidden flex-1 overflow-y-auto px-4 py-4 bg-[#090e1c]/95 backdrop-blur-xl space-y-3.5 text-xs">
+        <div class="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+          <div>
+            <h4 class="font-display font-bold text-sm text-white">AI Model &amp; Prompt Settings</h4>
+            <p class="text-[11px] text-slate-400">Configure SmolLM2-135M, System Prompt &amp; Tools</p>
+          </div>
+          <button type="button" id="btn-copilot-brain-back" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-sky-200 hover:text-white active:scale-95 transition-all shrink-0">&larr; Back to Chat</button>
+        </div>
+
+        <!-- SmolLM2-135M Model Loader -->
+        <div class="rounded-2xl p-3.5 bg-white/[0.04] border border-violet-400/25 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-display font-bold text-white text-xs">SmolLM2-135M-Instruct</p>
+              <p id="copilot-llm-status" class="text-[11px] text-slate-400 mt-0.5 leading-snug">Not loaded &bull; Click Load to run on-device LLM</p>
+            </div>
+            <span id="copilot-llm-device" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/10 text-sky-200 border border-white/15 uppercase shrink-0">Auto</span>
+          </div>
+
+          <div id="copilot-llm-progress-wrap" class="hidden space-y-1">
+            <div class="w-full h-1.5 rounded-full bg-white/[0.1] overflow-hidden">
+              <div id="copilot-llm-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-violet-400 to-emerald-400 transition-all duration-200" style="width:0%"></div>
+            </div>
+            <p id="copilot-llm-progress-label" class="text-[10px] font-mono text-slate-400 truncate">Preparing...</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <div class="inline-flex items-center gap-1 text-[10px]">
+              <button type="button" id="copilot-mode-hybrid" data-copilot-mode="hybrid" class="px-2.5 py-1 rounded-full font-bold bg-sky-500/25 text-sky-200 border border-sky-400/40">Hybrid</button>
+              <button type="button" id="copilot-mode-llm" data-copilot-mode="llm" class="px-2.5 py-1 rounded-full font-medium bg-white/[0.05] text-slate-400 border border-white/[0.1]">SmolLM2 First</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btn-unload-smollm" class="hidden glass-pill px-2.5 py-1 rounded-full text-[10px] font-semibold text-rose-300">Unload</button>
+              <button type="button" id="btn-load-smollm" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-violet-500 to-sky-500 text-white active:scale-95 transition-all">Load SmolLM2-135M</button>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-400 leading-snug">Runs 100% in your browser via WebGPU/WASM (~130–175MB cached once on first download; zero API keys).</p>
+        </div>
+
+        <!-- Editable System Prompt -->
+        <div class="rounded-2xl p-3.5 bg-white/[0.04] border border-white/[0.1] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="copilot-system-prompt" class="font-display font-bold text-white text-xs">System Prompt</label>
+            <button type="button" id="btn-reset-system-prompt" class="text-[11px] text-sky-300 hover:underline shrink-0">Reset Default</button>
+          </div>
+          <textarea id="copilot-system-prompt" rows="6" class="glass-input w-full px-3 py-2.5 rounded-xl text-white text-[12px] leading-relaxed font-mono resize-y"></textarea>
+          <div class="flex justify-end">
+            <button type="button" id="btn-save-system-prompt" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/35 hover:bg-emerald-500/35 active:scale-95 transition-all">Save System Prompt</button>
+          </div>
+        </div>
+
+        <!-- Registered Tools (clean collapsible accordion, no cluttered pill soup!) -->
+        <details class="rounded-2xl p-3.5 bg-white/[0.04] border border-white/[0.1] group">
+          <summary class="font-display font-bold text-white text-xs cursor-pointer flex items-center justify-between select-none list-none">
+            <span>View Callable Tools (<span id="copilot-tools-count">0</span>)</span>
+            <span class="text-[10px] text-sky-300 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div id="copilot-tools-list" class="mt-3 space-y-1.5 text-[11px]"></div>
+        </details>
       </div>
 
       <!-- Compact Live Execution Trace Bar -->
@@ -1649,7 +1715,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       </div>
 
       <!-- Composer Bar (16px input to avoid iOS zoom) -->
-      <div class="p-3 sm:p-4 pb-[max(0.85rem,env(safe-area-inset-bottom))] border-t border-white/[0.1] bg-[#0a0f1d]/80 backdrop-blur-xl shrink-0 space-y-2">
+      <div id="agent-composer-bar" class="p-3 sm:p-4 pb-[max(0.85rem,env(safe-area-inset-bottom))] border-t border-white/[0.1] bg-[#0a0f1d]/80 backdrop-blur-xl shrink-0 space-y-2">
         <div class="flex items-center justify-between px-1">
           <span class="text-[10px] text-slate-400">Voice Lang:</span>
           <div class="inline-flex items-center gap-1">
@@ -6456,12 +6522,307 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
     })();
 
     // =========================================================================
+    // COPILOT RECEPTIONIST: SYSTEM PROMPT, TOOL REGISTRY & ON-DEVICE SMOLLM2-135M
+    // =========================================================================
+    const COPILOT_SYSTEM_PROMPT = `You are Copilot Receptionist, a warm, sharp, and accurate AI front-desk receptionist for an Indian coaching & tuition institute inside ClassTrack Pro.
+Speak concisely in Hinglish, Hindi, or English matching the teacher's language.
+
+STRICT RULES:
+1. NEVER invent student names, phone numbers, attendance percentages, or rupee amounts. Always call a tool to read live data.
+2. When the user asks to check data, analyze, navigate, update attendance/fees, add a student, toggle a holiday, assign a batch, open a receipt, or draft a WhatsApp message, emit EXACTLY ONE tool call tag:
+<tool_call>{"tool":"tool_name","args":{...}}</tool_call>
+3. NEVER delete a student directly; call delete_student so the app opens the safety confirmation dialog.
+4. For casual greetings or coaching advice with no data action needed, answer politely in 1-2 short sentences as Copilot Receptionist.`;
+
+    const COPILOT_TOOL_REGISTRY = [
+      { name: "get_pending_fees", tier: 1, desc: "List students with pending/partial/paid fees", args: "{ studentClass?, batchName?, status?: 'due'|'Paid'|'Partial'|'Pending' }" },
+      { name: "get_fee_collection_summary", tier: 1, desc: "Fee collection totals or UPI/Cash/Bank breakdown", args: "{ studentClass?, batchName?, modeBreakdown?: boolean }" },
+      { name: "get_low_attendance", tier: 1, desc: "Students below attendance percentage threshold", args: "{ threshold?: number, studentClass?, batchName? }" },
+      { name: "get_attendance_list", tier: 1, desc: "Absent/present/leave/unmarked students on a day", args: "{ status: 'A'|'P'|'L'|'', day?, studentClass?, batchName? }" },
+      { name: "get_student_details", tier: 1, desc: "Full phone, parent, batch, fee & attendance card for one student", args: "{ studentName }" },
+      { name: "get_rankings", tier: 1, desc: "Rank lowest/highest attendance or highest fee dues", args: "{ metric: 'low_attendance'|'high_attendance'|'high_fee_due', studentClass? }" },
+      { name: "get_daily_briefing", tier: 1, desc: "Full register audit, streaks, risk & class dues", args: "{ studentClass?, batchName? }" },
+      { name: "compare_groups", tier: 1, desc: "Side-by-side class-wise or batch-wise comparison", args: "{ groupBy: 'class'|'batch' }" },
+      { name: "open_fee_receipt", tier: 1, desc: "Open printable fee receipt / demand slip", args: "{ studentName, yearMonth? }" },
+      { name: "draft_whatsapp", tier: 1, desc: "Draft parent WhatsApp message (Hinglish/Hindi/English)", args: "{ studentName?, scenario?: 'fee'|'absent'|'low_attendance'|'monthly', language?, tone? }" },
+      { name: "mark_attendance", tier: 2, desc: "Queue attendance approval card (+ complement)", args: "{ marks?: [{ studentName, status }], complementStatus?: 'P'|'A'|'L', studentClass?, batchName?, day? }" },
+      { name: "update_fee_status", tier: 2, desc: "Queue fee status approval card (Paid/Partial/Pending)", args: "{ studentName?, studentClass?, status: 'Paid'|'Partial'|'Pending', amount?, paymentMode? }" },
+      { name: "add_student", tier: 2, desc: "Queue add-student approval card", args: "{ name, studentClass?, phone?, feeAmount?, batchName? }" },
+      { name: "toggle_holiday", tier: 2, desc: "Queue holiday toggle approval card", args: "{ day, isHoliday: boolean }" },
+      { name: "assign_batch", tier: 2, desc: "Queue batch add/remove approval card", args: "{ studentName, batchName, remove?: boolean }" },
+      { name: "delete_student", tier: 3, desc: "Open safety delete confirmation modal (never auto-deletes)", args: "{ studentName }" }
+    ];
+
+    const CopilotLLM = (() => {
+      const MODEL_ID = "HuggingFaceTB/SmolLM2-135M-Instruct";
+      const TRANSFORMERS_CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0";
+      let worker = null;
+      let status = "idle"; // idle | loading | ready | error
+      let device = "auto";
+      let mode = localStorage.getItem("classtrack_copilot_mode") || "hybrid";
+      let reqId = 1;
+      const pendingReqs = new Map();
+
+      function updateUI(msg, pct = null, devLabel = null) {
+        const dot = document.getElementById("copilot-llm-dot");
+        const stEl = document.getElementById("copilot-llm-status");
+        const devEl = document.getElementById("copilot-llm-device");
+        const loadBtn = document.getElementById("btn-load-smollm");
+        const unloadBtn = document.getElementById("btn-unload-smollm");
+        const pWrap = document.getElementById("copilot-llm-progress-wrap");
+        const pBar = document.getElementById("copilot-llm-progress-bar");
+        const pLbl = document.getElementById("copilot-llm-progress-label");
+
+        if (dot) {
+          dot.className = `w-2 h-2 rounded-full border border-slate-900 absolute -top-0.5 -right-0.5 ${
+            status === "ready" ? "bg-emerald-400" : status === "loading" ? "bg-amber-400 animate-pulse" : status === "error" ? "bg-rose-400" : "bg-slate-400"
+          }`;
+        }
+        if (stEl && msg) stEl.textContent = msg;
+        if (devEl && devLabel) devEl.textContent = devLabel;
+        if (loadBtn) loadBtn.classList.toggle("hidden", status === "ready" || status === "loading");
+        if (unloadBtn) unloadBtn.classList.toggle("hidden", status !== "ready");
+        if (pWrap) pWrap.classList.toggle("hidden", status !== "loading");
+        if (pBar && pct !== null) pBar.style.width = `${Math.max(0, Math.min(100, Math.round(pct)))}%`;
+        if (pLbl && msg) pLbl.textContent = msg;
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode === "llm" ? "llm" : "hybrid";
+        localStorage.setItem("classtrack_copilot_mode", mode);
+        const hBtn = document.getElementById("copilot-mode-hybrid");
+        const lBtn = document.getElementById("copilot-mode-llm");
+        const onCls = "px-2.5 py-1 rounded-full font-bold bg-sky-500/25 text-sky-200 border border-sky-400/40";
+        const offCls = "px-2.5 py-1 rounded-full font-medium bg-white/[0.05] text-slate-400 border border-white/[0.1]";
+        if (hBtn) hBtn.className = mode === "hybrid" ? onCls : offCls;
+        if (lBtn) lBtn.className = mode === "llm" ? onCls : offCls;
+      }
+
+      function createWorker() {
+        const workerCode = `
+          let generator = null;
+          let activeDevice = 'wasm';
+          self.onmessage = async (e) => {
+            const { type, id, modelId, cdnUrl, messages, maxNewTokens } = e.data || {};
+            try {
+              if (type === 'load') {
+                const mod = await import(cdnUrl);
+                const { pipeline, env } = mod;
+                env.allowLocalModels = false;
+                let canWebGPU = false;
+                try {
+                  if (self.navigator && self.navigator.gpu) {
+                    const adapter = await self.navigator.gpu.requestAdapter();
+                    canWebGPU = Boolean(adapter);
+                  }
+                } catch (_) { canWebGPU = false; }
+
+                const onProgress = (info) => {
+                  const pct = typeof info?.progress === 'number' ? info.progress : null;
+                  const label = info?.file ? (info.status + ': ' + info.file.split('/').pop() + (pct !== null ? ' (' + Math.round(pct) + '%)' : '')) : (info?.status || 'Loading...');
+                  self.postMessage({ type: 'progress', label, pct });
+                };
+
+                if (canWebGPU) {
+                  try {
+                    self.postMessage({ type: 'progress', label: 'Initializing WebGPU (q4)...', pct: 2 });
+                    generator = await pipeline('text-generation', modelId, { device: 'webgpu', dtype: 'q4', progress_callback: onProgress });
+                    activeDevice = 'webgpu';
+                  } catch (gpuErr) {
+                    self.postMessage({ type: 'progress', label: 'WebGPU unavailable, switching to WASM (q8)...', pct: 5 });
+                    generator = await pipeline('text-generation', modelId, { device: 'wasm', dtype: 'q8', progress_callback: onProgress });
+                    activeDevice = 'wasm';
+                  }
+                } else {
+                  self.postMessage({ type: 'progress', label: 'Loading on CPU via WASM (q8)...', pct: 5 });
+                  generator = await pipeline('text-generation', modelId, { device: 'wasm', dtype: 'q8', progress_callback: onProgress });
+                  activeDevice = 'wasm';
+                }
+                self.postMessage({ type: 'loaded', device: activeDevice });
+                return;
+              }
+              if (type === 'generate') {
+                if (!generator) throw new Error('SmolLM2-135M not loaded yet');
+                const out = await generator(messages, {
+                  max_new_tokens: maxNewTokens || 160,
+                  temperature: 0.1,
+                  do_sample: false
+                });
+                const gen = out?.[0]?.generated_text;
+                const text = Array.isArray(gen) ? (gen[gen.length - 1]?.content || '') : String(gen || '');
+                self.postMessage({ type: 'result', id, text });
+              }
+            } catch (err) {
+              self.postMessage({ type: 'error', id, message: err?.message || String(err) });
+            }
+          };
+        `;
+        const blob = new Blob([workerCode], { type: "text/javascript" });
+        const url = URL.createObjectURL(blob);
+        const w = new Worker(url, { type: "module" });
+        URL.revokeObjectURL(url);
+        return w;
+      }
+
+      function load() {
+        if (status === "loading" || status === "ready") return;
+        status = "loading";
+        updateUI("Starting SmolLM2-135M Web Worker...", 1, "Loading");
+        try {
+          worker = createWorker();
+          worker.onmessage = (e) => {
+            const d = e.data || {};
+            if (d.type === "progress") {
+              updateUI(d.label, d.pct, null);
+            } else if (d.type === "loaded") {
+              status = "ready";
+              device = d.device || "wasm";
+              updateUI(`Ready • SmolLM2-135M (${device.toUpperCase()})`, 100, device.toUpperCase());
+              showToast(`SmolLM2-135M ready on ${device.toUpperCase()}!`, "success");
+            } else if (d.type === "result") {
+              const resolver = pendingReqs.get(d.id);
+              if (resolver) { pendingReqs.delete(d.id); resolver.resolve(d.text); }
+            } else if (d.type === "error") {
+              if (d.id && pendingReqs.has(d.id)) {
+                const resolver = pendingReqs.get(d.id);
+                pendingReqs.delete(d.id);
+                resolver.reject(new Error(d.message));
+              } else {
+                status = "error";
+                updateUI(`Load failed: ${d.message}`, 0, "Fallback");
+                showToast("SmolLM2 load failed — instant local tools remain active.", "warning");
+                unload(false);
+              }
+            }
+          };
+          worker.onerror = (err) => {
+            status = "error";
+            updateUI(`Worker error: ${err.message || "unavailable"}`, 0, "Fallback");
+            unload(false);
+          };
+          worker.postMessage({ type: "load", modelId: MODEL_ID, cdnUrl: TRANSFORMERS_CDN });
+        } catch (err) {
+          status = "error";
+          updateUI(`Init failed: ${err.message}`, 0, "Fallback");
+        }
+      }
+
+      function unload(resetMsg = true) {
+        if (worker) { try { worker.terminate(); } catch (e) {} worker = null; }
+        pendingReqs.forEach(p => p.reject(new Error("Model unloaded")));
+        pendingReqs.clear();
+        if (resetMsg) {
+          status = "idle";
+          device = "auto";
+          updateUI("Not loaded • Click Load to run on-device LLM", 0, "Auto");
+        }
+      }
+
+      function generate(messages, timeoutMs = 45000) {
+        return new Promise((resolve, reject) => {
+          if (status !== "ready" || !worker) {
+            reject(new Error("SmolLM2-135M not loaded"));
+            return;
+          }
+          const id = reqId++;
+          const timer = setTimeout(() => {
+            pendingReqs.delete(id);
+            reject(new Error("SmolLM2 timeout"));
+          }, timeoutMs);
+          pendingReqs.set(id, {
+            resolve: (t) => { clearTimeout(timer); resolve(t); },
+            reject: (e) => { clearTimeout(timer); reject(e); }
+          });
+          worker.postMessage({ type: "generate", id, messages, maxNewTokens: 160 });
+        });
+      }
+
+      function getSystemPrompt() {
+        return localStorage.getItem("classtrack_copilot_system_prompt") || COPILOT_SYSTEM_PROMPT;
+      }
+
+      function saveSystemPrompt(text) {
+        const clean = String(text || "").trim() || COPILOT_SYSTEM_PROMPT;
+        localStorage.setItem("classtrack_copilot_system_prompt", clean);
+        return clean;
+      }
+
+      function resetSystemPrompt() {
+        localStorage.removeItem("classtrack_copilot_system_prompt");
+        return COPILOT_SYSTEM_PROMPT;
+      }
+
+      function buildContextPrompt() {
+        const inst = getInstituteDisplayName();
+        const ym = state.activeYearMonth;
+        const day = ym === getCurrentYearMonth() ? new Date().getDate() : getTargetAttendanceDay();
+        const classes = getSortedClassesList().join(", ");
+        const batches = getSortedBatchesList().map(([, b]) => b.name).join(", ") || "None";
+        const dir = Object.values(state.students || {})
+          .sort((a, b) => (Number(a.sNo) || 0) - (Number(b.sNo) || 0))
+          .slice(0, 35)
+          .map(s => {
+            const f = normalizeFeeRecord(s.feeStatus?.[ym], s.feeAmount);
+            return `#${s.sNo} ${s.name} (${s.studentClass || "Class 10"}, ${f.status} ₹${f.balanceDue} due)`;
+          }).join("; ");
+        const toolLines = COPILOT_TOOL_REGISTRY.map(t => `- ${t.name}(${t.args}): ${t.desc}`).join("\n");
+        const examples = [
+          `User: fee pending students ??`,
+          `Assistant: <tool_call>{"tool":"get_pending_fees","args":{"status":"due"}}</tool_call>`,
+          `User: Class 12 mein kiski fee pending hai?`,
+          `Assistant: <tool_call>{"tool":"get_pending_fees","args":{"studentClass":"Class 12","status":"due"}}</tool_call>`,
+          `User: Aaj Aarav absent mark karo`,
+          `Assistant: <tool_call>{"tool":"mark_attendance","args":{"marks":[{"studentName":"Aarav","status":"A"}]}}</tool_call>`,
+          `User: sabse kam attendance kiski hai?`,
+          `Assistant: <tool_call>{"tool":"get_rankings","args":{"metric":"low_attendance"}}</tool_call>`
+        ].join("\n");
+
+        return `${getSystemPrompt()}\n\nLIVE CONTEXT:\nInstitute: ${inst}\nActive Month: ${getMonthLabel(ym)} (${ym}), Today Day: ${day}\nClasses: ${classes}\nBatches: ${batches}\nStudents: ${dir || "None"}\n\nTOOLS:\n${toolLines}\n\nEXAMPLES:\n${examples}`;
+      }
+
+      function parseToolCall(rawText) {
+        const str = String(rawText || "").trim();
+        let jsonCandidate = null;
+        const xmlM = str.match(/<tool_call>\s*([\s\S]*?)\s*<\/tool_call>/i);
+        if (xmlM) jsonCandidate = xmlM[1];
+        else {
+          const fenceM = str.match(/```(?:json)?\s*(\{[\s\S]*?\})\s*```/i);
+          if (fenceM) jsonCandidate = fenceM[1];
+          else {
+            const bareM = str.match(/\{\s*"(?:tool|name)"\s*:[\s\S]*\}/);
+            if (bareM) jsonCandidate = bareM[0];
+          }
+        }
+        if (!jsonCandidate) return null;
+        try {
+          const parsed = JSON.parse(jsonCandidate);
+          const name = parsed.tool || parsed.name;
+          const args = parsed.args || parsed.arguments || {};
+          if (name && COPILOT_TOOL_REGISTRY.some(t => t.name === name)) {
+            return { tool: name, args: typeof args === "object" && args ? args : {} };
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      return {
+        MODEL_ID, load, unload, generate, setMode,
+        getMode: () => mode,
+        isReady: () => status === "ready",
+        getStatus: () => ({ status, device, mode }),
+        getSystemPrompt, saveSystemPrompt, resetSystemPrompt,
+        buildContextPrompt, parseToolCall, updateUI
+      };
+    })();
+
+    // =========================================================================
     // MODULE B: TOOL REGISTRY, 3-TIER SAFETY LOOP & LIQUID GLASS UI CONTROLLER
     // =========================================================================
     const ClassTrackAgent = (() => {
       const pendingPlans = new Map();
       let planCounter = 1;
       let initialized = false;
+      let toggleBrainPanel = () => {};
       const memory = {
         lastStudentIds: [],
         lastQueryResultIds: [],
@@ -6554,9 +6915,9 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         if (!box || box.children.length > 0) return;
         appendMessageHTML(`
           <div class="agent-msg-in glass-card rounded-[20px] p-4 space-y-2">
-            <p class="font-display font-bold text-sm text-white">Namaste! I'm ClassTrack Agent</p>
+            <p class="font-display font-bold text-sm text-white">Namaste! I'm Copilot Receptionist</p>
             <p class="text-[11px] text-slate-300 leading-relaxed">
-              100% local Hinglish / Hindi / English engine — zero API keys, instant offline execution, and mandatory Approval Cards before any write.
+              Ask in Hinglish, Hindi, or English for attendance, pending fees, receipts, batches, WhatsApp reminders, or daily briefings. Open the settings slider icon above anytime to load <strong>SmolLM2-135M</strong> or customize my System Prompt.
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1 text-[10px]">
               <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Tier 1: Auto Read &amp; UI</span>
@@ -6576,6 +6937,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
       function close() {
         AgentVoice.stop();
+        toggleBrainPanel(false);
         document.getElementById("agent-drawer")?.classList.add("hidden");
       }
 
@@ -7366,27 +7728,226 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
       function renderHelpCard() {
         const examples = [
+          "fee pending students ??",
           "Daily Briefing",
           "Aarav aur Kabir absent, baaki Class 10 present",
           "Diya ki fee paid mark karo aur receipt kholo",
-          "Class 12 mein kiski fee pending hai?",
           "Sabse kam attendance kiski hai?",
           "UPI vs Cash breakdown",
-          "Class wise report",
           "Batch wise overview",
           "Aaj kaun absent hai?",
           "Aarav ka phone aur batch details"
         ];
         appendMessageHTML(`
           <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-2">
-            <h4 class="font-display font-bold text-sm text-white">What I Can Do (100% Local)</h4>
-            <p class="text-[11px] text-slate-300">I remember context across turns — try asking <em>"Class 12 mein kiski fee pending hai?"</em> then <em>"aur Class 10 ka?"</em> or <em>"unko WhatsApp draft karo"</em>.</p>
+            <h4 class="font-display font-bold text-sm text-white">Copilot Receptionist — Quick Help</h4>
+            <p class="text-[11px] text-slate-300">Ask naturally in Hinglish, Hindi, or English — or open the top slider icon to load <strong>SmolLM2-135M</strong> on-device for free-form AI &amp; JSON tool calling.</p>
           </div>`);
         appendFollowUpChips(examples.map(q => ({ label: q, prompt: q })));
+        if (!CopilotLLM.isReady()) {
+          const btnWrap = appendMessageHTML(`
+            <div class="agent-msg-in flex justify-start pl-1">
+              <button type="button" data-inline-load-smollm class="px-3 py-1 rounded-full text-[10px] font-bold bg-gradient-to-r from-violet-500/40 to-sky-500/40 text-white border border-violet-300/35 hover:brightness-110 active:scale-95">⚡ Load SmolLM2-135M On-Device LLM</button>
+            </div>`);
+          btnWrap?.querySelector("[data-inline-load-smollm]")?.addEventListener("click", () => {
+            toggleBrainPanel(true);
+            CopilotLLM.load();
+          });
+        }
       }
 
-      // Main Agent Orchestrator (Parse -> Memory -> Plan -> 3-Tier Loop) ----
-      function processCommand(rawText) {
+      function executeStructuredToolCall(call, sourceTag = "SmolLM2") {
+        const { tool, args = {} } = call;
+        const ym = args.yearMonth || state.activeYearMonth;
+        const cls = args.studentClass && args.studentClass !== "all" ? (AgentNLU.extractClass(args.studentClass) || args.studentClass) : null;
+        const batObj = args.batchName ? AgentNLU.extractBatch(args.batchName) : null;
+        const day = args.day ? Number(args.day) : (ym === getCurrentYearMonth() ? new Date().getDate() : getTargetAttendanceDay());
+
+        const findOneStudent = (nameOrId) => {
+          if (!nameOrId) return null;
+          if (state.students[nameOrId]) return nameOrId;
+          const m = AgentNLU.matchStudents(String(nameOrId));
+          return m.matches[0]?.id || null;
+        };
+
+        if (tool === "get_daily_briefing") {
+          renderBriefingCard(RegisterAnalyst.analyze(ym, cls || "all", batObj?.id || "all"));
+          return true;
+        }
+        if (tool === "get_fee_collection_summary") {
+          if (args.modeBreakdown) { renderPaymentModeCard(ym); return true; }
+          return processCommandInternal(`${cls || ""} ${batObj?.batch?.name || ""} total collection summary`.trim(), performance.now(), `${sourceTag}→${tool} • `, true);
+        }
+        if (tool === "get_pending_fees") {
+          const stWord = args.status === "Paid" ? "paid" : args.status === "Partial" ? "partial" : "pending";
+          return processCommandInternal(`${cls || ""} ${batObj?.batch?.name || ""} ${stWord} fee students`.trim(), performance.now(), `${sourceTag}→${tool} • `, true);
+        }
+        if (tool === "get_low_attendance") {
+          const th = Number(args.threshold) || 75;
+          return processCommandInternal(`${cls || ""} ${batObj?.batch?.name || ""} low attendance ${th}%`.trim(), performance.now(), `${sourceTag}→${tool} • `, true);
+        }
+        if (tool === "get_attendance_list") {
+          const stWord = args.status === "P" ? "present" : args.status === "L" ? "leave" : args.status === "" ? "unmarked" : "absent";
+          return processCommandInternal(`${cls || ""} ${batObj?.batch?.name || ""} day ${day} ${stWord} list`.trim(), performance.now(), `${sourceTag}→${tool} • `, true);
+        }
+        if (tool === "get_student_details") {
+          const sid = findOneStudent(args.studentName);
+          if (!sid) { appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-amber-200 text-xs">Couldn't find student "${escapeHtml(args.studentName || "")}".</div>`); return false; }
+          memory.lastStudentIds = [sid];
+          renderStudentDetailCard(sid, ym);
+          return true;
+        }
+        if (tool === "get_rankings") {
+          const m = args.metric === "high_attendance" ? "sabse zyada attendance" : args.metric === "high_fee_due" ? "sabse zyada fee due" : "sabse kam attendance";
+          return processCommandInternal(`${cls || ""} ${m}`.trim(), performance.now(), `${sourceTag}→${tool} • `, true);
+        }
+        if (tool === "compare_groups") {
+          renderComparisonCard(args.groupBy === "batch" ? "batch" : "class", ym);
+          return true;
+        }
+        if (tool === "open_fee_receipt") {
+          const sid = findOneStudent(args.studentName) || memory.lastStudentIds[0];
+          if (!sid) return false;
+          openReceiptModal(sid, ym);
+          appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-sky-200 text-xs font-semibold">✓ Opened receipt for ${escapeHtml(state.students[sid].name)}.</div>`);
+          return true;
+        }
+        if (tool === "draft_whatsapp") {
+          const sid = findOneStudent(args.studentName) || memory.lastStudentIds[0] || null;
+          renderWhatsAppDrafterCard({ studentId: sid, scenario: args.scenario || "fee", language: args.language || "hinglish", tone: args.tone || "polite" });
+          return true;
+        }
+        if (tool === "mark_attendance") {
+          const items = [];
+          const assigned = new Set();
+          (Array.isArray(args.marks) ? args.marks : []).forEach(mk => {
+            const sid = findOneStudent(mk.studentName);
+            if (sid && ["P", "A", "L", ""].includes(String(mk.status || "").toUpperCase())) {
+              const stVal = String(mk.status || "").toUpperCase();
+              assigned.add(sid);
+              items.push({ studentId: sid, name: state.students[sid].name, oldVal: getAttendanceCellValue(sid, day, batObj?.id || "all"), newVal: stVal });
+            }
+          });
+          if (args.complementStatus && ["P", "A", "L"].includes(String(args.complementStatus).toUpperCase())) {
+            const compVal = String(args.complementStatus).toUpperCase();
+            Object.entries(state.students).forEach(([sid, s]) => {
+              if (assigned.has(sid)) return;
+              if (cls && (s.studentClass || "Class 10") !== cls) return;
+              if (batObj && !getStudentBatchIds(s).includes(batObj.id)) return;
+              items.push({ studentId: sid, name: s.name, oldVal: getAttendanceCellValue(sid, day, batObj?.id || "all"), newVal: compVal });
+            });
+          }
+          if (!items.length) return false;
+          renderApprovalCard({
+            title: `${sourceTag}: Approve Attendance Plan`,
+            summary: `${items.length} attendance change(s) prepared via tool call.`,
+            actions: [{ type: "mark_attendance_batch", yearMonth: ym, day, batchId: batObj?.id || null, items }],
+            postApproveActions: []
+          });
+          return true;
+        }
+        if (tool === "update_fee_status") {
+          const targetIds = args.studentName ? [findOneStudent(args.studentName)].filter(Boolean)
+            : cls ? Object.entries(state.students).filter(([, s]) => (s.studentClass || "Class 10") === cls).map(([id]) => id)
+            : memory.lastStudentIds.slice(0, 1);
+          if (!targetIds.length) return false;
+          const stName = ["Paid", "Partial", "Pending"].includes(args.status) ? args.status : "Paid";
+          const items = targetIds.map(sid => {
+            const s = state.students[sid];
+            const oldFee = normalizeFeeRecord(s.feeStatus?.[ym], s.feeAmount);
+            const totalFee = stName === "Partial" ? oldFee.totalFee : (Number(args.amount) || oldFee.totalFee);
+            const paidAmount = stName === "Paid" ? totalFee : stName === "Pending" ? 0 : Math.min(totalFee, Number(args.amount) || Math.round(totalFee / 2));
+            return { studentId: sid, name: s.name, oldFee, totalFee, newStatus: stName, paidAmount, paymentMode: args.paymentMode || oldFee.paymentMode || "Cash" };
+          });
+          renderApprovalCard({
+            title: `${sourceTag}: Approve Fee Update`,
+            summary: `${items.length} fee update(s) prepared via tool call.`,
+            actions: [{ type: "update_fee_status", yearMonth: ym, items }],
+            postApproveActions: []
+          });
+          return true;
+        }
+        if (tool === "add_student" && args.name) {
+          const existingSNos = Object.values(state.students).map(s => Number(s.sNo) || 0);
+          const sNo = existingSNos.length ? Math.max(...existingSNos) + 1 : 1;
+          renderApprovalCard({
+            title: `${sourceTag}: Approve New Student`,
+            summary: `Add ${args.name} via tool call.`,
+            actions: [{ type: "add_students_bulk", items: [{ sNo, name: String(args.name).trim(), studentClass: args.studentClass || "Class 10", phone: String(args.phone || ""), feeAmount: Number(args.feeAmount) || 1500, batches: batObj ? [batObj.id] : [], duplicateWarning: "" }] }],
+            postApproveActions: []
+          });
+          return true;
+        }
+        if (tool === "toggle_holiday") {
+          renderApprovalCard({
+            title: `${sourceTag}: Approve Holiday Change`,
+            summary: `Day ${day} → ${args.isHoliday ? "Holiday (H)" : "Working Day"}`,
+            actions: [{ type: "toggle_holiday", yearMonth: ym, day, oldHoliday: Boolean(state.holidays[day]), newHoliday: Boolean(args.isHoliday) }],
+            postApproveActions: []
+          });
+          return true;
+        }
+        if (tool === "assign_batch" && batObj) {
+          const sid = findOneStudent(args.studentName);
+          if (!sid) return false;
+          renderApprovalCard({
+            title: `${sourceTag}: Approve Batch Enrollment`,
+            summary: `${args.remove ? "Remove" : "Add"} ${state.students[sid].name} (${batObj.batch.name})`,
+            actions: [{ type: "assign_batch", batchId: batObj.id, items: [{ studentId: sid, name: state.students[sid].name, remove: Boolean(args.remove) }] }],
+            postApproveActions: []
+          });
+          return true;
+        }
+        if (tool === "delete_student") {
+          const sid = findOneStudent(args.studentName);
+          if (!sid) return false;
+          appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[20px] p-3 border-rose-400/35 text-xs"><p class="font-bold text-rose-300">Tier 3 Destructive Lock</p><p class="text-slate-300 mt-0.5">Opening confirmation modal for <strong>${escapeHtml(state.students[sid].name)}</strong>.</p></div>`);
+          openDeleteModal(sid);
+          return true;
+        }
+        return false;
+      }
+
+      async function invokeSmolLM2Turn(userText, t0) {
+        const thinkingNode = appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[18px] px-3.5 py-2.5 flex items-center space-x-2 text-violet-200 border-violet-400/30">
+            <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse shrink-0"></span>
+            <span>SmolLM2-135M thinking...</span>
+          </div>`);
+        try {
+          const sysPrompt = CopilotLLM.buildContextPrompt();
+          const raw = await CopilotLLM.generate([
+            { role: "system", content: sysPrompt },
+            { role: "user", content: userText }
+          ]);
+          thinkingNode?.remove();
+          const call = CopilotLLM.parseToolCall(raw);
+          if (call) {
+            const ok = executeStructuredToolCall(call, "SmolLM2");
+            setTrace(`SmolLM2 Tool Call → ${call.tool}${ok ? "" : " (unresolved args)"}`, performance.now() - t0);
+            if (!ok) return false;
+            return true;
+          }
+          const cleanReply = String(raw || "").trim();
+          if (cleanReply) {
+            appendMessageHTML(`
+              <div class="agent-msg-in glass-card rounded-[20px] p-3.5 space-y-1 border-violet-400/25">
+                <p class="text-[9px] font-mono uppercase tracking-wider text-violet-300">SmolLM2-135M • Copilot Receptionist</p>
+                <p class="text-xs text-slate-100 leading-relaxed whitespace-pre-wrap">${escapeHtml(cleanReply)}</p>
+              </div>`);
+            setTrace("SmolLM2-135M conversational reply", performance.now() - t0);
+            return true;
+          }
+          return false;
+        } catch (err) {
+          thinkingNode?.remove();
+          console.warn("SmolLM2 fallback:", err.message);
+          return false;
+        }
+      }
+
+      // Main Agent Orchestrator (SmolLM2-135M + Deterministic Tool Loop) -----
+      async function processCommand(rawText) {
         const text = String(rawText || "").trim();
         if (!text) return;
         if (!state.currentUser) {
@@ -7397,8 +7958,36 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         const t0 = performance.now();
         appendUserBubble(text);
 
+        // If user explicitly chose "SmolLM2 First" and model is loaded -> invoke LLM first!
+        if (CopilotLLM.isReady() && CopilotLLM.getMode() === "llm") {
+          const llmOk = await invokeSmolLM2Turn(text, t0);
+          if (llmOk) return;
+        }
+
         const normalizedFull = AgentNLU.normalizeText(text);
         const lowerFull = normalizedFull.toLowerCase();
+
+        // Warm Receptionist Greeting / Identity
+        if (/^(hi|hello|hey|namaste|namaskar|good\s*(morning|afternoon|evening)|kaise\s*ho|who\s*are\s*you|tumhara\s*naam|aapka\s*naam|what\s*is\s*your\s*name)\b/i.test(lowerFull)) {
+          const rep = RegisterAnalyst.analyze(state.activeYearMonth);
+          appendMessageHTML(`
+            <div class="agent-msg-in glass-card rounded-[20px] p-3.5 space-y-2 border-sky-400/25">
+              <p class="font-display font-bold text-sm text-white">Namaste! I'm Copilot Receptionist</p>
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                <strong>${escapeHtml(getInstituteDisplayName())}</strong> snapshot: <strong>${rep.totalStudents}</strong> students,
+                <strong>${formatCurrency(rep.fee.totalPending)}</strong> pending dues (${rep.fee.defaulterCount} due),
+                and today Day ${rep.todaySnapshot.day}: <strong>${rep.todaySnapshot.p}P / ${rep.todaySnapshot.a}A / ${rep.todaySnapshot.l}L</strong>.
+                How can I help?
+              </p>
+            </div>`);
+          appendFollowUpChips([
+            { label: "Fee pending students", prompt: "fee pending students ??" },
+            { label: "Daily Briefing", prompt: "Daily Briefing" },
+            { label: "Aaj kaun absent hai?", prompt: "Aaj kaun absent hai?" }
+          ]);
+          setTrace("greeting_snapshot", performance.now() - t0);
+          return;
+        }
 
         // Direct chat Undo shortcut
         if (/^(undo|wapas\s*karo|wapas|revert|last\s*action\s*undo|pichla\s*undo)\b/i.test(lowerFull)) {
@@ -7408,7 +7997,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-sky-200 text-xs font-semibold">↩ Undid: ${escapeHtml(label)}</div>`);
             setTrace("undo_last_action", performance.now() - t0);
           } else {
-            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-slate-300 text-xs">No recent agent write action available to undo.</div>`);
+            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-slate-300 text-xs">No recent write action available to undo.</div>`);
             setTrace("undo(none)", performance.now() - t0);
           }
           return;
@@ -7441,18 +8030,24 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             if (rewritten) {
               setTrace(`Follow-up (${memory.lastIntent}) → ${scopeCls || scopeBat || monthPhrase.trim()}`, performance.now() - t0);
               const prevTag = memory.lastIntent;
-              // Recurse cleanly by reusing rewritten command silently without double user bubble
-              const origAppend = appendUserBubble;
-              const inner = processCommandInternal(rewritten.trim(), t0, `Memory(${prevTag}) • `);
-              return inner;
+              processCommandInternal(rewritten.trim(), t0, `Memory(${prevTag}) • `, false);
+              return;
             }
           }
         }
 
-        return processCommandInternal(text, t0, "");
+        const handled = processCommandInternal(text, t0, "", true);
+        if (!handled) {
+          if (CopilotLLM.isReady()) {
+            await invokeSmolLM2Turn(text, t0);
+          } else {
+            renderHelpCard();
+            setTrace("Parsed 1 step • Copilot Receptionist", performance.now() - t0);
+          }
+        }
       }
 
-      function processCommandInternal(text, t0, tracePrefix = "") {
+      function processCommandInternal(text, t0, tracePrefix = "", silentUnmatched = false) {
         const clauses = AgentNLU.splitClauses(text);
         const ctx = {
           yearMonth: state.activeYearMonth,
@@ -7804,8 +8399,32 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             continue;
           }
 
-          // 7. Query Students: Pending/Partial/Paid Fees, Total Collection, Low Attendance (Tier 1)
-          const isQuestion = /\b(kiski|kiska|kiske|kaun|kon|who|whose|kitna|kitni|kitne|which|list|dikhao|batao|show|pending\s+fees?\s+list|total\s+collection|collection|low\s+attendance|75%|<\s*\d+%)\b/i.test(lower);
+          // 7. Query Students: Pending/Partial/Paid Fees, Total Collection, Low Attendance, Natural Noun Phrases (Tier 1)
+          const isNaturalFeeList = /\b(pending|due|unpaid|defaulters?|partial|paid)\b/i.test(lower) && /\b(fee|fees|students?|list|status|dues|bacch[ae]|bachch[ae])\b/i.test(lower) || /^(pending\s*fees?|fee\s*pending|due\s*fees?|unpaid|defaulters?|paid\s*students?|partial\s*fees?)\s*\??$/i.test(lower.trim());
+          const isNaturalAttList = /\b(low\s*attendance|weak\s*attendance|absent\s*students?|present\s*students?|leave\s*students?|unmarked\s*students?|all\s*students?|student\s*list)\b/i.test(lower);
+          const isQuestion = isNaturalFeeList || isNaturalAttList || /\b(kiski|kiska|kiske|kaun|kon|who|whose|kitna|kitni|kitne|which|list|dikhao|batao|show|pending\s+fees?\s+list|total\s+collection|collection|low\s+attendance|75%|<\s*\d+%)\b/i.test(lower);
+          if (isNaturalAttList && !/\b(low|weak|75|%)\b/i.test(lower) && !isAttWriteCue) {
+            const wantStatus = /\bunmarked\b/i.test(lower) ? "" : /\bleave\b/i.test(lower) ? "L" : /\bpresent\b/i.test(lower) ? "P" : /\babsent\b/i.test(lower) ? "A" : "ALL";
+            const pool = Object.entries(state.students)
+              .filter(([, s]) => (!cls || (s.studentClass || "Class 10") === cls) && (!bat || getStudentBatchIds(s).includes(bat.id)))
+              .filter(([id, s]) => wantStatus === "ALL" || getAttendanceCellValue(id, ctx.day, bat?.id || "all", state.attendance, state.batchAttendance, s) === wantStatus);
+            const titleMap = { ALL: "Students Directory", A: `Absent Students • Day ${ctx.day}`, P: `Present Students • Day ${ctx.day}`, L: `Leave Students • Day ${ctx.day}`, "": `Unmarked Students • Day ${ctx.day}` };
+            memory.lastQueryResultIds = pool.map(([id]) => id);
+            renderQueryResultCard({
+              title: titleMap[wantStatus],
+              subtitle: `${[cls || "All Classes", bat?.batch?.name].filter(Boolean).join(" • ")} • ${getMonthLabel(ctx.yearMonth, true)}`,
+              rows: pool.map(([id, s]) => ({
+                id, title: `${s.name} (${s.studentClass || "Class"})`, meta: s.phone || "No phone",
+                badge: wantStatus === "ALL" ? `${getStudentBatchIds(s).length}B` : (wantStatus || "—"),
+                badgeCls: wantStatus === "P" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35" : wantStatus === "A" ? "bg-rose-500/20 text-rose-300 border-rose-400/35" : "bg-violet-500/20 text-violet-200 border-violet-400/30",
+                waAction: wantStatus === "A", waScenario: "absent"
+              })),
+              emptyText: `No matching students found.`
+            });
+            traceTags.push(`query_list(${wantStatus})`);
+            handledAnything = true;
+            continue;
+          }
           if (isQuestion && !isFeeWriteCue) {
             if (/\b(attendance|attendence|kam|low|below|less|under|75|%)\b/i.test(lower)) {
               const thMatch = lower.match(/(\d{1,3})\s*%/);
@@ -8115,15 +8734,18 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           });
         }
 
-        if (!handledAnything) {
+        if (!handledAnything && !silentUnmatched) {
           renderHelpCard();
         }
 
         const elapsed = performance.now() - t0;
         const matchSummary = matchedStudentNames.size
           ? `Matched ${matchedStudentNames.size} student${matchedStudentNames.size > 1 ? "s" : ""}`
-          : (ctx.activeClass ? ctx.activeClass : "Local NLU");
-        setTrace(`${tracePrefix}Parsed ${clauses.length} step${clauses.length > 1 ? "s" : ""} • ${traceTags.join(" → ") || matchSummary}`, elapsed);
+          : (ctx.activeClass ? ctx.activeClass : "Copilot");
+        if (handledAnything || !silentUnmatched) {
+          setTrace(`${tracePrefix}Parsed ${clauses.length} step${clauses.length > 1 ? "s" : ""} • ${traceTags.join(" → ") || matchSummary}`, elapsed);
+        }
+        return handledAnything;
       }
 
       function renderDisambiguationCard(originalText, ambiguity) {
@@ -8157,6 +8779,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         document.getElementById("btn-agent-clear")?.addEventListener("click", () => {
           pendingPlans.clear();
           resetMemory();
+          toggleBrainPanel(false);
           const box = document.getElementById("agent-messages");
           if (box) box.innerHTML = "";
           document.getElementById("agent-trace-bar")?.classList.add("hidden");
@@ -8178,11 +8801,66 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         document.getElementById("btn-agent-voice-stop")?.addEventListener("click", () => AgentVoice.stop());
         document.getElementById("agent-lang-en")?.addEventListener("click", () => AgentVoice.setLang("en-IN"));
         document.getElementById("agent-lang-hi")?.addEventListener("click", () => AgentVoice.setLang("hi-IN"));
+
+        // Copilot Receptionist Brain Panel (SmolLM2-135M + System Prompt + Tool Registry)
+        const brainPanel = document.getElementById("copilot-brain-panel");
+        const promptInput = document.getElementById("copilot-system-prompt");
+        if (promptInput) promptInput.value = CopilotLLM.getSystemPrompt();
+        const toolsCountEl = document.getElementById("copilot-tools-count");
+        const toolsListEl = document.getElementById("copilot-tools-list");
+        if (toolsCountEl) toolsCountEl.textContent = COPILOT_TOOL_REGISTRY.length;
+        if (toolsListEl) {
+          toolsListEl.innerHTML = COPILOT_TOOL_REGISTRY.map(t => {
+            const cls = t.tier === 1 ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/25"
+              : t.tier === 2 ? "bg-amber-500/15 text-amber-200 border-amber-400/25"
+              : "bg-rose-500/15 text-rose-300 border-rose-400/25";
+            const tierLbl = t.tier === 1 ? "Auto" : t.tier === 2 ? "Approve" : "Lock";
+            return `
+              <div class="rounded-xl px-2.5 py-2 bg-white/[0.03] border border-white/[0.07] flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-mono text-[11px] font-semibold text-white truncate">${escapeHtml(t.name)}</p>
+                  <p class="text-[10px] text-slate-400 leading-snug">${escapeHtml(t.desc)}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold border shrink-0 ${cls}">${tierLbl}</span>
+              </div>`;
+          }).join("");
+        }
+        CopilotLLM.setMode(CopilotLLM.getMode());
+
+        const setBrainOpen = (openFlag) => {
+          brainPanel?.classList.toggle("hidden", !openFlag);
+          document.getElementById("agent-messages")?.classList.toggle("hidden", openFlag);
+          document.getElementById("agent-composer-bar")?.classList.toggle("hidden", openFlag);
+          if (openFlag) {
+            document.getElementById("agent-trace-bar")?.classList.add("hidden");
+            document.getElementById("agent-voice-bar")?.classList.add("hidden");
+          }
+        };
+        toggleBrainPanel = setBrainOpen;
+
+        document.getElementById("btn-copilot-brain")?.addEventListener("click", () => {
+          setBrainOpen(brainPanel?.classList.contains("hidden"));
+        });
+        document.getElementById("btn-copilot-brain-back")?.addEventListener("click", () => setBrainOpen(false));
+        document.getElementById("btn-load-smollm")?.addEventListener("click", () => CopilotLLM.load());
+        document.getElementById("btn-unload-smollm")?.addEventListener("click", () => CopilotLLM.unload(true));
+        document.getElementById("copilot-mode-hybrid")?.addEventListener("click", () => CopilotLLM.setMode("hybrid"));
+        document.getElementById("copilot-mode-llm")?.addEventListener("click", () => CopilotLLM.setMode("llm"));
+        document.getElementById("btn-save-system-prompt")?.addEventListener("click", () => {
+          const val = CopilotLLM.saveSystemPrompt(promptInput?.value || "");
+          if (promptInput) promptInput.value = val;
+          showToast("System Prompt saved!", "success");
+        });
+        document.getElementById("btn-reset-system-prompt")?.addEventListener("click", () => {
+          const def = CopilotLLM.resetSystemPrompt();
+          if (promptInput) promptInput.value = def;
+          showToast("System Prompt reset to default", "info");
+        });
       }
 
       return {
-        init, open, close, processCommand, appendMessageHTML, renderWhatsAppDrafterCard, resetMemory,
-        _nlu: AgentNLU, _analyst: RegisterAnalyst, _drafter: WhatsAppDrafter, _memory: memory
+        init, open, close, processCommand, appendMessageHTML, renderWhatsAppDrafterCard, resetMemory, executeStructuredToolCall,
+        _nlu: AgentNLU, _analyst: RegisterAnalyst, _drafter: WhatsAppDrafter, _memory: memory, _llm: CopilotLLM, _tools: COPILOT_TOOL_REGISTRY
       };
     })();
 
