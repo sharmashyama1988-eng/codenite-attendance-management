@@ -309,8 +309,8 @@
       <div class="flex items-center justify-between h-16 sm:h-[70px] gap-1.5 sm:gap-2">
 
         <!-- Left: Brand Squircle + Title + Desktop Nav -->
-        <div class="flex items-center space-x-2.5 sm:space-x-5 min-w-0">
-          <div class="flex items-center space-x-2 sm:space-x-2.5 min-w-0">
+        <div class="flex items-center space-x-2.5 sm:space-x-5 min-w-0 overflow-hidden">
+          <div class="flex items-center space-x-2 sm:space-x-2.5 min-w-0 overflow-hidden">
             <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-[12px] sm:rounded-[14px] bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/25 shrink-0 ring-1 ring-white/25">
               <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
@@ -318,7 +318,7 @@
               </svg>
             </div>
             <div class="min-w-0">
-              <h1 class="text-sm sm:text-xl font-display font-extrabold tracking-tight text-white whitespace-nowrap">
+              <h1 class="text-sm sm:text-xl font-display font-extrabold tracking-tight text-white truncate">
                 ClassTrack<span class="hidden sm:inline bg-clip-text text-transparent bg-gradient-to-r from-sky-300 to-emerald-300"> Pro</span>
               </h1>
               <p id="header-institute-sub" class="hidden lg:block text-[11px] text-slate-400 truncate">Tuition Attendance &amp; Fee Suite</p>
@@ -339,8 +339,8 @@
           </nav>
         </div>
 
-        <!-- Center: Sleek Glass Month Pill -->
-        <div class="glass-pill flex items-center rounded-full p-0.5 sm:p-1 shrink-0">
+        <!-- Center: Sleek Glass Month Pill (hidden when logged out to keep mobile header uncluttered) -->
+        <div id="header-month-pill" class="hidden glass-pill flex items-center rounded-full p-0.5 sm:p-1 shrink-0">
           <button id="btn-prev-month" type="button" title="Previous Month" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
@@ -374,7 +374,7 @@
             <span class="hidden xl:inline">Install</span>
           </button>
 
-          <button id="btn-open-tuition" type="button" title="Tuition / Fee Slip Setup" class="glass-pill w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 rounded-full flex items-center justify-center sm:space-x-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 active:scale-95 transition-all">
+          <button id="btn-open-tuition" type="button" title="Tuition / Fee Slip Setup" class="hidden glass-pill w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 rounded-full flex items-center justify-center sm:space-x-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 active:scale-95 transition-all">
             <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             <span class="hidden sm:inline">Setup</span>
           </button>
@@ -569,6 +569,12 @@
                 <span>Bulk Add</span>
               </button>
 
+              <button id="btn-manage-batches" type="button" class="glass-pill inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-full text-xs font-semibold text-violet-200 border-violet-400/30 hover:bg-violet-500/20 active:scale-[0.97] transition-all">
+                <svg class="w-4 h-4 text-violet-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <span>Batches</span>
+                <span id="batches-count-badge" class="tabular-nums px-1.5 py-0.2 rounded-full bg-violet-500/25 text-violet-200 font-mono text-[10px]">0</span>
+              </button>
+
               <button id="btn-seed-sample" type="button" class="glass-pill inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 active:scale-[0.97] transition-all">
                 <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
                 <span>Sample Data</span>
@@ -605,10 +611,17 @@
             </div>
           </div>
 
-          <!-- Row 2: Horizontal Scrollable Aquamorphic Class Filter Chips -->
+          <!-- Row 2: Horizontal Scrollable Aquamorphic Class & Batch Filter Chips -->
           <div class="flex items-center space-x-2 pt-1 border-t border-white/[0.08]">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 shrink-0">Class:</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 shrink-0 w-12">Class:</span>
             <div id="students-class-chips" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 flex-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-2 pt-1 border-t border-white/[0.06]">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-300/80 shrink-0 w-12">Batch:</span>
+            <div id="students-batch-chips" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 flex-1">
               <!-- Populated dynamically -->
             </div>
           </div>
@@ -627,7 +640,7 @@
               <thead>
                 <tr class="border-b border-white/[0.09] bg-white/[0.04] text-slate-300 text-[11px] font-semibold uppercase tracking-wider">
                   <th scope="col" class="py-3.5 px-4 w-16 text-center">S.No</th>
-                  <th scope="col" class="py-3.5 px-4">Student &amp; Class</th>
+                  <th scope="col" class="py-3.5 px-4">Student, Class &amp; Batches</th>
                   <th scope="col" class="py-3.5 px-4">Joined</th>
                   <th scope="col" class="py-3.5 px-4">Contact</th>
                   <th scope="col" class="py-3.5 px-4">Active Month Fee</th>
@@ -714,6 +727,11 @@
                 <span id="absent-alerts-count" class="tabular-nums px-1.5 py-0.2 rounded-full bg-rose-500/30 text-rose-200 font-mono text-[10px]">0</span>
               </button>
 
+              <button id="btn-attendance-manage-batches" type="button" title="Manage Coaching Batches" class="glass-pill inline-flex items-center space-x-1.5 px-3 py-2 rounded-full text-xs font-semibold text-violet-200 border-violet-400/30 hover:bg-violet-500/20 active:scale-[0.97] transition-all">
+                <svg class="w-3.5 h-3.5 text-violet-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <span>Batches</span>
+              </button>
+
               <button id="btn-export-attendance-csv" type="button" title="Export Attendance CSV" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               </button>
@@ -724,10 +742,17 @@
             </div>
           </div>
 
-          <!-- Horizontal Class Filter Chips for Attendance -->
+          <!-- Horizontal Class & Batch Filter Chips for Attendance -->
           <div class="flex items-center space-x-2 pt-1 border-t border-white/[0.08]">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 shrink-0">Class:</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 shrink-0 w-12">Class:</span>
             <div id="attendance-class-chips" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 flex-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-2 pt-1 border-t border-white/[0.06]">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-300/80 shrink-0 w-12">Batch:</span>
+            <div id="attendance-batch-chips" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 flex-1">
               <!-- Populated dynamically -->
             </div>
           </div>
@@ -868,14 +893,32 @@
           </div>
         </div>
 
+        <!-- Enrolled Batches (Multi-Select) -->
+        <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.1] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-violet-200">Enrolled Batches (Multi-Select)</label>
+            <div class="flex items-center space-x-2">
+              <span id="student-selected-batches-count" class="text-[11px] font-mono text-sky-300">0 selected</span>
+              <button type="button" id="btn-student-open-batches" class="text-[11px] font-semibold text-violet-300 hover:text-white underline">+ Manage Batches</button>
+            </div>
+          </div>
+          <div id="student-batch-chips" class="flex flex-wrap gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+          <div id="student-batch-fee-helper" class="hidden flex items-center justify-between pt-1 border-t border-white/[0.08] text-[11px]">
+            <span class="text-slate-400">Combined Batch Fees: <strong id="student-batch-fee-sum" class="text-emerald-300 font-mono">₹0</strong></span>
+            <button type="button" id="btn-apply-batch-fee-sum" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold hover:bg-emerald-500/30">Use Total Fee</button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1.5">Parent Name</label>
             <input type="text" id="student-parent-name" class="glass-input w-full px-3.5 py-2.5 rounded-2xl text-white text-sm" placeholder="Optional" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Batch Timing</label>
-            <input type="text" id="student-batch-timing" class="glass-input w-full px-3.5 py-2.5 rounded-2xl text-white text-sm" placeholder="e.g. 4:00 PM - 5:30 PM" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Custom Timing Note</label>
+            <input type="text" id="student-batch-timing" class="glass-input w-full px-3.5 py-2.5 rounded-2xl text-white text-sm" placeholder="Auto or custom timing" />
           </div>
         </div>
 
@@ -1132,11 +1175,18 @@
         </button>
       </div>
 
-      <div class="pt-3.5 shrink-0">
+      <div class="pt-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div id="bulk-mode-segmented" class="segmented-control">
           <div id="bulk-mode-indicator" class="segmented-indicator"></div>
           <button id="bulk-tab-table" type="button" class="segmented-btn px-4 py-1.5 rounded-full text-xs font-semibold text-white">Table Rows</button>
           <button id="bulk-tab-paste" type="button" class="segmented-btn px-4 py-1.5 rounded-full text-xs font-medium text-slate-400">Quick Paste List</button>
+        </div>
+
+        <div class="glass-pill flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs">
+          <span class="text-slate-400 font-medium">Assign Batch:</span>
+          <select id="bulk-default-batch" class="bg-transparent text-violet-200 font-semibold focus:outline-none cursor-pointer">
+            <option value="" class="bg-[#0f172a] text-white">None</option>
+          </select>
         </div>
       </div>
 
@@ -1349,6 +1399,17 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         <div class="glass-card rounded-[20px] p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
+              <h4 class="text-sm font-display font-bold text-white">Enrolled Batches &amp; Attendance</h4>
+              <p id="drawer-batches-summary" class="text-[11px] text-violet-300">Loading batches...</p>
+            </div>
+            <button id="drawer-btn-manage-batches" type="button" class="text-[11px] font-semibold text-sky-300 hover:text-white underline">Manage</button>
+          </div>
+          <div id="drawer-batches-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="glass-card rounded-[20px] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
               <h4 id="drawer-year-title" class="text-sm font-display font-bold text-white">Yearly Attendance</h4>
               <p id="drawer-year-counts" class="text-xs text-slate-400 font-mono tabular-nums">Loading...</p>
             </div>
@@ -1389,6 +1450,98 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         </form>
       </div>
     </aside>
+  </div>
+
+  <!-- 11. BATCH MANAGEMENT & ROSTER ASSIGNMENT SHEET -->
+  <div id="modal-batches" class="modal-overlay no-print fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="glass-sheet animate-sheet w-full sm:max-w-3xl rounded-t-[28px] sm:rounded-[24px] p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] max-h-[92vh] flex flex-col">
+      <div class="sm:hidden w-10 h-1 rounded-full bg-white/25 mx-auto mb-3 shrink-0"></div>
+
+      <div class="flex items-center justify-between pb-3.5 border-b border-white/[0.1] shrink-0">
+        <div class="flex items-center space-x-3">
+          <div class="squircle w-9 h-9 bg-violet-500/20 text-violet-300 border border-violet-400/30 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-display font-bold text-white">Manage Coaching Batches</h3>
+            <p class="text-[11px] text-slate-400">Create batches, set timings &amp; assign multiple batches per student</p>
+          </div>
+        </div>
+        <button id="btn-close-batches-modal" type="button" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 flex-1 overflow-y-auto space-y-4 pr-1">
+        <!-- Create / Edit Batch Form -->
+        <form id="batch-form" class="glass-card rounded-[20px] p-4 space-y-3">
+          <input type="hidden" id="batch-form-id" value="">
+          <div class="flex items-center justify-between">
+            <h4 id="batch-form-title" class="text-xs font-bold uppercase tracking-wider text-violet-200">Create New Batch</h4>
+            <button type="button" id="btn-batch-form-reset" class="hidden text-[11px] text-slate-400 hover:text-white underline">Cancel Edit</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Batch Name *</label>
+              <input type="text" id="batch-name" required class="glass-input w-full px-3 py-2 rounded-xl text-white text-xs sm:text-sm" placeholder="e.g. Morning Maths" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Timing</label>
+              <input type="text" id="batch-timing" class="glass-input w-full px-3 py-2 rounded-xl text-white text-xs sm:text-sm" placeholder="e.g. 7:00 AM - 8:00 AM" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Subject / Class Tag</label>
+              <input type="text" id="batch-subject" class="glass-input w-full px-3 py-2 rounded-xl text-white text-xs sm:text-sm" placeholder="e.g. Maths • Class 10" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Monthly Fee (₹)</label>
+              <input type="number" id="batch-fee" min="0" class="glass-input w-full px-3 py-2 rounded-xl text-white font-mono text-xs sm:text-sm tabular-nums" placeholder="Optional e.g. 1000" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center space-x-1.5" id="batch-color-picker">
+                <button type="button" data-batch-color="sky" class="w-5 h-5 rounded-full bg-sky-400 ring-2 ring-white" title="Sky"></button>
+                <button type="button" data-batch-color="emerald" class="w-5 h-5 rounded-full bg-emerald-400 opacity-60 hover:opacity-100" title="Mint"></button>
+                <button type="button" data-batch-color="violet" class="w-5 h-5 rounded-full bg-violet-400 opacity-60 hover:opacity-100" title="Violet"></button>
+                <button type="button" data-batch-color="amber" class="w-5 h-5 rounded-full bg-amber-400 opacity-60 hover:opacity-100" title="Amber"></button>
+                <button type="button" data-batch-color="rose" class="w-5 h-5 rounded-full bg-rose-400 opacity-60 hover:opacity-100" title="Coral"></button>
+              </div>
+              <input type="hidden" id="batch-color-value" value="sky">
+              <button type="submit" class="px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-sky-400 to-blue-600 text-white shadow active:scale-95 transition-all shrink-0">
+                <span id="btn-save-batch-text">Add Batch</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Batch Roster Assignment Panel (shown when assigning students to a batch) -->
+        <div id="batch-roster-panel" class="hidden glass-card rounded-[20px] p-4 border-sky-400/35 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 id="batch-roster-title" class="text-sm font-bold text-white">Assign Students to Batch</h4>
+              <p class="text-[11px] text-slate-400">Check students attending this batch (students can be in multiple batches)</p>
+            </div>
+            <button type="button" id="btn-close-batch-roster" class="text-xs text-slate-400 hover:text-white underline">Close</button>
+          </div>
+          <div id="batch-roster-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1"></div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/[0.08]">
+            <span id="batch-roster-selected-count" class="text-xs font-mono text-sky-300 tabular-nums">0 selected</span>
+            <button type="button" id="btn-save-batch-roster" class="px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-400 to-teal-600 text-white active:scale-95 transition-all">
+              Save Batch Students
+            </button>
+          </div>
+        </div>
+
+        <!-- Existing Batches List -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Active Batches</h4>
+          <div id="batches-list-container" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Hidden JSON Backup Restore File Input -->
@@ -1486,21 +1639,28 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       userSetAttendanceViewMode: false,
       rollcallDay: new Date().getDate(),
       students: {},
+      batches: {},
       attendance: {},
+      batchAttendance: {},
       holidays: {},
       filterStatus: "all",
       studentClassFilter: "all",
+      studentBatchFilter: "all",
       attendanceClassFilter: "all",
+      attendanceBatchFilter: "all",
       searchQuery: "",
       institute: { ...DEFAULT_INSTITUTE },
       isConnected: false,
       rtdbUnsubscribers: [],
       attendanceUnsubscribe: null,
+      batchAttendanceUnsubscribe: null,
       holidaysUnsubscribe: null,
       connectedUnsubscribe: null,
       activeDrawerStudentId: null,
       activeReceiptStudentId: null,
       activeReceiptMonth: null,
+      activeStudentModalBatches: [],
+      activeRosterBatchId: null,
       deferredInstallPrompt: null,
       sentAbsentAlerts: {}
     };
@@ -1545,6 +1705,97 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         month: shortMonth ? "short" : "long",
         year: "numeric"
       });
+    }
+
+    const BATCH_COLORS = {
+      sky: {
+        dot: "bg-sky-400",
+        pill: "bg-sky-500/15 text-sky-200 border-sky-400/35",
+        activeChip: "bg-gradient-to-r from-sky-400 to-blue-600 text-white border-sky-300/40 shadow-md shadow-sky-500/20",
+        bar: "from-sky-400 to-blue-500"
+      },
+      emerald: {
+        dot: "bg-emerald-400",
+        pill: "bg-emerald-500/15 text-emerald-200 border-emerald-400/35",
+        activeChip: "bg-gradient-to-r from-emerald-400 to-teal-600 text-white border-emerald-300/40 shadow-md shadow-emerald-500/20",
+        bar: "from-emerald-400 to-teal-500"
+      },
+      violet: {
+        dot: "bg-violet-400",
+        pill: "bg-violet-500/15 text-violet-200 border-violet-400/35",
+        activeChip: "bg-gradient-to-r from-violet-400 to-purple-600 text-white border-violet-300/40 shadow-md shadow-violet-500/20",
+        bar: "from-violet-400 to-purple-500"
+      },
+      amber: {
+        dot: "bg-amber-400",
+        pill: "bg-amber-500/15 text-amber-200 border-amber-400/35",
+        activeChip: "bg-gradient-to-r from-amber-400 to-orange-500 text-white border-amber-300/40 shadow-md shadow-amber-500/20",
+        bar: "from-amber-400 to-orange-500"
+      },
+      rose: {
+        dot: "bg-rose-400",
+        pill: "bg-rose-500/15 text-rose-200 border-rose-400/35",
+        activeChip: "bg-gradient-to-r from-rose-400 to-pink-600 text-white border-rose-300/40 shadow-md shadow-rose-500/20",
+        bar: "from-rose-400 to-pink-500"
+      }
+    };
+
+    function getBatchColorClasses(color) {
+      return BATCH_COLORS[color] || BATCH_COLORS.sky;
+    }
+
+    function getSortedBatchesList() {
+      return Object.entries(state.batches || {}).sort((a, b) => {
+        const nameA = (a[1]?.name || "").toLowerCase();
+        const nameB = (b[1]?.name || "").toLowerCase();
+        return nameA.localeCompare(nameB, undefined, { numeric: true });
+      });
+    }
+
+    function getStudentBatchIds(student) {
+      if (!student || !Array.isArray(student.batches)) return [];
+      const seen = new Set();
+      return student.batches.filter(bid => {
+        if (!bid || !state.batches[bid] || seen.has(bid)) return false;
+        seen.add(bid);
+        return true;
+      });
+    }
+
+    function getStudentBatches(student) {
+      return getStudentBatchIds(student).map(id => ({ id, ...state.batches[id] }));
+    }
+
+    function getBatchStudentCount(batchId) {
+      return Object.values(state.students || {}).filter(s => Array.isArray(s.batches) && s.batches.includes(batchId)).length;
+    }
+
+    function getStudentBatchesFeeSum(batchIds) {
+      return (batchIds || []).reduce((sum, bid) => sum + (Number(state.batches[bid]?.feeAmount) || 0), 0);
+    }
+
+    function getAttendanceCellValue(studentId, day, batchFilter = state.attendanceBatchFilter, attendObj = state.attendance, batchAttendObj = state.batchAttendance, studentObj = state.students?.[studentId]) {
+      if (!batchFilter || batchFilter === "all") {
+        return attendObj?.[studentId]?.[day] || "";
+      }
+      const explicit = batchAttendObj?.[batchFilter]?.[studentId]?.[day];
+      if (explicit) return explicit;
+      const enrolled = getStudentBatchIds(studentObj);
+      if (enrolled.length <= 1 && (!enrolled.length || enrolled[0] === batchFilter)) {
+        return attendObj?.[studentId]?.[day] || "";
+      }
+      return "";
+    }
+
+    function computeOverallMarkFromBatches(studentId, day, batchAttendObj = state.batchAttendance) {
+      const student = state.students[studentId];
+      const enrolled = getStudentBatchIds(student);
+      if (enrolled.length === 0) return state.attendance?.[studentId]?.[day] || "";
+      const marks = enrolled.map(bid => batchAttendObj?.[bid]?.[studentId]?.[day] || "").filter(Boolean);
+      if (marks.includes("P")) return "P";
+      if (marks.includes("L")) return "L";
+      if (marks.includes("A")) return "A";
+      return "";
     }
 
     function getInstituteDisplayName() {
@@ -1917,11 +2168,14 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           firebaseConfig = { ...defaultFirebaseConfig };
           if (state.isDemoMode) {
             state.students = {};
+            state.batches = {};
             state.attendance = {};
+            state.batchAttendance = {};
             state.holidays = {};
             state.institute = { ...DEFAULT_INSTITUTE };
             updateTuitionUI();
             refreshClassChips();
+            refreshBatchChips();
             renderStudentsView();
             renderAttendanceViews();
             updateStats();
@@ -1939,6 +2193,10 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (state.attendanceUnsubscribe) {
         try { state.attendanceUnsubscribe(); } catch (e) {}
         state.attendanceUnsubscribe = null;
+      }
+      if (state.batchAttendanceUnsubscribe) {
+        try { state.batchAttendanceUnsubscribe(); } catch (e) {}
+        state.batchAttendanceUnsubscribe = null;
       }
       if (state.holidaysUnsubscribe) {
         try { state.holidaysUnsubscribe(); } catch (e) {}
@@ -1978,7 +2236,29 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       });
       state.rtdbUnsubscribers.push(unsubProfile);
 
-      // 2. Students
+      // 2. Batches
+      const batchesRef = ref(database, `attendance/${uid}/batches`);
+      const unsubBatches = onValue(batchesRef, (snapshot) => {
+        state.batches = snapshot.val() || {};
+        refreshBatchChips();
+        renderStudentsView();
+        renderAttendanceViews();
+        updateStats();
+        if (!document.getElementById("modal-batches")?.classList.contains("hidden")) {
+          renderBatchesList();
+          if (state.activeRosterBatchId && state.batches[state.activeRosterBatchId]) {
+            openBatchRosterPanel(state.activeRosterBatchId);
+          }
+        }
+        if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) {
+          renderStudentDrawerContent(state.activeDrawerStudentId);
+        }
+      }, (error) => {
+        showToast("Error loading batches: " + error.message, "error");
+      });
+      state.rtdbUnsubscribers.push(unsubBatches);
+
+      // 3. Students
       const studentsRef = ref(database, `attendance/${uid}/students`);
       const unsubStudents = onValue(studentsRef, async (snapshot) => {
         let data = snapshot.val();
@@ -1994,9 +2274,13 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         }
         state.students = data || {};
         refreshClassChips();
+        refreshBatchChips();
         renderStudentsView();
         renderAttendanceViews();
         updateStats();
+        if (!document.getElementById("modal-batches")?.classList.contains("hidden")) {
+          renderBatchesList();
+        }
         if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) {
           renderStudentDrawerContent(state.activeDrawerStudentId);
         }
@@ -2005,7 +2289,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       });
       state.rtdbUnsubscribers.push(unsubStudents);
 
-      // 3. Monthly Attendance & Holidays
+      // 4. Monthly Attendance, Batch Records & Holidays
       attachAttendanceListener(uid, state.activeYearMonth);
     }
 
@@ -2042,9 +2326,34 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           renderRollCallView();
           updateAbsentAlertsBadge();
           updateStats();
+          if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) {
+            renderStudentDrawerContent(state.activeDrawerStudentId);
+          }
         }
       }, (error) => {
         showToast("Error syncing attendance: " + error.message, "error");
+      });
+
+      const batchAttendRef = ref(database, `attendance/${uid}/batchRecords/${yearMonth}`);
+      state.batchAttendanceUnsubscribe = onValue(batchAttendRef, (snapshot) => {
+        if (state.activeYearMonth !== yearMonth) return;
+        const nextData = snapshot.val() || {};
+        const prevSerialized = JSON.stringify(state.batchAttendance);
+        const nextSerialized = JSON.stringify(nextData);
+        if (prevSerialized !== nextSerialized) {
+          state.batchAttendance = nextData;
+          if (!patchGridCellsFromState()) {
+            renderAttendanceGrid();
+          }
+          renderRollCallView();
+          updateAbsentAlertsBadge();
+          updateStats();
+          if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) {
+            renderStudentDrawerContent(state.activeDrawerStudentId);
+          }
+        }
+      }, (error) => {
+        showToast("Error syncing batch attendance: " + error.message, "error");
       });
 
       const holidaysRef = ref(database, `attendance/${uid}/holidays/${yearMonth}`);
@@ -2065,6 +2374,8 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("auth-view")?.classList.remove("hidden");
       document.getElementById("desktop-nav-tabs")?.classList.remove("md:hidden");
       document.getElementById("mobile-glass-dock")?.classList.remove("hidden");
+      document.getElementById("header-month-pill")?.classList.remove("hidden");
+      document.getElementById("btn-open-tuition")?.classList.remove("hidden");
 
       renderAuthSection();
       updateConnectionStatusUI();
@@ -2077,8 +2388,12 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
     function onUserLoggedOut() {
       detachRTDBListeners();
       state.students = {};
+      state.batches = {};
       state.attendance = {};
+      state.batchAttendance = {};
       state.holidays = {};
+      state.studentBatchFilter = "all";
+      state.attendanceBatchFilter = "all";
       state.currentUser = null;
       state.institute = { ...DEFAULT_INSTITUTE };
       updateTuitionUI();
@@ -2088,6 +2403,8 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("unauth-view")?.classList.remove("hidden");
       document.getElementById("desktop-nav-tabs")?.classList.add("md:hidden");
       document.getElementById("mobile-glass-dock")?.classList.add("hidden");
+      document.getElementById("header-month-pill")?.classList.add("hidden");
+      document.getElementById("btn-open-tuition")?.classList.add("hidden");
 
       renderAuthSection();
       updateConnectionStatusUI();
@@ -2122,16 +2439,18 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
     function readDemoStorage() {
       const cached = localStorage.getItem("classtrack_demo_data");
-      if (!cached) return { students: {}, attendance: {}, holidays: {} };
+      if (!cached) return { students: {}, batches: {}, attendance: {}, batchAttendance: {}, holidays: {} };
       try {
         const parsed = JSON.parse(cached);
         return {
           students: parsed.students || {},
+          batches: parsed.batches || {},
           attendance: parsed.attendance || {},
+          batchAttendance: parsed.batchAttendance || {},
           holidays: parsed.holidays || {}
         };
       } catch (e) {
-        return { students: {}, attendance: {}, holidays: {} };
+        return { students: {}, batches: {}, attendance: {}, batchAttendance: {}, holidays: {} };
       }
     }
 
@@ -2140,9 +2459,14 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       const existing = readDemoStorage();
       const merged = {
         students: state.students,
+        batches: state.batches,
         attendance: {
           ...existing.attendance,
           [state.activeYearMonth]: state.attendance
+        },
+        batchAttendance: {
+          ...existing.batchAttendance,
+          [state.activeYearMonth]: state.batchAttendance
         },
         holidays: {
           ...existing.holidays,
@@ -2165,7 +2489,9 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (cached) {
         const parsed = readDemoStorage();
         state.students = parsed.students;
+        state.batches = parsed.batches;
         state.attendance = parsed.attendance?.[state.activeYearMonth] || {};
+        state.batchAttendance = parsed.batchAttendance?.[state.activeYearMonth] || {};
         state.holidays = parsed.holidays?.[state.activeYearMonth] || {};
       } else {
         seedSampleData(false);
@@ -2185,6 +2511,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
       onUserAuthenticated(state.currentUser.uid);
       refreshClassChips();
+      refreshBatchChips();
       renderStudentsView();
       renderAttendanceViews();
       updateStats();
@@ -2234,6 +2561,10 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             </div>
 
             <div class="py-1">
+              <button id="menu-btn-batches" type="button" class="w-full text-left px-4 py-2.5 hover:bg-white/10 text-violet-200 flex items-center space-x-2.5">
+                <svg class="w-4 h-4 text-violet-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <span>Manage Batches</span>
+              </button>
               <button id="menu-btn-tuition" type="button" class="w-full text-left px-4 py-2.5 hover:bg-white/10 text-sky-200 flex items-center space-x-2.5">
                 <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
                 <span>Tuition / Slip Setup</span>
@@ -2268,6 +2599,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         e.stopPropagation();
         userMenu?.classList.toggle("hidden");
       });
+      document.getElementById("menu-btn-batches")?.addEventListener("click", () => { userMenu?.classList.add("hidden"); openBatchesModal(); });
       document.getElementById("menu-btn-tuition")?.addEventListener("click", () => { userMenu?.classList.add("hidden"); openTuitionModal(); });
       document.getElementById("menu-btn-backup")?.addEventListener("click", () => { userMenu?.classList.add("hidden"); exportFullBackupJSON(); });
       document.getElementById("menu-btn-restore")?.addEventListener("click", () => { userMenu?.classList.add("hidden"); document.getElementById("restore-backup-input")?.click(); });
@@ -2329,11 +2661,85 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       updateBatchMarkButtonText();
     }
 
+    function refreshBatchChips() {
+      const sortedBatches = getSortedBatchesList();
+      if (state.studentBatchFilter !== "all" && !state.batches[state.studentBatchFilter]) {
+        state.studentBatchFilter = "all";
+      }
+      if (state.attendanceBatchFilter !== "all" && !state.batches[state.attendanceBatchFilter]) {
+        state.attendanceBatchFilter = "all";
+      }
+
+      const batchesBadge = document.getElementById("batches-count-badge");
+      if (batchesBadge) batchesBadge.textContent = sortedBatches.length;
+
+      const bulkSelect = document.getElementById("bulk-default-batch");
+      if (bulkSelect) {
+        const prevVal = bulkSelect.value || (state.studentBatchFilter !== "all" ? state.studentBatchFilter : "");
+        bulkSelect.innerHTML = `<option value="" class="bg-slate-900">-- No Batch (Assign Later) --</option>` +
+          sortedBatches.map(([id, b]) => {
+            const label = b.timing ? `${b.name} (${b.timing})` : b.name;
+            return `<option value="${escapeHtml(id)}" class="bg-slate-900">${escapeHtml(label)}</option>`;
+          }).join("");
+        if (prevVal && state.batches[prevVal]) bulkSelect.value = prevVal;
+      }
+
+      const renderBatchChipsInto = (containerId, activeBatchId, onSelect) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const allCls = activeBatchId === "all"
+          ? "bg-gradient-to-r from-violet-400 to-purple-600 text-white border-violet-300/50 shadow-md shadow-purple-600/25 font-bold"
+          : "glass-pill text-slate-300 hover:text-white hover:bg-white/10 font-medium";
+
+        let html = `<button type="button" data-batch-chip="all" class="px-3 py-1 rounded-full text-xs whitespace-nowrap border active:scale-95 transition-all shrink-0 ${allCls}">All Batches</button>`;
+        html += sortedBatches.map(([id, batch]) => {
+          const isActive = id === activeBatchId;
+          const colors = getBatchColorClasses(batch.color);
+          const count = getBatchStudentCount(id);
+          const chipCls = isActive
+            ? `${colors.activeChip} font-bold`
+            : "glass-pill text-slate-300 hover:text-white hover:bg-white/10 font-medium";
+          const dotCls = isActive ? "bg-white" : colors.dot;
+          return `
+            <button type="button" data-batch-chip="${escapeHtml(id)}" class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs whitespace-nowrap border active:scale-95 transition-all shrink-0 ${chipCls}">
+              <span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>
+              <span>${escapeHtml(batch.name)}</span>
+              <span class="opacity-75 font-mono text-[10px] tabular-nums">(${count})</span>
+            </button>`;
+        }).join("");
+
+        el.innerHTML = html;
+        el.querySelectorAll("[data-batch-chip]").forEach(btn => {
+          btn.addEventListener("click", () => onSelect(btn.dataset.batchChip));
+        });
+      };
+
+      renderBatchChipsInto("students-batch-chips", state.studentBatchFilter, (batchId) => {
+        state.studentBatchFilter = batchId;
+        refreshBatchChips();
+        renderStudentsView();
+        updateStats();
+      });
+
+      renderBatchChipsInto("attendance-batch-chips", state.attendanceBatchFilter, (batchId) => {
+        state.attendanceBatchFilter = batchId;
+        refreshBatchChips();
+        updateBatchMarkButtonText();
+        renderAttendanceViews();
+      });
+
+      updateBatchMarkButtonText();
+    }
+
     function updateBatchMarkButtonText() {
       const btnMarkText = document.getElementById("btn-mark-today-present-text");
-      if (btnMarkText) {
-        btnMarkText.textContent = state.attendanceClassFilter === "all" ? "Mark All Present" : `Mark ${state.attendanceClassFilter} Present`;
+      if (!btnMarkText) return;
+      const parts = [];
+      if (state.attendanceClassFilter !== "all") parts.push(state.attendanceClassFilter);
+      if (state.attendanceBatchFilter !== "all" && state.batches[state.attendanceBatchFilter]) {
+        parts.push(state.batches[state.attendanceBatchFilter].name);
       }
+      btnMarkText.textContent = parts.length === 0 ? "Mark All Present" : `Mark ${parts.join(" • ")} Present`;
     }
 
     // =========================================================================
@@ -2344,6 +2750,11 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       const uid = state.currentUser.uid;
       const existing = (studentId && state.students[studentId]) ? state.students[studentId] : {};
 
+      const cleanBatches = Array.from(new Set(
+        (Array.isArray(studentData.batches) ? studentData.batches : (existing.batches || []))
+          .filter(bid => Boolean(bid && state.batches[bid]))
+      ));
+
       const record = {
         sNo: Number(studentData.sNo) || 1,
         name: studentData.name.trim(),
@@ -2351,6 +2762,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         phone: studentData.phone.trim(),
         dateOfJoining: studentData.dateOfJoining || new Date().toISOString().split("T")[0],
         feeAmount: Number(studentData.feeAmount) || 1500,
+        batches: cleanBatches,
         parentName: (studentData.parentName ?? existing.parentName ?? "").trim(),
         batchTiming: (studentData.batchTiming ?? existing.batchTiming ?? "").trim(),
         notes: (studentData.notes ?? existing.notes ?? "").trim(),
@@ -2363,6 +2775,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         state.students[id] = record;
         saveDemoState();
         refreshClassChips();
+        refreshBatchChips();
         renderStudentsView();
         renderAttendanceViews();
         updateStats();
@@ -2395,6 +2808,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (state.isDemoMode) {
         studentsList.forEach((s, idx) => {
           const id = "std_" + (now + idx);
+          const cleanBatches = Array.from(new Set((s.batches || []).filter(bid => Boolean(bid && state.batches[bid]))));
           state.students[id] = {
             sNo: nextSNo++,
             name: s.name.trim(),
@@ -2402,12 +2816,14 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             phone: (s.phone || "").trim(),
             dateOfJoining: s.dateOfJoining || defaultJoining,
             feeAmount: Number(s.feeAmount) || 1500,
+            batches: cleanBatches,
             feeStatus: {},
             createdAt: now + idx
           };
         });
         saveDemoState();
         refreshClassChips();
+        refreshBatchChips();
         renderStudentsView();
         renderAttendanceViews();
         updateStats();
@@ -2419,6 +2835,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         const updates = {};
         studentsList.forEach((s, idx) => {
           const newRef = push(ref(database, `attendance/${uid}/students`));
+          const cleanBatches = Array.from(new Set((s.batches || []).filter(bid => Boolean(bid && state.batches[bid]))));
           updates[`attendance/${uid}/students/${newRef.key}`] = {
             sNo: nextSNo++,
             name: s.name.trim(),
@@ -2426,6 +2843,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             phone: (s.phone || "").trim(),
             dateOfJoining: s.dateOfJoining || defaultJoining,
             feeAmount: Number(s.feeAmount) || 1500,
+            batches: cleanBatches,
             feeStatus: {},
             createdAt: now + idx
           };
@@ -2444,16 +2862,27 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (state.isDemoMode) {
         delete state.students[studentId];
         delete state.attendance[studentId];
+        Object.keys(state.batchAttendance || {}).forEach(bid => {
+          if (state.batchAttendance[bid]?.[studentId]) delete state.batchAttendance[bid][studentId];
+        });
         const existing = readDemoStorage();
         Object.keys(existing.attendance || {}).forEach(ym => {
           if (existing.attendance[ym]?.[studentId]) delete existing.attendance[ym][studentId];
         });
+        Object.keys(existing.batchAttendance || {}).forEach(ym => {
+          Object.keys(existing.batchAttendance[ym] || {}).forEach(bid => {
+            if (existing.batchAttendance[ym][bid]?.[studentId]) delete existing.batchAttendance[ym][bid][studentId];
+          });
+        });
         localStorage.setItem("classtrack_demo_data", JSON.stringify({
           students: state.students,
+          batches: state.batches,
           attendance: { ...existing.attendance, [state.activeYearMonth]: state.attendance },
+          batchAttendance: { ...existing.batchAttendance, [state.activeYearMonth]: state.batchAttendance },
           holidays: existing.holidays || {}
         }));
         refreshClassChips();
+        refreshBatchChips();
         renderStudentsView();
         renderAttendanceViews();
         updateStats();
@@ -2463,8 +2892,13 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       }
 
       try {
-        await remove(ref(database, `attendance/${uid}/students/${studentId}`));
-        await remove(ref(database, `attendance/${uid}/records/${state.activeYearMonth}/${studentId}`));
+        const updates = {};
+        updates[`attendance/${uid}/students/${studentId}`] = null;
+        updates[`attendance/${uid}/records/${state.activeYearMonth}/${studentId}`] = null;
+        Object.keys(state.batches || {}).forEach(bid => {
+          updates[`attendance/${uid}/batchRecords/${state.activeYearMonth}/${bid}/${studentId}`] = null;
+        });
+        await update(ref(database), updates);
         if (state.activeDrawerStudentId === studentId) closeStudentDrawer();
         showToast("Student deleted from cloud", "info");
       } catch (err) {
@@ -2523,7 +2957,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       }
     }
 
-    async function setAttendanceValue(studentId, day, value) {
+    async function setAttendanceValue(studentId, day, value, batchOverride = state.attendanceBatchFilter) {
       if (!state.currentUser) return;
       if (state.holidays[day]) {
         showToast(`Day ${day} is marked Holiday (H). Unmark Holiday first.`, "warning");
@@ -2532,10 +2966,36 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
       const uid = state.currentUser.uid;
       const yearMonth = state.activeYearMonth;
+      const targetBatchId = batchOverride && batchOverride !== "all" && state.batches[batchOverride]
+        ? batchOverride
+        : null;
+
+      const enrolled = getStudentBatchIds(state.students[studentId]);
+      let nextOverallValue = value;
+      const singleMirroredBatchId = !targetBatchId && enrolled.length === 1 ? enrolled[0] : null;
+
+      if (targetBatchId) {
+        if (!state.batchAttendance[targetBatchId]) state.batchAttendance[targetBatchId] = {};
+        if (!state.batchAttendance[targetBatchId][studentId]) state.batchAttendance[targetBatchId][studentId] = {};
+        if (value) {
+          state.batchAttendance[targetBatchId][studentId][day] = value;
+        } else {
+          delete state.batchAttendance[targetBatchId][studentId][day];
+        }
+        nextOverallValue = computeOverallMarkFromBatches(studentId, day, state.batchAttendance);
+      } else if (singleMirroredBatchId) {
+        if (!state.batchAttendance[singleMirroredBatchId]) state.batchAttendance[singleMirroredBatchId] = {};
+        if (!state.batchAttendance[singleMirroredBatchId][studentId]) state.batchAttendance[singleMirroredBatchId][studentId] = {};
+        if (value) {
+          state.batchAttendance[singleMirroredBatchId][studentId][day] = value;
+        } else {
+          delete state.batchAttendance[singleMirroredBatchId][studentId][day];
+        }
+      }
 
       if (!state.attendance[studentId]) state.attendance[studentId] = {};
-      if (value) {
-        state.attendance[studentId][day] = value;
+      if (nextOverallValue) {
+        state.attendance[studentId][day] = nextOverallValue;
       } else {
         delete state.attendance[studentId][day];
       }
@@ -2545,6 +3005,9 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       updateRollCallSingleCardDOM(studentId, day);
       updateAbsentAlertsBadge();
       updateStats();
+      if (state.activeDrawerStudentId === studentId) {
+        renderStudentDrawerContent(studentId);
+      }
 
       if (state.isDemoMode) {
         saveDemoState();
@@ -2552,11 +3015,23 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       }
 
       try {
-        const cellRef = ref(database, `attendance/${uid}/records/${yearMonth}/${studentId}/${day}`);
-        if (value) {
-          await set(cellRef, value);
+        if (targetBatchId) {
+          const updates = {};
+          updates[`attendance/${uid}/batchRecords/${yearMonth}/${targetBatchId}/${studentId}/${day}`] = value || null;
+          updates[`attendance/${uid}/records/${yearMonth}/${studentId}/${day}`] = nextOverallValue || null;
+          await update(ref(database), updates);
+        } else if (singleMirroredBatchId) {
+          const updates = {};
+          updates[`attendance/${uid}/records/${yearMonth}/${studentId}/${day}`] = value || null;
+          updates[`attendance/${uid}/batchRecords/${yearMonth}/${singleMirroredBatchId}/${studentId}/${day}`] = value || null;
+          await update(ref(database), updates);
         } else {
-          await remove(cellRef);
+          const cellRef = ref(database, `attendance/${uid}/records/${yearMonth}/${studentId}/${day}`);
+          if (value) {
+            await set(cellRef, value);
+          } else {
+            await remove(cellRef);
+          }
         }
       } catch (err) {
         showToast("Attendance sync error: " + err.message, "error");
@@ -2579,9 +3054,15 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (state.attendanceClassFilter && state.attendanceClassFilter !== "all") {
         studentEntries = studentEntries.filter(([, s]) => (s.studentClass || "Class 10") === state.attendanceClassFilter);
       }
+      const activeBatchId = state.attendanceBatchFilter && state.attendanceBatchFilter !== "all" && state.batches[state.attendanceBatchFilter]
+        ? state.attendanceBatchFilter
+        : null;
+      if (activeBatchId) {
+        studentEntries = studentEntries.filter(([, s]) => getStudentBatchIds(s).includes(activeBatchId));
+      }
 
       if (studentEntries.length === 0) {
-        showToast("No students in selected class", "warning");
+        showToast("No students in selected class/batch", "warning");
         return;
       }
 
@@ -2593,29 +3074,63 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
       const isCurrentMonth = state.activeYearMonth === getCurrentYearMonth();
       const executeMark = async () => {
-        const prevSnapshot = {};
-        studentEntries.forEach(([id]) => {
-          prevSnapshot[id] = state.attendance[id]?.[targetDay] || null;
-          if (!state.attendance[id]) state.attendance[id] = {};
-          state.attendance[id][targetDay] = "P";
+        const prevOverall = {};
+        const prevBatch = {};
+
+        studentEntries.forEach(([id, s]) => {
+          prevOverall[id] = state.attendance[id]?.[targetDay] || null;
+          if (activeBatchId) {
+            prevBatch[id] = state.batchAttendance[activeBatchId]?.[id]?.[targetDay] || null;
+            if (!state.batchAttendance[activeBatchId]) state.batchAttendance[activeBatchId] = {};
+            if (!state.batchAttendance[activeBatchId][id]) state.batchAttendance[activeBatchId][id] = {};
+            state.batchAttendance[activeBatchId][id][targetDay] = "P";
+            const nextOverall = computeOverallMarkFromBatches(id, targetDay, state.batchAttendance);
+            if (!state.attendance[id]) state.attendance[id] = {};
+            state.attendance[id][targetDay] = nextOverall;
+          } else {
+            if (!state.attendance[id]) state.attendance[id] = {};
+            state.attendance[id][targetDay] = "P";
+            const enrolled = getStudentBatchIds(s);
+            if (enrolled.length === 1) {
+              const bId = enrolled[0];
+              prevBatch[id] = { bId, val: state.batchAttendance[bId]?.[id]?.[targetDay] || null };
+              if (!state.batchAttendance[bId]) state.batchAttendance[bId] = {};
+              if (!state.batchAttendance[bId][id]) state.batchAttendance[bId][id] = {};
+              state.batchAttendance[bId][id][targetDay] = "P";
+            }
+          }
         });
 
         renderAttendanceViews();
         updateStats();
 
         const restorePrevious = async () => {
+          const updates = {};
+          const uid = state.currentUser?.uid;
           studentEntries.forEach(([id]) => {
             if (!state.attendance[id]) state.attendance[id] = {};
-            if (prevSnapshot[id]) state.attendance[id][targetDay] = prevSnapshot[id];
+            if (prevOverall[id]) state.attendance[id][targetDay] = prevOverall[id];
             else delete state.attendance[id][targetDay];
+            if (uid) updates[`attendance/${uid}/records/${state.activeYearMonth}/${id}/${targetDay}`] = prevOverall[id] || null;
+
+            if (activeBatchId) {
+              if (!state.batchAttendance[activeBatchId]) state.batchAttendance[activeBatchId] = {};
+              if (!state.batchAttendance[activeBatchId][id]) state.batchAttendance[activeBatchId][id] = {};
+              if (prevBatch[id]) state.batchAttendance[activeBatchId][id][targetDay] = prevBatch[id];
+              else delete state.batchAttendance[activeBatchId][id][targetDay];
+              if (uid) updates[`attendance/${uid}/batchRecords/${state.activeYearMonth}/${activeBatchId}/${id}/${targetDay}`] = prevBatch[id] || null;
+            } else if (prevBatch[id]) {
+              const { bId, val } = prevBatch[id];
+              if (!state.batchAttendance[bId]) state.batchAttendance[bId] = {};
+              if (!state.batchAttendance[bId][id]) state.batchAttendance[bId][id] = {};
+              if (val) state.batchAttendance[bId][id][targetDay] = val;
+              else delete state.batchAttendance[bId][id][targetDay];
+              if (uid) updates[`attendance/${uid}/batchRecords/${state.activeYearMonth}/${bId}/${id}/${targetDay}`] = val || null;
+            }
           });
           if (state.isDemoMode) {
             saveDemoState();
-          } else if (state.currentUser && database) {
-            const updates = {};
-            studentEntries.forEach(([id]) => {
-              updates[`attendance/${state.currentUser.uid}/records/${state.activeYearMonth}/${id}/${targetDay}`] = prevSnapshot[id] || null;
-            });
+          } else if (uid && database) {
             await update(ref(database), updates);
           }
           renderAttendanceViews();
@@ -2631,8 +3146,17 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
         try {
           const updates = {};
-          studentEntries.forEach(([id]) => {
-            updates[`attendance/${state.currentUser.uid}/records/${state.activeYearMonth}/${id}/${targetDay}`] = "P";
+          const uid = state.currentUser.uid;
+          studentEntries.forEach(([id, s]) => {
+            updates[`attendance/${uid}/records/${state.activeYearMonth}/${id}/${targetDay}`] = state.attendance[id]?.[targetDay] || "P";
+            if (activeBatchId) {
+              updates[`attendance/${uid}/batchRecords/${state.activeYearMonth}/${activeBatchId}/${id}/${targetDay}`] = "P";
+            } else {
+              const enrolled = getStudentBatchIds(s);
+              if (enrolled.length === 1) {
+                updates[`attendance/${uid}/batchRecords/${state.activeYearMonth}/${enrolled[0]}/${id}/${targetDay}`] = "P";
+              }
+            }
           });
           await update(ref(database), updates);
           showToast(`Day ${targetDay} marked Present (${studentEntries.length})`, "success", 5000, restorePrevious);
@@ -2755,12 +3279,18 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         const fee = normalizeFeeRecord(s.feeStatus?.[state.activeYearMonth], s.feeAmount);
         if (state.filterStatus !== "all" && fee.status !== state.filterStatus) return false;
         if (state.studentClassFilter !== "all" && (s.studentClass || "Class 10") !== state.studentClassFilter) return false;
+        if (state.studentBatchFilter !== "all" && !getStudentBatchIds(s).includes(state.studentBatchFilter)) return false;
         if (state.searchQuery) {
           const q = state.searchQuery.toLowerCase();
+          const batchMatch = getStudentBatches(s).some(b =>
+            (b.name || "").toLowerCase().includes(q) || (b.subject || "").toLowerCase().includes(q)
+          );
           return (
             (s.name || "").toLowerCase().includes(q) ||
             (s.phone || "").toLowerCase().includes(q) ||
             (s.studentClass || "").toLowerCase().includes(q) ||
+            (s.batchTiming || "").toLowerCase().includes(q) ||
+            batchMatch ||
             String(s.sNo || "").includes(q)
           );
         }
@@ -2768,6 +3298,21 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       });
       filtered.sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
       return filtered;
+    }
+
+    function buildStudentBatchPillsHTML(student) {
+      const batches = getStudentBatches(student);
+      if (batches.length === 0) {
+        return student.batchTiming
+          ? `<p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(student.batchTiming)}</p>`
+          : "";
+      }
+      const countBadge = `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/35 tabular-nums shrink-0">${batches.length} ${batches.length === 1 ? "Batch" : "Batches"}</span>`;
+      const chips = batches.map(b => {
+        const c = getBatchColorClasses(b.color);
+        return `<span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${c.pill}" title="${escapeHtml(b.timing || b.name)}"><span class="w-1.5 h-1.5 rounded-full ${c.dot}"></span><span>${escapeHtml(b.name)}</span></span>`;
+      }).join("");
+      return `<div class="flex flex-wrap items-center gap-1 mt-1">${countBadge}${chips}</div>`;
     }
 
     function buildFeeStatusPillHTML(id, fee) {
@@ -2845,6 +3390,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         const joinedStr = formatShortDate(student.dateOfJoining);
         const feePill = buildFeeStatusPillHTML(id, fee);
         const waBtn = buildWhatsAppButtonHTML(id, fee);
+        const batchesHTML = buildStudentBatchPillsHTML(student);
         const slipTitle = fee.status === "Paid" ? "Print Official Fee Receipt" : fee.status === "Partial" ? "Print Partial Fee Slip" : "Print Fee Demand Slip";
 
         // Desktop Row
@@ -2857,9 +3403,9 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                 <div class="min-w-0">
                   <div class="flex items-center space-x-2">
                     <button type="button" data-action="open-profile" data-id="${id}" class="font-semibold text-white hover:text-sky-300 hover:underline text-left truncate transition-colors">${escapeHtml(student.name)}</button>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/25">${escapeHtml(studentClass)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/25 shrink-0">${escapeHtml(studentClass)}</span>
                   </div>
-                  ${student.batchTiming ? `<p class="text-[11px] text-slate-400 truncate">${escapeHtml(student.batchTiming)}</p>` : ""}
+                  ${batchesHTML}
                 </div>
               </div>
             </td>
@@ -2904,6 +3450,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                     <span>&bull;</span>
                     <a href="tel:${escapeHtml(student.phone)}" class="font-mono text-sky-300">${escapeHtml(student.phone)}</a>
                   </div>
+                  ${batchesHTML}
                 </div>
               </div>
               <div class="flex items-center space-x-1 shrink-0">
@@ -2984,6 +3531,9 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (state.attendanceClassFilter && state.attendanceClassFilter !== "all") {
         entries = entries.filter(([, s]) => (s.studentClass || "Class 10") === state.attendanceClassFilter);
       }
+      if (state.attendanceBatchFilter && state.attendanceBatchFilter !== "all" && state.batches[state.attendanceBatchFilter]) {
+        entries = entries.filter(([, s]) => getStudentBatchIds(s).includes(state.attendanceBatchFilter));
+      }
       entries.sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
       return entries;
     }
@@ -3019,12 +3569,11 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       };
     }
 
-    function computeStudentRowSummary(studentId, daysCount) {
-      const att = state.attendance[studentId] || {};
+    function computeStudentRowSummary(studentId, daysCount, batchFilter = state.attendanceBatchFilter) {
       let p = 0, a = 0, l = 0;
       for (let d = 1; d <= daysCount; d++) {
         if (state.holidays[d]) continue;
-        const v = att[d];
+        const v = getAttendanceCellValue(studentId, d, batchFilter, state.attendance, state.batchAttendance, state.students?.[studentId]);
         if (v === "P") p++;
         else if (v === "A") a++;
         else if (v === "L") l++;
@@ -3084,7 +3633,10 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       // Update Print Header metadata
       const printMeta = document.getElementById("print-register-meta");
       if (printMeta) {
-        printMeta.textContent = `${getMonthLabel(state.activeYearMonth)} • ${state.attendanceClassFilter === "all" ? "All Classes" : state.attendanceClassFilter}`;
+        const batchLabel = state.attendanceBatchFilter !== "all" && state.batches[state.attendanceBatchFilter]
+          ? state.batches[state.attendanceBatchFilter].name
+          : "All Batches";
+        printMeta.textContent = `${getMonthLabel(state.activeYearMonth)} • ${state.attendanceClassFilter === "all" ? "All Classes" : state.attendanceClassFilter} • ${batchLabel}`;
       }
 
       let headHtml = `
@@ -3131,13 +3683,13 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       let bodyHtml = "";
 
       studentEntries.forEach(([studentId, student]) => {
-        const studentAttendance = state.attendance[studentId] || {};
         const { p, a, l, pct } = computeStudentRowSummary(studentId, daysCount);
+        const batches = getStudentBatches(student);
         let rowCells = "";
 
         for (let day = 1; day <= daysCount; day++) {
           const isHoliday = Boolean(state.holidays[day]);
-          const val = studentAttendance[day] || "";
+          const val = getAttendanceCellValue(studentId, day, state.attendanceBatchFilter, state.attendance, state.batchAttendance, student);
           if (!isHoliday && val === "P") dailyPresentTotals[day]++;
 
           const dow = getDayOfWeek(state.activeYearMonth, day);
@@ -3157,13 +3709,19 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         }
 
         const pctCls = pct >= 75 ? "text-emerald-300 bg-emerald-500/15" : pct >= 50 ? "text-amber-300 bg-amber-500/15" : "text-rose-300 bg-rose-500/15";
+        const batchBadge = batches.length > 0
+          ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30 tabular-nums" title="${escapeHtml(batches.map(b => b.name).join(", "))}">${batches.length}B</span>`
+          : "";
         bodyHtml += `
           <tr data-student-id="${studentId}" class="hover:bg-white/[0.03] transition-colors group">
             <td class="sticky-col-1 bg-[#0b1120] group-hover:bg-[#131d33] py-2 px-2 text-center font-mono text-xs font-semibold text-slate-400 border-r border-white/[0.08] tabular-nums">#${student.sNo || "-"}</td>
             <td class="sticky-col-2 sticky-shadow bg-[#0b1120] group-hover:bg-[#131d33] py-2 px-3 text-left border-r border-white/[0.1] whitespace-nowrap">
-              <div class="flex items-center justify-between space-x-2">
-                <button type="button" data-action="open-profile" data-id="${studentId}" class="font-semibold text-white hover:text-sky-300 hover:underline text-xs truncate max-w-[115px] text-left">${escapeHtml(student.name)}</button>
-                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/25">${escapeHtml(student.studentClass || "Class 10")}</span>
+              <div class="flex items-center justify-between space-x-1.5">
+                <button type="button" data-action="open-profile" data-id="${studentId}" class="font-semibold text-white hover:text-sky-300 hover:underline text-xs truncate max-w-[100px] text-left">${escapeHtml(student.name)}</button>
+                <div class="flex items-center space-x-1 shrink-0">
+                  ${batchBadge}
+                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/25">${escapeHtml(student.studentClass || "Class 10")}</span>
+                </div>
               </div>
             </td>
             ${rowCells}
@@ -3232,7 +3790,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (!row) return;
 
       const btn = row.querySelector(`button[data-action="cycle-day"][data-day="${day}"]`);
-      const val = state.attendance[studentId]?.[day] || "";
+      const val = getAttendanceCellValue(studentId, day);
       const isHoliday = Boolean(state.holidays[day]);
       if (btn) {
         const style = getDayCellStyling(val, isHoliday);
@@ -3269,7 +3827,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             const visibleEntries = getAttendanceFilteredStudents();
             let colPresent = 0;
             visibleEntries.forEach(([id]) => {
-              if (state.attendance[id]?.[day] === "P") colPresent++;
+              if (getAttendanceCellValue(id, day) === "P") colPresent++;
             });
             footCell.className = `p-1.5 border-r border-white/[0.05] text-center font-mono text-[11px] tabular-nums ${colPresent > 0 ? "text-emerald-300 font-bold" : "text-slate-500"}`;
             footCell.textContent = colPresent || "-";
@@ -3293,7 +3851,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         const row = existingRows[rowIdx];
         for (let d = 1; d <= daysCount; d++) {
           const btn = row?.querySelector(`button[data-day="${d}"]`);
-          const newVal = state.attendance[id]?.[d] || "";
+          const newVal = getAttendanceCellValue(id, d);
           if (btn && btn.dataset.val !== newVal) {
             updateSingleAttendanceCellDOM(id, d);
           }
@@ -3347,7 +3905,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       let cardsHtml = "";
 
       studentEntries.forEach(([id, student]) => {
-        const val = state.attendance[id]?.[day] || "";
+        const val = getAttendanceCellValue(id, day, state.attendanceBatchFilter, state.attendance, state.batchAttendance, student);
         if (!isHoliday) {
           if (val === "P") pCount++;
           else if (val === "A") aCount++;
@@ -3357,18 +3915,31 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
         const grad = getAvatarGradient(student.name || id);
         const initials = getInitials(student.name);
+        const batches = getStudentBatches(student);
         const pActive = !isHoliday && val === "P";
         const aActive = !isHoliday && val === "A";
         const lActive = !isHoliday && val === "L";
 
+        const batchSummaryHtml = batches.length > 0
+          ? `<div class="flex flex-wrap items-center gap-1 mt-1">
+              <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30 tabular-nums">${batches.length} ${batches.length === 1 ? "Batch" : "Batches"}</span>
+              ${batches.map(b => {
+                const c = getBatchColorClasses(b.color);
+                const bm = getAttendanceCellValue(id, day, b.id, state.attendance, state.batchAttendance, student);
+                return `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold border ${c.pill}">${escapeHtml(b.name)}${bm ? ` • ${bm}` : ""}</span>`;
+              }).join("")}
+            </div>`
+          : "";
+
         cardsHtml += `
           <div data-rc-card="${id}" class="glass-card rounded-[22px] p-3.5 flex flex-col justify-between space-y-3 ${aActive ? "border-rose-400/35" : ""}">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
               <div class="flex items-center space-x-2.5 min-w-0">
                 <div class="squircle w-9 h-9 bg-gradient-to-br ${grad} text-white font-bold text-xs flex items-center justify-center shrink-0">${initials}</div>
                 <div class="min-w-0">
                   <button type="button" data-action="open-profile" data-id="${id}" class="font-semibold text-sm text-white hover:text-sky-300 text-left truncate block max-w-[170px]">${escapeHtml(student.name)}</button>
                   <p class="text-[11px] text-slate-400 font-mono tabular-nums">#${student.sNo || "-"} &bull; ${escapeHtml(student.studentClass || "Class 10")}</p>
+                  ${batchSummaryHtml}
                 </div>
               </div>
               ${aActive ? `
@@ -3433,7 +4004,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         countEl.textContent = "0";
         return;
       }
-      const absentCount = getAttendanceFilteredStudents().filter(([id]) => state.attendance[id]?.[targetDay] === "A").length;
+      const absentCount = getAttendanceFilteredStudents().filter(([id]) => getAttendanceCellValue(id, targetDay) === "A").length;
       countEl.textContent = absentCount;
     }
 
@@ -3450,7 +4021,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
       const absentList = state.holidays[day]
         ? []
-        : getAttendanceFilteredStudents().filter(([id]) => state.attendance[id]?.[day] === "A");
+        : getAttendanceFilteredStudents().filter(([id]) => getAttendanceCellValue(id, day) === "A");
 
       if (absentList.length === 0) {
         listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No students are marked Absent on ${escapeHtml(dateStr)}.</div>`;
@@ -3499,6 +4070,9 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (state.studentClassFilter && state.studentClassFilter !== "all") {
         studentEntries = studentEntries.filter(([, s]) => (s.studentClass || "Class 10") === state.studentClassFilter);
       }
+      if (state.studentBatchFilter && state.studentBatchFilter !== "all") {
+        studentEntries = studentEntries.filter(([, s]) => getStudentBatchIds(s).includes(state.studentBatchFilter));
+      }
 
       const totalStudents = studentEntries.length;
       let paidCount = 0;
@@ -3522,10 +4096,9 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         else if (fee.status === "Partial") partialCount++;
         else pendingCount++;
 
-        const att = state.attendance[id] || {};
         for (let d = 1; d <= daysCount; d++) {
           if (state.holidays[d]) continue;
-          const val = att[d];
+          const val = getAttendanceCellValue(id, d, state.studentBatchFilter, state.attendance, state.batchAttendance, student);
           if (val === "P") { totalPresents++; totalMarkedEntries++; }
           else if (val === "A" || val === "L") { totalMarkedEntries++; }
         }
@@ -3554,13 +4127,18 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (elPendingCount) elPendingCount.textContent = `(${pendingCount + partialCount} due)`;
       if (elAvgAtt) elAvgAtt.textContent = `${avgAttendance}%`;
 
-      const scopeName = state.studentClassFilter === "all" ? "institute" : state.studentClassFilter;
+      const scopeParts = [];
+      if (state.studentClassFilter !== "all") scopeParts.push(state.studentClassFilter);
+      if (state.studentBatchFilter !== "all" && state.batches[state.studentBatchFilter]) {
+        scopeParts.push(state.batches[state.studentBatchFilter].name);
+      }
+      const scopeName = scopeParts.length > 0 ? scopeParts.join(" • ") : "";
       const subStudents = document.getElementById("stat-students-sub");
       const subPending = document.getElementById("stat-pending-sub");
       const subAtt = document.getElementById("stat-attendance-sub");
-      if (subStudents) subStudents.textContent = state.studentClassFilter === "all" ? "Enrolled in institute" : `Enrolled in ${scopeName}`;
-      if (subPending) subPending.textContent = state.studentClassFilter === "all" ? "Total balance due" : `${scopeName} balance due`;
-      if (subAtt) subAtt.textContent = state.studentClassFilter === "all" ? "Overall presence" : `${scopeName} presence`;
+      if (subStudents) subStudents.textContent = scopeName ? `Enrolled in ${scopeName}` : "Enrolled in institute";
+      if (subPending) subPending.textContent = scopeName ? `${scopeName} balance due` : "Total balance due";
+      if (subAtt) subAtt.textContent = scopeName ? `${scopeName} presence` : "Overall presence";
     }
 
     // =========================================================================
@@ -3569,6 +4147,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
     function setMonthAndYear(yearMonthStr) {
       state.activeYearMonth = yearMonthStr;
       state.attendance = {};
+      state.batchAttendance = {};
       state.holidays = {};
 
       const daysCount = getDaysInMonth(yearMonthStr);
@@ -3596,6 +4175,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       } else if (state.isDemoMode) {
         const parsed = readDemoStorage();
         state.attendance = parsed.attendance?.[yearMonthStr] || {};
+        state.batchAttendance = parsed.batchAttendance?.[yearMonthStr] || {};
         state.holidays = parsed.holidays?.[yearMonthStr] || {};
       }
 
@@ -3613,6 +4193,65 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
     // =========================================================================
     // MODAL & SHEET CONTROLLERS
     // =========================================================================
+    function renderStudentModalBatchChips() {
+      const container = document.getElementById("student-batch-chips");
+      const countEl = document.getElementById("student-selected-batches-count");
+      const helperEl = document.getElementById("student-batch-fee-helper");
+      const sumEl = document.getElementById("student-batch-fee-sum");
+      if (!container) return;
+
+      const sortedBatches = getSortedBatchesList();
+      state.activeStudentModalBatches = state.activeStudentModalBatches.filter(bid => Boolean(state.batches[bid]));
+      const selectedSet = new Set(state.activeStudentModalBatches);
+
+      if (countEl) countEl.textContent = `${selectedSet.size} selected`;
+
+      if (sortedBatches.length === 0) {
+        container.innerHTML = `<span class="text-xs text-slate-400">No batches created yet. Click "+ Manage Batches" to add one.</span>`;
+        helperEl?.classList.add("hidden");
+        return;
+      }
+
+      container.innerHTML = sortedBatches.map(([id, batch]) => {
+        const isSelected = selectedSet.has(id);
+        const colors = getBatchColorClasses(batch.color);
+        const chipCls = isSelected
+          ? `${colors.activeChip} font-bold`
+          : "glass-pill text-slate-300 hover:text-white hover:bg-white/10 font-medium";
+        const metaParts = [];
+        if (batch.timing) metaParts.push(batch.timing);
+        if (Number(batch.feeAmount) > 0) metaParts.push(formatCurrency(batch.feeAmount));
+        const metaStr = metaParts.length ? ` • ${metaParts.join(" • ")}` : "";
+        return `
+          <button type="button" data-toggle-student-batch="${escapeHtml(id)}" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs border active:scale-95 transition-all ${chipCls}">
+            <span class="w-1.5 h-1.5 rounded-full ${isSelected ? "bg-white" : colors.dot}"></span>
+            <span>${escapeHtml(batch.name)}${escapeHtml(metaStr)}</span>
+          </button>`;
+      }).join("");
+
+      container.querySelectorAll("[data-toggle-student-batch]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const bid = btn.dataset.toggleStudentBatch;
+          if (state.activeStudentModalBatches.includes(bid)) {
+            state.activeStudentModalBatches = state.activeStudentModalBatches.filter(x => x !== bid);
+          } else {
+            state.activeStudentModalBatches.push(bid);
+          }
+          renderStudentModalBatchChips();
+        });
+      });
+
+      const feeSum = getStudentBatchesFeeSum(state.activeStudentModalBatches);
+      if (helperEl && sumEl) {
+        if (feeSum > 0) {
+          sumEl.textContent = formatCurrency(feeSum);
+          helperEl.classList.remove("hidden");
+        } else {
+          helperEl.classList.add("hidden");
+        }
+      }
+    }
+
     function openStudentModal(studentId = null) {
       const modal = document.getElementById("modal-student");
       const title = document.getElementById("modal-student-title");
@@ -3631,6 +4270,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         document.getElementById("student-parent-name").value = s.parentName || "";
         document.getElementById("student-batch-timing").value = s.batchTiming || "";
         document.getElementById("student-notes").value = s.notes || "";
+        state.activeStudentModalBatches = getStudentBatchIds(s);
       } else {
         title.textContent = "Add New Student";
         form.reset();
@@ -3640,7 +4280,11 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         document.getElementById("student-class").value = state.studentClassFilter !== "all" ? state.studentClassFilter : "Class 10";
         document.getElementById("student-joining").value = new Date().toISOString().split("T")[0];
         document.getElementById("student-fee-amount").value = 1500;
+        state.activeStudentModalBatches = (state.studentBatchFilter !== "all" && state.batches[state.studentBatchFilter])
+          ? [state.studentBatchFilter]
+          : [];
       }
+      renderStudentModalBatchChips();
       modal?.classList.remove("hidden");
     }
 
@@ -3648,9 +4292,317 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("modal-student")?.classList.add("hidden");
     }
 
+    function setBatchColorPickerUI(color) {
+      const valInput = document.getElementById("batch-color-value");
+      if (valInput) valInput.value = color;
+      document.querySelectorAll("#batch-color-picker [data-batch-color]").forEach(btn => {
+        const isActive = btn.dataset.batchColor === color;
+        btn.classList.toggle("ring-2", isActive);
+        btn.classList.toggle("ring-white", isActive);
+        btn.classList.toggle("opacity-60", !isActive);
+      });
+    }
+
+    function resetBatchForm() {
+      document.getElementById("batch-form")?.reset();
+      const idEl = document.getElementById("batch-form-id");
+      if (idEl) idEl.value = "";
+      const titleEl = document.getElementById("batch-form-title");
+      if (titleEl) titleEl.textContent = "Create New Batch";
+      const btnText = document.getElementById("btn-save-batch-text");
+      if (btnText) btnText.textContent = "Add Batch";
+      document.getElementById("btn-batch-form-reset")?.classList.add("hidden");
+      setBatchColorPickerUI("sky");
+    }
+
+    function openBatchesModal(editBatchId = null) {
+      if (editBatchId && state.batches[editBatchId]) {
+        const b = state.batches[editBatchId];
+        document.getElementById("batch-form-id").value = editBatchId;
+        document.getElementById("batch-name").value = b.name || "";
+        document.getElementById("batch-timing").value = b.timing || "";
+        document.getElementById("batch-subject").value = b.subject || "";
+        document.getElementById("batch-fee").value = b.feeAmount || "";
+        setBatchColorPickerUI(b.color || "sky");
+        document.getElementById("batch-form-title").textContent = `Edit Batch: ${b.name}`;
+        document.getElementById("btn-save-batch-text").textContent = "Update Batch";
+        document.getElementById("btn-batch-form-reset")?.classList.remove("hidden");
+      } else {
+        resetBatchForm();
+      }
+      document.getElementById("batch-roster-panel")?.classList.add("hidden");
+      state.activeRosterBatchId = null;
+      renderBatchesList();
+      document.getElementById("modal-batches")?.classList.remove("hidden");
+    }
+
+    function closeBatchesModal() {
+      document.getElementById("modal-batches")?.classList.add("hidden");
+      document.getElementById("batch-roster-panel")?.classList.add("hidden");
+      state.activeRosterBatchId = null;
+    }
+
+    function renderBatchesList() {
+      const container = document.getElementById("batches-list-container");
+      if (!container) return;
+      const sorted = getSortedBatchesList();
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-[18px] p-4 text-center text-xs text-slate-400">No batches created yet. Use the form above to add Morning/Evening/Subject batches.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map(([id, b]) => {
+        const colors = getBatchColorClasses(b.color);
+        const count = getBatchStudentCount(id);
+        return `
+          <div class="glass-card rounded-[18px] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${colors.dot} shrink-0"></span>
+                <span class="font-display font-bold text-sm text-white truncate">${escapeHtml(b.name)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${colors.pill} tabular-nums">${count} ${count === 1 ? "Student" : "Students"}</span>
+                ${Number(b.feeAmount) > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 tabular-nums">${formatCurrency(b.feeAmount)}/mo</span>` : ""}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 mt-1">
+                ${b.timing ? `<span>${escapeHtml(b.timing)}</span>` : ""}
+                ${b.timing && b.subject ? `<span>&bull;</span>` : ""}
+                ${b.subject ? `<span class="text-sky-300">${escapeHtml(b.subject)}</span>` : ""}
+              </div>
+            </div>
+            <div class="flex items-center space-x-1.5 shrink-0">
+              <button type="button" data-batch-action="roster" data-batch-id="${escapeHtml(id)}" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold text-sky-200 hover:text-white hover:bg-sky-500/20 active:scale-95 transition-all">Assign Students</button>
+              <button type="button" data-batch-action="edit" data-batch-id="${escapeHtml(id)}" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold text-slate-200 hover:text-white active:scale-95 transition-all">Edit</button>
+              <button type="button" data-batch-action="delete" data-batch-id="${escapeHtml(id)}" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold text-rose-300 hover:bg-rose-500/20 active:scale-95 transition-all">Delete</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function saveBatch(batchData, batchId = null) {
+      if (!state.currentUser) return;
+      const uid = state.currentUser.uid;
+      const existing = (batchId && state.batches[batchId]) ? state.batches[batchId] : {};
+      const record = {
+        name: (batchData.name || "").trim(),
+        timing: (batchData.timing || "").trim(),
+        subject: (batchData.subject || "").trim(),
+        feeAmount: Number(batchData.feeAmount) || 0,
+        color: batchData.color || existing.color || "sky",
+        createdAt: existing.createdAt || Date.now()
+      };
+      if (!record.name) {
+        showToast("Enter a Batch Name", "warning");
+        return;
+      }
+
+      if (state.isDemoMode) {
+        const id = batchId || "bat_" + Date.now();
+        state.batches[id] = record;
+        saveDemoState();
+        refreshBatchChips();
+        renderBatchesList();
+        renderStudentsView();
+        renderAttendanceViews();
+        if (!document.getElementById("modal-student")?.classList.contains("hidden")) renderStudentModalBatchChips();
+        if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) renderStudentDrawerContent(state.activeDrawerStudentId);
+        resetBatchForm();
+        showToast(batchId ? "Batch updated (Demo)" : "Batch created (Demo)", "success");
+        return;
+      }
+
+      try {
+        if (!batchId) {
+          const newRef = push(ref(database, `attendance/${uid}/batches`));
+          await set(newRef, record);
+        } else {
+          await update(ref(database, `attendance/${uid}/batches/${batchId}`), record);
+        }
+        resetBatchForm();
+        showToast(batchId ? "Batch updated in Cloud" : "Batch created in Cloud", "success");
+      } catch (err) {
+        showToast("Failed to save batch: " + err.message, "error");
+      }
+    }
+
+    function requestDeleteBatch(batchId) {
+      const batch = state.batches[batchId];
+      if (!batch) return;
+      const count = getBatchStudentCount(batchId);
+      openConfirmModal({
+        title: `Delete "${batch.name}" Batch?`,
+        message: count > 0
+          ? `${count} enrolled student(s) will be removed from this batch (students themselves will not be deleted).`
+          : "This batch will be deleted permanently.",
+        okText: "Delete Batch",
+        onConfirm: async () => {
+          await deleteBatch(batchId);
+        }
+      });
+    }
+
+    async function deleteBatch(batchId) {
+      if (!state.currentUser) return;
+      const uid = state.currentUser.uid;
+
+      if (state.studentBatchFilter === batchId) state.studentBatchFilter = "all";
+      if (state.attendanceBatchFilter === batchId) state.attendanceBatchFilter = "all";
+      if (state.activeRosterBatchId === batchId) {
+        state.activeRosterBatchId = null;
+        document.getElementById("batch-roster-panel")?.classList.add("hidden");
+      }
+
+      if (state.isDemoMode) {
+        delete state.batches[batchId];
+        Object.values(state.students || {}).forEach(s => {
+          if (Array.isArray(s.batches)) s.batches = s.batches.filter(bid => bid !== batchId);
+        });
+        if (state.batchAttendance?.[batchId]) delete state.batchAttendance[batchId];
+        const existing = readDemoStorage();
+        Object.keys(existing.batchAttendance || {}).forEach(ym => {
+          if (existing.batchAttendance[ym]?.[batchId]) delete existing.batchAttendance[ym][batchId];
+        });
+        localStorage.setItem("classtrack_demo_data", JSON.stringify({
+          students: state.students,
+          batches: state.batches,
+          attendance: { ...existing.attendance, [state.activeYearMonth]: state.attendance },
+          batchAttendance: { ...existing.batchAttendance, [state.activeYearMonth]: state.batchAttendance },
+          holidays: existing.holidays || {}
+        }));
+        refreshBatchChips();
+        renderBatchesList();
+        renderStudentsView();
+        renderAttendanceViews();
+        updateStats();
+        if (!document.getElementById("modal-student")?.classList.contains("hidden")) renderStudentModalBatchChips();
+        if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) renderStudentDrawerContent(state.activeDrawerStudentId);
+        showToast("Batch deleted", "info");
+        return;
+      }
+
+      try {
+        const updates = {};
+        updates[`attendance/${uid}/batches/${batchId}`] = null;
+        updates[`attendance/${uid}/batchRecords/${state.activeYearMonth}/${batchId}`] = null;
+        Object.entries(state.students || {}).forEach(([sid, s]) => {
+          if (Array.isArray(s.batches) && s.batches.includes(batchId)) {
+            const nextBatches = s.batches.filter(bid => bid !== batchId);
+            updates[`attendance/${uid}/students/${sid}/batches`] = nextBatches.length ? nextBatches : null;
+          }
+        });
+        await update(ref(database), updates);
+        showToast("Batch deleted from cloud", "info");
+      } catch (err) {
+        showToast("Batch delete failed: " + err.message, "error");
+      }
+    }
+
+    function openBatchRosterPanel(batchId) {
+      const batch = state.batches[batchId];
+      if (!batch) return;
+      state.activeRosterBatchId = batchId;
+      const panel = document.getElementById("batch-roster-panel");
+      const title = document.getElementById("batch-roster-title");
+      const listEl = document.getElementById("batch-roster-list");
+      const countEl = document.getElementById("batch-roster-selected-count");
+      if (!panel || !listEl) return;
+
+      if (title) title.textContent = `Assign Students to "${batch.name}"`;
+      const sortedStudents = Object.entries(state.students).sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
+
+      if (sortedStudents.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full">No students registered yet.</p>`;
+      } else {
+        listEl.innerHTML = sortedStudents.map(([sid, s]) => {
+          const enrolled = getStudentBatchIds(s);
+          const isChecked = enrolled.includes(batchId);
+          const otherCount = enrolled.filter(bid => bid !== batchId).length;
+          return `
+            <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] cursor-pointer transition-colors">
+              <div class="flex items-center space-x-2.5 min-w-0">
+                <input type="checkbox" data-roster-sid="${escapeHtml(sid)}" ${isChecked ? "checked" : ""} class="w-4 h-4 rounded accent-sky-400 shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-white truncate">#${s.sNo || "-"} ${escapeHtml(s.name)}</p>
+                  <p class="text-[10px] text-slate-400 truncate">${escapeHtml(s.studentClass || "Class 10")}${otherCount > 0 ? ` • +${otherCount} other batch${otherCount > 1 ? "es" : ""}` : ""}</p>
+                </div>
+              </div>
+            </label>`;
+        }).join("");
+      }
+
+      const updateCheckedCount = () => {
+        const checkedCount = listEl.querySelectorAll("input[data-roster-sid]:checked").length;
+        if (countEl) countEl.textContent = `${checkedCount} selected`;
+      };
+      listEl.querySelectorAll("input[data-roster-sid]").forEach(cb => cb.addEventListener("change", updateCheckedCount));
+      updateCheckedCount();
+      panel.classList.remove("hidden");
+    }
+
+    async function saveBatchRoster() {
+      const batchId = state.activeRosterBatchId;
+      if (!batchId || !state.batches[batchId] || !state.currentUser) return;
+      const listEl = document.getElementById("batch-roster-list");
+      const checkedSids = new Set(Array.from(listEl.querySelectorAll("input[data-roster-sid]:checked")).map(cb => cb.dataset.rosterSid));
+
+      const updates = {};
+      let changedCount = 0;
+      const uid = state.currentUser.uid;
+
+      Object.entries(state.students).forEach(([sid, s]) => {
+        const prevBatches = getStudentBatchIds(s);
+        const wasIn = prevBatches.includes(batchId);
+        const shouldBeIn = checkedSids.has(sid);
+        if (wasIn !== shouldBeIn) {
+          changedCount++;
+          const nextBatches = shouldBeIn ? [...prevBatches, batchId] : prevBatches.filter(bid => bid !== batchId);
+          if (state.isDemoMode) {
+            state.students[sid].batches = nextBatches;
+          } else {
+            updates[`attendance/${uid}/students/${sid}/batches`] = nextBatches.length ? nextBatches : null;
+          }
+        }
+      });
+
+      if (changedCount === 0) {
+        document.getElementById("batch-roster-panel")?.classList.add("hidden");
+        state.activeRosterBatchId = null;
+        return;
+      }
+
+      if (state.isDemoMode) {
+        saveDemoState();
+        refreshBatchChips();
+        renderBatchesList();
+        renderStudentsView();
+        renderAttendanceViews();
+        updateStats();
+        if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) {
+          renderStudentDrawerContent(state.activeDrawerStudentId);
+        }
+        document.getElementById("batch-roster-panel")?.classList.add("hidden");
+        state.activeRosterBatchId = null;
+        showToast(`Updated batch roster (${checkedSids.size} students)`, "success");
+        return;
+      }
+
+      try {
+        await update(ref(database), updates);
+        document.getElementById("batch-roster-panel")?.classList.add("hidden");
+        state.activeRosterBatchId = null;
+        showToast(`Saved batch roster (${checkedSids.size} students)`, "success");
+      } catch (err) {
+        showToast("Roster update failed: " + err.message, "error");
+      }
+    }
+
     function openBulkModal() {
       const modal = document.getElementById("modal-bulk-students");
       const tbody = document.getElementById("bulk-table-tbody");
+      refreshBatchChips();
+      const bulkSelect = document.getElementById("bulk-default-batch");
+      if (bulkSelect && state.studentBatchFilter !== "all" && state.batches[state.studentBatchFilter]) {
+        bulkSelect.value = state.studentBatchFilter;
+      }
       if (tbody && tbody.children.length === 0) initBulkTableRows(4);
       modal?.classList.remove("hidden");
       requestAnimationFrame(() => {
@@ -3954,27 +4906,32 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         const stored = readDemoStorage();
         return {
           attendanceByMonth: { ...stored.attendance, [state.activeYearMonth]: state.attendance },
+          batchAttendanceByMonth: { ...stored.batchAttendance, [state.activeYearMonth]: state.batchAttendance },
           holidaysByMonth: { ...stored.holidays, [state.activeYearMonth]: state.holidays }
         };
       }
       if (!state.currentUser || !database) {
         return {
           attendanceByMonth: { [state.activeYearMonth]: state.attendance },
+          batchAttendanceByMonth: { [state.activeYearMonth]: state.batchAttendance },
           holidaysByMonth: { [state.activeYearMonth]: state.holidays }
         };
       }
       try {
-        const [recSnap, holSnap] = await Promise.all([
+        const [recSnap, batchRecSnap, holSnap] = await Promise.all([
           get(ref(database, `attendance/${state.currentUser.uid}/records`)),
+          get(ref(database, `attendance/${state.currentUser.uid}/batchRecords`)),
           get(ref(database, `attendance/${state.currentUser.uid}/holidays`))
         ]);
         return {
           attendanceByMonth: { ...(recSnap.val() || {}), [state.activeYearMonth]: state.attendance },
+          batchAttendanceByMonth: { ...(batchRecSnap.val() || {}), [state.activeYearMonth]: state.batchAttendance },
           holidaysByMonth: { ...(holSnap.val() || {}), [state.activeYearMonth]: state.holidays }
         };
       } catch (e) {
         return {
           attendanceByMonth: { [state.activeYearMonth]: state.attendance },
+          batchAttendanceByMonth: { [state.activeYearMonth]: state.batchAttendance },
           holidaysByMonth: { [state.activeYearMonth]: state.holidays }
         };
       }
@@ -4012,13 +4969,98 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("drawer-batch-timing").value = student.batchTiming || "";
       document.getElementById("drawer-notes").value = student.notes || "";
 
-      // Yearly attendance
+      // Yearly & Batch-wise Attendance
       const activeYear = state.activeYearMonth.split("-")[0];
       document.getElementById("drawer-year-title").textContent = `Yearly Attendance (${activeYear})`;
       document.getElementById("drawer-year-counts").textContent = "Calculating yearly summary...";
+      const batchesSummaryEl = document.getElementById("drawer-batches-summary");
+      const batchesListEl = document.getElementById("drawer-batches-list");
+      const enrolledBatches = getStudentBatches(student);
+      if (batchesSummaryEl) {
+        batchesSummaryEl.textContent = enrolledBatches.length === 0
+          ? "Not enrolled in any batch yet"
+          : `Loading ${enrolledBatches.length} ${enrolledBatches.length === 1 ? "batch" : "batches"}...`;
+      }
 
-      const { attendanceByMonth, holidaysByMonth } = await fetchAllAttendanceRecordsForDrawer();
+      const { attendanceByMonth, batchAttendanceByMonth, holidaysByMonth } = await fetchAllAttendanceRecordsForDrawer();
       if (state.activeDrawerStudentId !== studentId) return;
+
+      // Populate per-batch attendance & direct quick toggles
+      const targetDay = state.activeYearMonth === getCurrentYearMonth()
+        ? new Date().getDate()
+        : getTargetAttendanceDay();
+      const monthDays = getDaysInMonth(state.activeYearMonth);
+      const activeMonthOverall = attendanceByMonth[state.activeYearMonth] || {};
+      const activeMonthBatches = batchAttendanceByMonth[state.activeYearMonth] || {};
+      const activeMonthHol = holidaysByMonth[state.activeYearMonth] || {};
+      const isTargetHol = Boolean(activeMonthHol[targetDay]);
+
+      if (batchesSummaryEl && batchesListEl) {
+        if (enrolledBatches.length === 0) {
+          batchesSummaryEl.textContent = "Not assigned to any coaching batch yet";
+          batchesListEl.innerHTML = `
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between gap-2">
+              <span class="text-slate-400">Assign batches to track batch-by-batch attendance.</span>
+              <button type="button" id="drawer-inline-assign-btn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30 hover:bg-violet-500/30 shrink-0">Edit Batches</button>
+            </div>`;
+          document.getElementById("drawer-inline-assign-btn")?.addEventListener("click", () => openStudentModal(studentId));
+        } else {
+          let attendedTodayCount = 0;
+          const rowsHtml = enrolledBatches.map(b => {
+            const colors = getBatchColorClasses(b.color);
+            const dayMark = getAttendanceCellValue(studentId, targetDay, b.id, activeMonthOverall, activeMonthBatches, student);
+            if (!isTargetHol && dayMark === "P") attendedTodayCount++;
+
+            let bP = 0, bA = 0, bL = 0;
+            for (let d = 1; d <= monthDays; d++) {
+              if (activeMonthHol[d]) continue;
+              const v = getAttendanceCellValue(studentId, d, b.id, activeMonthOverall, activeMonthBatches, student);
+              if (v === "P") bP++;
+              else if (v === "A") bA++;
+              else if (v === "L") bL++;
+            }
+            const bTot = bP + bA + bL;
+            const bPct = bTot > 0 ? Math.round((bP / bTot) * 100) : 0;
+
+            return `
+              <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.09] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center space-x-1.5">
+                    <span class="w-2 h-2 rounded-full ${colors.dot} shrink-0"></span>
+                    <span class="font-semibold text-white truncate">${escapeHtml(b.name)}</span>
+                    <span class="text-[10px] font-mono text-sky-300 tabular-nums">${bTot > 0 ? `${bPct}% (${bP}/${bTot})` : "No data"}</span>
+                  </div>
+                  ${b.timing ? `<p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(b.timing)}</p>` : ""}
+                </div>
+                <div class="flex items-center space-x-1 shrink-0">
+                  ${["P", "A", "L"].map(m => {
+                    const active = !isTargetHol && dayMark === m;
+                    const cls = active
+                      ? (m === "P" ? "bg-emerald-500 text-slate-950 border-emerald-300 font-bold"
+                        : m === "A" ? "bg-rose-500 text-white border-rose-300 font-bold"
+                        : "bg-amber-400 text-slate-950 border-amber-200 font-bold")
+                      : "bg-white/[0.05] text-slate-300 border-white/[0.12] hover:bg-white/[0.12]";
+                    return `<button type="button" data-drawer-batch-id="${escapeHtml(b.id)}" data-drawer-batch-mark="${m}" ${isTargetHol ? "disabled" : ""} class="w-7 h-7 rounded-full font-mono text-[11px] border active:scale-90 transition-all ${cls}">${m}</button>`;
+                  }).join("")}
+                </div>
+              </div>`;
+          }).join("");
+
+          batchesSummaryEl.textContent = isTargetHol
+            ? `Enrolled in ${enrolledBatches.length} ${enrolledBatches.length === 1 ? "batch" : "batches"} • Day ${targetDay} Holiday`
+            : `Enrolled in ${enrolledBatches.length} ${enrolledBatches.length === 1 ? "batch" : "batches"} • Day ${targetDay}: ${attendedTodayCount}/${enrolledBatches.length} Present`;
+          batchesListEl.innerHTML = rowsHtml;
+
+          batchesListEl.querySelectorAll("[data-drawer-batch-mark]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const bId = btn.dataset.drawerBatchId;
+              const mark = btn.dataset.drawerBatchMark;
+              const cur = getAttendanceCellValue(studentId, targetDay, bId);
+              setAttendanceValue(studentId, targetDay, cur === mark ? "" : mark, bId);
+            });
+          });
+        }
+      }
 
       const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       let yrP = 0, yrA = 0, yrL = 0;
@@ -4142,21 +5184,25 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         return;
       }
       const daysCount = getDaysInMonth(state.activeYearMonth);
-      let csv = "S.No,Student Name,Class,Contact";
+      let csv = "S.No,Student Name,Class,Batches,Contact";
       for (let d = 1; d <= daysCount; d++) csv += `,Day ${d}`;
       csv += ",Total Present,Total Absent,Total Leave,Attendance %\n";
 
       studentEntries.forEach(([id, s]) => {
-        const att = state.attendance[id] || {};
+        const batchNames = getStudentBatches(s).map(b => b.name).join(" | ");
         const { p, a, l, pct } = computeStudentRowSummary(id, daysCount);
         let dayCols = "";
         for (let d = 1; d <= daysCount; d++) {
-          dayCols += `,${state.holidays[d] ? "H" : (att[d] || "-")}`;
+          const val = getAttendanceCellValue(id, d, state.attendanceBatchFilter, state.attendance, state.batchAttendance, s);
+          dayCols += `,${state.holidays[d] ? "H" : (val || "-")}`;
         }
-        csv += `"${s.sNo || ""}","${(s.name || "").replace(/"/g, '""')}","${s.studentClass || ""}","${s.phone || ""}"${dayCols},${p},${a},${l},${pct}%\n`;
+        csv += `"${s.sNo || ""}","${(s.name || "").replace(/"/g, '""')}","${s.studentClass || ""}","${batchNames.replace(/"/g, '""')}","${s.phone || ""}"${dayCols},${p},${a},${l},${pct}%\n`;
       });
 
-      downloadFile(csv, `ClassTrack_Attendance_${state.attendanceClassFilter}_${state.activeYearMonth}.csv`, "text/csv;charset=utf-8;");
+      const batchTag = state.attendanceBatchFilter !== "all" && state.batches[state.attendanceBatchFilter]
+        ? "_" + state.batches[state.attendanceBatchFilter].name.replace(/\s+/g, "_")
+        : "";
+      downloadFile(csv, `ClassTrack_Attendance_${state.attendanceClassFilter}${batchTag}_${state.activeYearMonth}.csv`, "text/csv;charset=utf-8;");
       showToast("Attendance CSV downloaded", "success");
     }
 
@@ -4165,16 +5211,20 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       if (state.studentClassFilter !== "all") {
         studentEntries = studentEntries.filter(([, s]) => (s.studentClass || "Class 10") === state.studentClassFilter);
       }
+      if (state.studentBatchFilter !== "all") {
+        studentEntries = studentEntries.filter(([, s]) => getStudentBatchIds(s).includes(state.studentBatchFilter));
+      }
       if (studentEntries.length === 0) {
         showToast("No students to export", "warning");
         return;
       }
       studentEntries.sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
 
-      let csv = "S.No,Student Name,Class,Phone,Joined,Month,Fee Status,Total Fee,Paid Amount,Balance Due,Payment Mode,Payment Date\n";
+      let csv = "S.No,Student Name,Class,Batches,Phone,Joined,Month,Fee Status,Total Fee,Paid Amount,Balance Due,Payment Mode,Payment Date\n";
       studentEntries.forEach(([, s]) => {
         const fee = normalizeFeeRecord(s.feeStatus?.[state.activeYearMonth], s.feeAmount);
-        csv += `"${s.sNo || ""}","${(s.name || "").replace(/"/g, '""')}","${s.studentClass || ""}","${s.phone || ""}","${s.dateOfJoining || ""}","${state.activeYearMonth}","${fee.status}",${fee.totalFee},${fee.paidAmount},${fee.balanceDue},"${fee.paymentMode}","${fee.paidDate}"\n`;
+        const batchNames = getStudentBatches(s).map(b => b.name).join(" | ");
+        csv += `"${s.sNo || ""}","${(s.name || "").replace(/"/g, '""')}","${s.studentClass || ""}","${batchNames.replace(/"/g, '""')}","${s.phone || ""}","${s.dateOfJoining || ""}","${state.activeYearMonth}","${fee.status}",${fee.totalFee},${fee.paidAmount},${fee.balanceDue},"${fee.paymentMode}","${fee.paidDate}"\n`;
       });
 
       downloadFile(csv, `ClassTrack_Students_Fees_${state.activeYearMonth}.csv`, "text/csv;charset=utf-8;");
@@ -4182,14 +5232,16 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
     }
 
     async function exportFullBackupJSON() {
-      const { attendanceByMonth, holidaysByMonth } = await fetchAllAttendanceRecordsForDrawer();
+      const { attendanceByMonth, batchAttendanceByMonth, holidaysByMonth } = await fetchAllAttendanceRecordsForDrawer();
       const backup = {
         app: "ClassTrack Pro",
-        version: "3.0",
+        version: "4.0",
         exportDate: new Date().toISOString(),
         institute: state.institute,
+        batches: state.batches,
         students: state.students,
         attendance: attendanceByMonth,
+        batchAttendance: batchAttendanceByMonth,
         holidays: holidaysByMonth
       };
       downloadFile(JSON.stringify(backup, null, 2), `ClassTrack_Backup_${state.activeYearMonth}.json`, "application/json");
@@ -4205,11 +5257,12 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || ""));
-          if (!parsed || typeof parsed !== "object" || (!parsed.students && !parsed.attendance && !parsed.institute)) {
+          if (!parsed || typeof parsed !== "object" || (!parsed.students && !parsed.batches && !parsed.attendance && !parsed.institute)) {
             showToast("Invalid backup JSON format", "error");
             return;
           }
 
+          const batchesObj = parsed.batches && typeof parsed.batches === "object" ? parsed.batches : {};
           const studentsObj = parsed.students && typeof parsed.students === "object" ? parsed.students : {};
           let attendanceMap = {};
           if (parsed.attendance && typeof parsed.attendance === "object") {
@@ -4217,34 +5270,42 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             const looksLikeMonthMap = keys.some(k => /^\d{4}-\d{2}$/.test(k));
             attendanceMap = looksLikeMonthMap ? parsed.attendance : { [state.activeYearMonth]: parsed.attendance };
           }
+          const batchAttendanceMap = parsed.batchAttendance && typeof parsed.batchAttendance === "object" ? parsed.batchAttendance : {};
           const holidaysMap = parsed.holidays && typeof parsed.holidays === "object" ? parsed.holidays : {};
           const instProfile = parsed.institute && typeof parsed.institute === "object" ? { ...DEFAULT_INSTITUTE, ...parsed.institute } : null;
 
           const studentCount = Object.keys(studentsObj).length;
+          const batchCount = Object.keys(batchesObj).length;
           const monthCount = Object.keys(attendanceMap).length;
 
           openConfirmModal({
             title: "Restore JSON Backup?",
-            message: `This will restore ${studentCount} student(s) and ${monthCount} month(s) of attendance${instProfile?.name ? ` for "${instProfile.name}"` : ""}. Current records will be replaced.`,
+            message: `This will restore ${studentCount} student(s), ${batchCount} batch(es), and ${monthCount} month(s) of attendance${instProfile?.name ? ` for "${instProfile.name}"` : ""}. Current records will be replaced.`,
             okText: "Restore Now",
             onConfirm: async () => {
+              state.batches = batchesObj;
               state.students = studentsObj;
               state.attendance = attendanceMap[state.activeYearMonth] || {};
+              state.batchAttendance = batchAttendanceMap[state.activeYearMonth] || {};
               state.holidays = holidaysMap[state.activeYearMonth] || {};
               if (instProfile) state.institute = instProfile;
 
               if (state.isDemoMode) {
                 localStorage.setItem("classtrack_demo_data", JSON.stringify({
+                  batches: batchesObj,
                   students: studentsObj,
                   attendance: attendanceMap,
+                  batchAttendance: batchAttendanceMap,
                   holidays: holidaysMap
                 }));
                 if (instProfile) localStorage.setItem("classtrack_tuition_profile", JSON.stringify(instProfile));
               } else if (state.currentUser && database) {
                 const uid = state.currentUser.uid;
                 const payload = {
+                  batches: batchesObj,
                   students: studentsObj,
                   records: attendanceMap,
+                  batchRecords: batchAttendanceMap,
                   holidays: holidaysMap
                 };
                 if (instProfile) payload.profile = instProfile;
@@ -4253,10 +5314,11 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
               updateTuitionUI();
               refreshClassChips();
+              refreshBatchChips();
               renderStudentsView();
               renderAttendanceViews();
               updateStats();
-              showToast(`Restored ${studentCount} students & ${monthCount} month(s)!`, "success");
+              showToast(`Restored ${studentCount} students & ${batchCount} batch(es)!`, "success");
             }
           });
         } catch (err) {
@@ -4267,73 +5329,128 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
     }
 
     // =========================================================================
-    // SAMPLE DATA SEEDER (WITH PAID, PARTIAL & PENDING EXAMPLES)
+    // SAMPLE DATA SEEDER (WITH BATCHES, PAID, PARTIAL & PENDING EXAMPLES)
     // =========================================================================
     function seedSampleData(showAlert = true) {
       const ym = state.activeYearMonth;
+      const sampleBatches = {
+        bat_maths_morn: {
+          name: "Morning Maths",
+          timing: "7:00 AM - 8:15 AM",
+          subject: "Mathematics",
+          feeAmount: 1000,
+          color: "sky",
+          createdAt: Date.now() - 3000
+        },
+        bat_sci_eve: {
+          name: "Evening Science",
+          timing: "4:30 PM - 6:00 PM",
+          subject: "Physics & Chemistry",
+          feeAmount: 1000,
+          color: "emerald",
+          createdAt: Date.now() - 2000
+        },
+        bat_found_aft: {
+          name: "Foundation Doubt",
+          timing: "3:00 PM - 4:00 PM",
+          subject: "All Subjects",
+          feeAmount: 800,
+          color: "violet",
+          createdAt: Date.now() - 1000
+        }
+      };
+
       const sampleStudents = {
         std_01: {
           sNo: 1, name: "Aarav Sharma", studentClass: "Class 10", phone: "+91 98765 43210",
-          dateOfJoining: "2026-01-10", feeAmount: 1800, parentName: "Rajesh Sharma", batchTiming: "4:00 PM - 5:30 PM",
+          dateOfJoining: "2026-01-10", feeAmount: 1800, parentName: "Rajesh Sharma", batchTiming: "7:00 AM + 4:30 PM",
+          batches: ["bat_maths_morn", "bat_sci_eve"],
           feeStatus: { [ym]: { status: "Paid", amount: 1800, paidAmount: 1800, paidDate: `${ym}-05`, paymentMode: "UPI" } }
         },
         std_02: {
           sNo: 2, name: "Diya Patel", studentClass: "Class 12", phone: "+91 98123 45678",
-          dateOfJoining: "2026-02-15", feeAmount: 2000, parentName: "Meena Patel", batchTiming: "5:30 PM - 7:00 PM",
+          dateOfJoining: "2026-02-15", feeAmount: 2000, parentName: "Meena Patel", batchTiming: "7:00 AM + 4:30 PM",
+          batches: ["bat_maths_morn", "bat_sci_eve"],
           feeStatus: { [ym]: { status: "Partial", amount: 2000, paidAmount: 1000, paidDate: `${ym}-08`, paymentMode: "Cash" } }
         },
         std_03: {
           sNo: 3, name: "Kabir Verma", studentClass: "Class 10", phone: "+91 97654 32109",
-          dateOfJoining: "2026-03-01", feeAmount: 1800, parentName: "Suresh Verma", batchTiming: "4:00 PM - 5:30 PM",
+          dateOfJoining: "2026-03-01", feeAmount: 1800, parentName: "Suresh Verma", batchTiming: "4:30 PM - 6:00 PM",
+          batches: ["bat_sci_eve"],
           feeStatus: { [ym]: { status: "Pending", amount: 1800, paidAmount: 0, paidDate: "", paymentMode: "" } }
         },
         std_04: {
           sNo: 4, name: "Ananya Iyer", studentClass: "Class 9", phone: "+91 96543 21098",
           dateOfJoining: "2026-04-12", feeAmount: 1500, parentName: "Karthik Iyer", batchTiming: "3:00 PM - 4:00 PM",
+          batches: ["bat_found_aft"],
           feeStatus: { [ym]: { status: "Paid", amount: 1500, paidAmount: 1500, paidDate: `${ym}-03`, paymentMode: "Bank" } }
         },
         std_05: {
           sNo: 5, name: "Rohan Kulkarni", studentClass: "Class 12", phone: "+91 95432 10987",
-          dateOfJoining: "2026-05-20", feeAmount: 2000, parentName: "Prakash Kulkarni", batchTiming: "5:30 PM - 7:00 PM",
+          dateOfJoining: "2026-05-20", feeAmount: 2000, parentName: "Prakash Kulkarni", batchTiming: "7:00 AM - 8:15 AM",
+          batches: ["bat_maths_morn"],
           feeStatus: { [ym]: { status: "Pending", amount: 2000, paidAmount: 0, paidDate: "", paymentMode: "" } }
         },
         std_06: {
           sNo: 6, name: "Saanvi Gupta", studentClass: "Class 10", phone: "+91 94321 09876",
-          dateOfJoining: "2026-06-05", feeAmount: 1800, parentName: "Neha Gupta", batchTiming: "4:00 PM - 5:30 PM",
+          dateOfJoining: "2026-06-05", feeAmount: 1800, parentName: "Neha Gupta", batchTiming: "3 Batches",
+          batches: ["bat_maths_morn", "bat_sci_eve", "bat_found_aft"],
           feeStatus: { [ym]: { status: "Paid", amount: 1800, paidAmount: 1800, paidDate: `${ym}-07`, paymentMode: "UPI" } }
         }
       };
 
       const sampleAttendance = {};
+      const sampleBatchAttendance = {};
+      Object.keys(sampleBatches).forEach(bid => { sampleBatchAttendance[bid] = {}; });
       const daysInMo = getDaysInMonth(ym);
       const maxDay = ym === getCurrentYearMonth() ? Math.min(new Date().getDate(), daysInMo) : Math.min(18, daysInMo);
 
-      Object.keys(sampleStudents).forEach((id, idx) => {
+      Object.entries(sampleStudents).forEach(([id, st], idx) => {
         sampleAttendance[id] = {};
+        (st.batches || []).forEach(bid => { sampleBatchAttendance[bid][id] = {}; });
         for (let d = 1; d <= maxDay; d++) {
           if (getDayOfWeek(ym, d) === 0) continue;
-          if (d === maxDay && idx === 2) { sampleAttendance[id][d] = "A"; continue; }
-          const rand = Math.random();
-          sampleAttendance[id][d] = rand > 0.16 ? "P" : rand > 0.06 ? "A" : "L";
+          const batchMarks = [];
+          (st.batches || []).forEach((bid, bIdx) => {
+            let val;
+            if (d === maxDay && idx === 2) {
+              val = "A";
+            } else if (d === maxDay && idx === 0 && bIdx === 1) {
+              val = "A"; // Aarav attended Morning Maths (P) but missed Evening Science (A)
+            } else {
+              const rand = Math.random();
+              val = rand > 0.16 ? "P" : rand > 0.06 ? "A" : "L";
+            }
+            sampleBatchAttendance[bid][id][d] = val;
+            batchMarks.push(val);
+          });
+          sampleAttendance[id][d] = batchMarks.includes("P") ? "P" : batchMarks.includes("L") ? "L" : "A";
         }
       });
 
       if (state.isDemoMode || !database) {
+        state.batches = sampleBatches;
         state.students = sampleStudents;
         state.attendance = sampleAttendance;
+        state.batchAttendance = sampleBatchAttendance;
         saveDemoState();
         refreshClassChips();
+        refreshBatchChips();
         renderStudentsView();
         renderAttendanceViews();
         updateStats();
-        if (showAlert) showToast("Sample students loaded!", "success");
+        if (showAlert) showToast("Sample students & batches loaded!", "success");
       } else if (state.currentUser && database) {
         const uid = state.currentUser.uid;
         const updates = {};
+        Object.entries(sampleBatches).forEach(([bid, b]) => {
+          updates[`attendance/${uid}/batches/${bid}`] = b;
+        });
         Object.entries(sampleStudents).forEach(([id, s]) => {
           updates[`attendance/${uid}/students/${id}`] = s;
         });
         updates[`attendance/${uid}/records/${ym}`] = sampleAttendance;
+        updates[`attendance/${uid}/batchRecords/${ym}`] = sampleBatchAttendance;
         update(ref(database), updates).then(() => {
           if (showAlert) showToast("Sample data saved to Cloud RTDB", "success");
         }).catch(e => showToast("Sample seed failed: " + e.message, "error"));
@@ -4400,6 +5517,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           closeBulkModal();
           closeReceiptModal();
           closeConfirmModal();
+          closeBatchesModal();
           document.getElementById("modal-absent-alerts")?.classList.add("hidden");
           closeStudentDrawer();
         }
@@ -4507,7 +5625,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           const sid = markBtn.dataset.id;
           const mark = markBtn.dataset.rcMark;
           const day = state.rollcallDay;
-          const current = state.attendance[sid]?.[day] || "";
+          const current = getAttendanceCellValue(sid, day);
           setAttendanceValue(sid, day, current === mark ? "" : mark);
           return;
         }
@@ -4556,6 +5674,15 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("btn-empty-add-student")?.addEventListener("click", () => openStudentModal());
       document.getElementById("btn-close-student-modal")?.addEventListener("click", closeStudentModal);
       document.getElementById("btn-cancel-student-modal")?.addEventListener("click", closeStudentModal);
+      document.getElementById("btn-student-open-batches")?.addEventListener("click", () => openBatchesModal());
+      document.getElementById("btn-apply-batch-fee-sum")?.addEventListener("click", () => {
+        const feeSum = getStudentBatchesFeeSum(state.activeStudentModalBatches);
+        if (feeSum > 0) {
+          const feeInput = document.getElementById("student-fee-amount");
+          if (feeInput) feeInput.value = feeSum;
+          showToast(`Fee updated to ${formatCurrency(feeSum)}`, "info");
+        }
+      });
       document.getElementById("student-form")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const studentId = document.getElementById("student-form-id").value || null;
@@ -4566,12 +5693,47 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           phone: document.getElementById("student-phone").value,
           dateOfJoining: document.getElementById("student-joining").value,
           feeAmount: document.getElementById("student-fee-amount").value,
+          batches: [...state.activeStudentModalBatches],
           parentName: document.getElementById("student-parent-name").value,
           batchTiming: document.getElementById("student-batch-timing").value,
           notes: document.getElementById("student-notes").value
         }, studentId);
         closeStudentModal();
       });
+
+      // Batch Management Modal Events
+      document.getElementById("btn-manage-batches")?.addEventListener("click", () => openBatchesModal());
+      document.getElementById("btn-attendance-manage-batches")?.addEventListener("click", () => openBatchesModal());
+      document.getElementById("btn-close-batches-modal")?.addEventListener("click", closeBatchesModal);
+      document.getElementById("btn-batch-form-reset")?.addEventListener("click", resetBatchForm);
+      document.querySelectorAll("#batch-color-picker [data-batch-color]").forEach(btn => {
+        btn.addEventListener("click", () => setBatchColorPickerUI(btn.dataset.batchColor));
+      });
+      document.getElementById("batch-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const batchId = document.getElementById("batch-form-id").value || null;
+        await saveBatch({
+          name: document.getElementById("batch-name").value,
+          timing: document.getElementById("batch-timing").value,
+          subject: document.getElementById("batch-subject").value,
+          feeAmount: document.getElementById("batch-fee").value,
+          color: document.getElementById("batch-color-value").value || "sky"
+        }, batchId);
+      });
+      document.getElementById("batches-list-container")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-batch-action]");
+        if (!btn) return;
+        const action = btn.dataset.batchAction;
+        const bid = btn.dataset.batchId;
+        if (action === "roster") openBatchRosterPanel(bid);
+        else if (action === "edit") openBatchesModal(bid);
+        else if (action === "delete") requestDeleteBatch(bid);
+      });
+      document.getElementById("btn-close-batch-roster")?.addEventListener("click", () => {
+        document.getElementById("batch-roster-panel")?.classList.add("hidden");
+        state.activeRosterBatchId = null;
+      });
+      document.getElementById("btn-save-batch-roster")?.addEventListener("click", saveBatchRoster);
 
       // Bulk Add Modal Events
       document.getElementById("btn-open-bulk-modal")?.addEventListener("click", openBulkModal);
@@ -4600,6 +5762,8 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       });
 
       document.getElementById("btn-save-bulk-students")?.addEventListener("click", async () => {
+        const defaultBatchId = document.getElementById("bulk-default-batch")?.value || "";
+        const bulkBatches = defaultBatchId ? [defaultBatchId] : [];
         const list = [];
         if (activeBulkMode === "table") {
           document.querySelectorAll("#bulk-table-tbody tr").forEach(tr => {
@@ -4609,7 +5773,8 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                 name,
                 studentClass: tr.querySelector(".bulk-input-class")?.value.trim() || "Class 10",
                 phone: tr.querySelector(".bulk-input-phone")?.value.trim() || "",
-                feeAmount: Number(tr.querySelector(".bulk-input-fee")?.value) || 1500
+                feeAmount: Number(tr.querySelector(".bulk-input-fee")?.value) || 1500,
+                batches: bulkBatches
               });
             }
           });
@@ -4624,7 +5789,8 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                 name: parts[0],
                 studentClass: parts[1] || "Class 10",
                 phone: parts[2] || "",
-                feeAmount: Number(parts[3]) || 1500
+                feeAmount: Number(parts[3]) || 1500,
+                batches: bulkBatches
               });
             }
           });
@@ -4726,6 +5892,9 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("drawer-btn-manage-fee")?.addEventListener("click", () => {
         if (state.activeDrawerStudentId) openFeeModal(state.activeDrawerStudentId, state.activeYearMonth);
       });
+      document.getElementById("drawer-btn-manage-batches")?.addEventListener("click", () => {
+        if (state.activeDrawerStudentId) openStudentModal(state.activeDrawerStudentId);
+      });
       document.getElementById("drawer-btn-edit")?.addEventListener("click", () => {
         if (state.activeDrawerStudentId) openStudentModal(state.activeDrawerStudentId);
       });
@@ -4763,6 +5932,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       setMonthAndYear(state.activeYearMonth);
       updateTuitionUI();
       refreshClassChips();
+      refreshBatchChips();
       updateConnectionStatusUI();
 
       const firebaseReady = initFirebase();
