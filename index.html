@@ -671,8 +671,20 @@
 
           <div class="flex items-center space-x-2 pt-1 border-t border-white/[0.06]">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-300/80 shrink-0 w-12">Batch:</span>
-            <div id="students-batch-chips" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 flex-1">
-              <!-- Populated dynamically -->
+            <div class="flex items-center space-x-2 min-w-0 flex-1">
+              <div id="students-batch-chips" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 min-w-0 max-w-full">
+                <!-- Populated dynamically -->
+              </div>
+              <div class="flex items-center space-x-1.5 shrink-0">
+                <button type="button" data-quick-batch-add="students" title="Add New Batch" aria-label="Add Batch"
+                  class="glass-pill w-7 h-7 rounded-full flex items-center justify-center text-emerald-300 hover:text-white hover:bg-emerald-500/20 border border-emerald-400/30 active:scale-90 transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/></svg>
+                </button>
+                <button type="button" data-quick-batch-remove="students" title="Remove Selected Batch" aria-label="Remove Batch"
+                  class="glass-pill w-7 h-7 rounded-full flex items-center justify-center text-rose-300 hover:text-white hover:bg-rose-500/20 border border-rose-400/30 active:scale-90 transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -802,8 +814,20 @@
 
           <div class="flex items-center space-x-2 pt-1 border-t border-white/[0.06]">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-300/80 shrink-0 w-12">Batch:</span>
-            <div id="attendance-batch-chips" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 flex-1">
-              <!-- Populated dynamically -->
+            <div class="flex items-center space-x-2 min-w-0 flex-1">
+              <div id="attendance-batch-chips" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 min-w-0 max-w-full">
+                <!-- Populated dynamically -->
+              </div>
+              <div class="flex items-center space-x-1.5 shrink-0">
+                <button type="button" data-quick-batch-add="attendance" title="Add New Batch" aria-label="Add Batch"
+                  class="glass-pill w-7 h-7 rounded-full flex items-center justify-center text-emerald-300 hover:text-white hover:bg-emerald-500/20 border border-emerald-400/30 active:scale-90 transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/></svg>
+                </button>
+                <button type="button" data-quick-batch-remove="attendance" title="Remove Selected Batch" aria-label="Remove Batch"
+                  class="glass-pill w-7 h-7 rounded-full flex items-center justify-center text-rose-300 hover:text-white hover:bg-rose-500/20 border border-rose-400/30 active:scale-90 transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -2849,6 +2873,17 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       });
 
       updateBatchMarkButtonText();
+
+      // Wire subtle tooltip feedback on quick remove buttons based on active selection
+      const syncRemoveTitle = (scope, activeId) => {
+        const rmBtn = document.querySelector(`[data-quick-batch-remove="${scope}"]`);
+        if (!rmBtn) return;
+        const b = activeId !== "all" ? state.batches[activeId] : null;
+        rmBtn.title = b ? `Remove "${b.name}" Batch` : "Remove a Batch";
+        rmBtn.classList.toggle("opacity-60", !b);
+      };
+      syncRemoveTitle("students", state.studentBatchFilter);
+      syncRemoveTitle("attendance", state.attendanceBatchFilter);
     }
 
     function updateBatchMarkButtonText() {
@@ -8987,6 +9022,24 @@ STRICT RULES:
       // Batch Management Modal Events
       document.getElementById("btn-manage-batches")?.addEventListener("click", () => openBatchesModal());
       document.getElementById("btn-attendance-manage-batches")?.addEventListener("click", () => openBatchesModal());
+      document.querySelectorAll("[data-quick-batch-add]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openBatchesModal();
+          setTimeout(() => document.getElementById("batch-name")?.focus(), 140);
+        });
+      });
+      document.querySelectorAll("[data-quick-batch-remove]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const scope = btn.dataset.quickBatchRemove;
+          const activeId = scope === "attendance" ? state.attendanceBatchFilter : state.studentBatchFilter;
+          if (activeId && activeId !== "all" && state.batches[activeId]) {
+            requestDeleteBatch(activeId);
+          } else {
+            showToast("Select a batch chip to remove, or delete one below", "info");
+            openBatchesModal();
+          }
+        });
+      });
       document.getElementById("btn-close-batches-modal")?.addEventListener("click", closeBatchesModal);
       document.getElementById("btn-batch-form-reset")?.addEventListener("click", resetBatchForm);
       document.querySelectorAll("#batch-color-picker [data-batch-color]").forEach(btn => {
