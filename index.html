@@ -1653,7 +1653,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"/></svg>
           </button>
           <input id="agent-input" type="text" autocomplete="off"
-            placeholder="Aarav absent, baaki 10th present..."
+            placeholder="Ask about attendance, fees, or batches..."
             class="glass-input flex-1 min-w-0 px-4 py-2.5 rounded-full text-white placeholder-slate-400 text-[16px]" />
           <button id="btn-agent-send" type="submit" title="Run Local Agent" class="agent-sparkle-glow w-10 h-10 rounded-full text-white flex items-center justify-center ring-1 ring-white/25 active:scale-90 transition-all shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
@@ -6686,13 +6686,16 @@ STRICT RULES:
             return `#${s.sNo} ${s.name} (${s.studentClass || "Class 10"}, ${f.status} ₹${f.balanceDue} due)`;
           }).join("; ");
         const toolLines = COPILOT_TOOL_REGISTRY.map(t => `- ${t.name}(${t.args}): ${t.desc}`).join("\n");
+        const sampleEntries = Object.values(state.students || {}).sort((a, b) => (Number(a.sNo) || 0) - (Number(b.sNo) || 0));
+        const exName = sampleEntries[0]?.name ? sampleEntries[0].name.split(/\s+/)[0] : "Student";
+        const exClass = sampleEntries[0]?.studentClass || (getSortedClassesList()[0] || "Class 10");
         const examples = [
           `User: fee pending students ??`,
           `Assistant: <tool_call>{"tool":"get_pending_fees","args":{"status":"due"}}</tool_call>`,
-          `User: Class 12 mein kiski fee pending hai?`,
-          `Assistant: <tool_call>{"tool":"get_pending_fees","args":{"studentClass":"Class 12","status":"due"}}</tool_call>`,
-          `User: Aaj Aarav absent mark karo`,
-          `Assistant: <tool_call>{"tool":"mark_attendance","args":{"marks":[{"studentName":"Aarav","status":"A"}]}}</tool_call>`,
+          `User: ${exClass} mein kiski fee pending hai?`,
+          `Assistant: <tool_call>{"tool":"get_pending_fees","args":{"studentClass":"${exClass}","status":"due"}}</tool_call>`,
+          `User: Aaj ${exName} absent mark karo`,
+          `Assistant: <tool_call>{"tool":"mark_attendance","args":{"marks":[{"studentName":"${exName}","status":"A"}]}}</tool_call>`,
           `User: sabse kam attendance kiski hai?`,
           `Assistant: <tool_call>{"tool":"get_rankings","args":{"metric":"low_attendance"}}</tool_call>`
         ].join("\n");
@@ -6846,6 +6849,7 @@ STRICT RULES:
         const drawer = document.getElementById("agent-drawer");
         if (!drawer) return;
         drawer.classList.remove("hidden");
+        updateDynamicPlaceholder();
         showWelcomeIfEmpty();
         // Silently warm up SmolLM2-135M in background worker (skip on Data Saver or offline)
         if (!CopilotLLM.isReady() && navigator.onLine && !navigator.connection?.saveData) {
@@ -7645,24 +7649,78 @@ STRICT RULES:
           </div>`);
       }
 
+      function getFirstName(fullName) {
+        return String(fullName || "").trim().split(/\s+/)[0] || "";
+      }
+
+      function updateDynamicPlaceholder() {
+        const inp = document.getElementById("agent-input");
+        if (!inp) return;
+        const firstSt = Object.values(state.students || {}).sort((a, b) => (Number(a.sNo) || 0) - (Number(b.sNo) || 0))[0];
+        inp.placeholder = firstSt?.name
+          ? `Ask about ${getFirstName(firstSt.name)}, fees, or attendance...`
+          : "Ask about attendance, fees, or batches...";
+      }
+
+      function buildDynamicSuggestions() {
+        const rep = RegisterAnalyst.analyze(state.activeYearMonth);
+        const allEntries = Object.entries(state.students || {}).sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
+        const chips = [];
+
+        if (allEntries.length === 0) {
+          chips.push("Daily Briefing");
+          return chips;
+        }
+
+        if (rep.fee.defaulterCount > 0) {
+          chips.push("fee pending students ??");
+          const topClass = rep.fee.classPendingSorted[0];
+          if (topClass) chips.push(`${topClass.cls} mein kiski fee pending hai?`);
+          const d0 = rep.fee.defaulters[0];
+          if (d0?.student?.name) {
+            chips.push(`${getFirstName(d0.student.name)} ki fee paid mark karo aur receipt kholo`);
+          }
+        } else {
+          chips.push("Total fee collection kitna hua?");
+        }
+
+        const byClass = {};
+        allEntries.forEach(([, s]) => {
+          const c = s.studentClass || "Class 10";
+          if (!byClass[c]) byClass[c] = [];
+          byClass[c].push(s);
+        });
+        const largestClassEntry = Object.entries(byClass).sort((a, b) => b[1].length - a[1].length)[0];
+        if (largestClassEntry && largestClassEntry[1].length >= 2) {
+          const [cName, cStudents] = largestClassEntry;
+          chips.push(`${getFirstName(cStudents[0].name)} aur ${getFirstName(cStudents[1].name)} absent, baaki ${cName} present`);
+        }
+
+        if (rep.todaySnapshot.absentIds.length > 0) chips.push("Aaj kaun absent hai?");
+        if (rep.lowAttendanceRisk.length > 0) chips.push("Sabse kam attendance kiski hai?");
+        if (rep.fee.totalCollected > 0) chips.push("UPI vs Cash breakdown");
+        if (Object.keys(state.batches || {}).length > 0) chips.push("Batch wise overview");
+        if (Object.keys(byClass).length >= 2) chips.push("Class wise report");
+
+        const firstSt = allEntries[0][1];
+        if (firstSt?.name) chips.push(`${getFirstName(firstSt.name)} ka phone aur batch details`);
+        chips.push("Daily Briefing");
+
+        return Array.from(new Set(chips)).slice(0, 9);
+      }
+
       function renderHelpCard() {
-        const examples = [
-          "fee pending students ??",
-          "Daily Briefing",
-          "Aarav aur Kabir absent, baaki Class 10 present",
-          "Diya ki fee paid mark karo aur receipt kholo",
-          "Sabse kam attendance kiski hai?",
-          "UPI vs Cash breakdown",
-          "Batch wise overview",
-          "Aaj kaun absent hai?",
-          "Aarav ka phone aur batch details"
-        ];
+        const dynamicSuggestions = buildDynamicSuggestions();
+        const count = Object.keys(state.students || {}).length;
+        const subtitle = count === 0
+          ? "Add students first so I can suggest live attendance, fee, and batch actions."
+          : "Based on your live register right now, try asking:";
         appendMessageHTML(`
-          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-2">
+          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-1.5">
             <h4 class="font-display font-bold text-sm text-white">How I Can Help</h4>
-            <p class="text-[11px] text-slate-300">Ask me naturally in Hinglish, Hindi, or English — for example:</p>
+            <p class="text-[11px] text-slate-300">${escapeHtml(subtitle)}</p>
           </div>`);
-        appendFollowUpChips(examples.map(q => ({ label: q, prompt: q })));
+        appendFollowUpChips(dynamicSuggestions.map(q => ({ label: q, prompt: q })));
       }
 
       function executeStructuredToolCall(call, sourceTag = "SmolLM2") {
@@ -8441,8 +8499,12 @@ STRICT RULES:
                   }] : []
                 });
                 const fChips = [];
-                if (cls !== "Class 10") fChips.push({ label: "Aur Class 10 ka?", prompt: "aur Class 10 ka?" });
-                if (cls !== "Class 12") fChips.push({ label: "Aur Class 12 ka?", prompt: "aur Class 12 ka?" });
+                const activeClasses = Array.from(new Set(Object.values(state.students || {}).map(s => s.studentClass || "Class 10")))
+                  .filter(c => c !== cls)
+                  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+                activeClasses.slice(0, 2).forEach(otherCls => {
+                  fChips.push({ label: `Aur ${otherCls} ka?`, prompt: `aur ${otherCls} ka?` });
+                });
                 if (filtered.length) fChips.push({ label: "Unko WA draft karo", prompt: "Unko WhatsApp reminder draft karo" });
                 appendFollowUpChips(fChips);
                 traceTags.push(`query_students(fees:${cls || "all"})`);
