@@ -1614,11 +1614,10 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.05 2.95L23 18l-2.95 1.05L19 22l-1.05-2.95L15 18l2.95-1.05L19 14z"/></svg>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center space-x-2">
-              <h3 class="text-sm sm:text-base font-display font-bold text-white truncate">ClassTrack Agent</h3>
+            <h3 class="text-sm sm:text-base font-display font-bold text-white leading-tight">ClassTrack Agent</h3>
+            <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
               <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 whitespace-nowrap">Local Engine &bull; Instant &amp; Offline</span>
             </div>
-            <p class="text-[11px] text-slate-400 truncate">Hinglish / Hindi / English &bull; Zero API &bull; Safe Approval</p>
           </div>
         </div>
         <div class="flex items-center space-x-1 shrink-0">
@@ -6648,13 +6647,13 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       function renderQueryResultCard({ title, subtitle, rows, emptyText, summaryLine, footerActions = [] }) {
         const rowsHtml = rows.length
           ? rows.map(r => `
-            <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <button type="button" data-q-profile="${escapeHtml(r.id)}" class="font-semibold text-white hover:text-sky-300 text-left truncate block">${escapeHtml(r.title)}</button>
+            <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0 overflow-hidden">
+                <button type="button" data-q-profile="${escapeHtml(r.id)}" class="font-semibold text-white hover:text-sky-300 text-left truncate block max-w-full">${escapeHtml(r.title)}</button>
                 <p class="text-[10px] text-slate-400 tabular-nums">${escapeHtml(r.meta)}</p>
               </div>
-              <div class="flex items-center space-x-1 shrink-0">
-                ${r.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${r.badgeCls}">${escapeHtml(r.badge)}</span>` : ""}
+              <div class="flex flex-wrap items-center gap-1 shrink-0">
+                ${r.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap ${r.badgeCls}">${escapeHtml(r.badge)}</span>` : ""}
                 ${r.waAction ? `<button type="button" data-q-wa-id="${escapeHtml(r.id)}" data-q-wa-scen="${escapeHtml(r.waScenario || "fee")}" title="Send WhatsApp" class="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-bold hover:bg-emerald-500/35 active:scale-95">WA</button>` : ""}
                 ${r.receiptAction ? `<button type="button" data-q-receipt="${escapeHtml(r.id)}" title="Open Receipt" class="px-2 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15 text-[10px] font-semibold hover:bg-white/20">Slip</button>` : ""}
               </div>
