@@ -203,6 +203,51 @@
       animation: viewReveal 240ms var(--spring-ease) both;
     }
 
+    /* ClassTrack Agent: Glowing Aquamorphic Sparkle + Voice Pulse */
+    @keyframes voicePulse {
+      0%   { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes agentMsgIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .agent-msg-in {
+      animation: agentMsgIn 240ms var(--spring-ease) both;
+      will-change: transform, opacity;
+    }
+    .agent-sparkle-glow {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 52%, #a855f7 100%);
+      box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .agent-sparkle-glow:hover {
+      filter: brightness(1.08);
+    }
+    .voice-listening {
+      position: relative;
+      background: linear-gradient(135deg, #f43f5e, #ec4899) !important;
+      color: #fff !important;
+      border-color: rgba(253, 164, 175, 0.7) !important;
+    }
+    .voice-listening::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid rgba(251, 113, 133, 0.75);
+      animation: voicePulse 1.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+    #agent-panel {
+      animation: sheetSlideUp 320ms var(--spring-ease) both;
+      will-change: transform, opacity;
+    }
+    @media (min-width: 768px) {
+      #agent-panel {
+        animation: drawerSlideIn 320ms var(--spring-ease) both;
+      }
+    }
+
     /* Scrollbars */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -372,6 +417,11 @@
           <button id="btn-pwa-install" type="button" title="Install App" class="hidden inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 hover:bg-emerald-500/30 active:scale-95 transition-all">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span class="hidden xl:inline">Install</span>
+          </button>
+
+          <button id="btn-open-agent" type="button" title="Open ClassTrack Agent (Local AI)" class="hidden agent-sparkle-glow items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white ring-1 ring-white/25 active:scale-95 transition-all shrink-0">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.05 2.95L23 18l-2.95 1.05L19 22l-1.05-2.95L15 18l2.95-1.05L19 14zM5 15l.75 2.25L8 18l-2.25.75L5 21l-.75-2.25L2 18l2.25-.75L5 15z"/></svg>
+            <span class="hidden lg:inline">Agent</span>
           </button>
 
           <button id="btn-open-tuition" type="button" title="Tuition / Fee Slip Setup" class="hidden glass-pill w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 rounded-full flex items-center justify-center sm:space-x-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 active:scale-95 transition-all">
@@ -824,20 +874,24 @@
   </main>
 
   <!-- ==================== MOBILE FLOATING GLASS CAPSULE DOCK ==================== -->
-  <nav id="mobile-glass-dock" class="no-print hidden md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-sm pb-[env(safe-area-inset-bottom)]">
-    <div class="glass-dock rounded-full p-1.5 flex items-center justify-between">
-      <button id="dock-btn-students" type="button" class="flex-1 flex items-center justify-center space-x-2 py-2.5 px-3 rounded-full text-xs font-semibold text-white bg-white/12 border border-white/15 active:scale-[0.96] transition-all">
-        <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+  <nav id="mobile-glass-dock" class="no-print hidden md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-sm pb-[env(safe-area-inset-bottom)]">
+    <div class="glass-dock rounded-full p-1.5 flex items-center justify-between gap-1">
+      <button id="dock-btn-students" type="button" class="flex-1 flex items-center justify-center space-x-1.5 py-2.5 px-2 rounded-full text-xs font-semibold text-white bg-white/12 border border-white/15 active:scale-[0.96] transition-all">
+        <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         <span>Students</span>
       </button>
 
-      <button id="dock-btn-add" type="button" title="Quick Add Student" class="mx-1.5 w-11 h-11 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-lg shadow-blue-600/35 flex items-center justify-center ring-1 ring-white/30 active:scale-90 transition-all shrink-0">
+      <button id="dock-btn-add" type="button" title="Quick Add Student" class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-lg shadow-blue-600/35 flex items-center justify-center ring-1 ring-white/30 active:scale-90 transition-all shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
       </button>
 
-      <button id="dock-btn-attendance" type="button" class="flex-1 flex items-center justify-center space-x-2 py-2.5 px-3 rounded-full text-xs font-medium text-slate-300 hover:text-white active:scale-[0.96] transition-all">
-        <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      <button id="dock-btn-attendance" type="button" class="flex-1 flex items-center justify-center space-x-1.5 py-2.5 px-2 rounded-full text-xs font-medium text-slate-300 hover:text-white active:scale-[0.96] transition-all">
+        <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
         <span>Attendance</span>
+      </button>
+
+      <button id="dock-btn-agent" type="button" title="ClassTrack Agent (Local AI)" class="agent-sparkle-glow w-10 h-10 rounded-full text-white flex items-center justify-center ring-1 ring-white/30 active:scale-90 transition-all shrink-0">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.05 2.95L23 18l-2.95 1.05L19 22l-1.05-2.95L15 18l2.95-1.05L19 14z"/></svg>
       </button>
     </div>
   </nav>
@@ -1542,6 +1596,93 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- 12. CLASSTRACK AGENT: 100% LOCAL AGENTIC AI BOTTOM SHEET / SIDE DRAWER -->
+  <div id="agent-drawer" class="modal-overlay no-print fixed inset-0 z-[55] hidden flex items-end md:items-stretch md:justify-end">
+    <div id="agent-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <aside id="agent-panel" role="dialog" aria-modal="true" aria-label="ClassTrack Agent"
+      class="glass-sheet relative w-full md:w-[460px] h-[88vh] md:h-full rounded-t-[28px] md:rounded-t-none md:rounded-l-[28px] flex flex-col overflow-hidden border-t md:border-t-0 md:border-l border-white/[0.16]">
+
+      <!-- Mobile grabber -->
+      <div class="md:hidden w-10 h-1 rounded-full bg-white/25 mx-auto mt-2.5 mb-1 shrink-0"></div>
+
+      <!-- Header -->
+      <div class="px-4 sm:px-5 pt-2.5 pb-3 border-b border-white/[0.1] flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center space-x-2.5 min-w-0">
+          <div class="squircle agent-sparkle-glow w-9 h-9 flex items-center justify-center text-white shrink-0">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.05 2.95L23 18l-2.95 1.05L19 22l-1.05-2.95L15 18l2.95-1.05L19 14z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center space-x-2">
+              <h3 class="text-sm sm:text-base font-display font-bold text-white truncate">ClassTrack Agent</h3>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 whitespace-nowrap">Local Engine &bull; Instant &amp; Offline</span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate">Hinglish / Hindi / English &bull; Zero API &bull; Safe Approval</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-1 shrink-0">
+          <button id="btn-agent-clear" type="button" title="Clear conversation" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M4 7h16"/></svg>
+          </button>
+          <button id="btn-close-agent" type="button" aria-label="Close Agent" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Live Execution Trace Bar -->
+      <div id="agent-trace-bar" class="hidden px-4 py-1.5 bg-sky-500/[0.08] border-b border-sky-400/20 flex items-center justify-between gap-2 text-[11px] font-mono text-sky-200 tabular-nums shrink-0">
+        <div class="flex items-center space-x-1.5 min-w-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="agent-trace-text" class="truncate">Ready</span>
+        </div>
+        <span id="agent-trace-ms" class="text-[10px] text-emerald-300 shrink-0">0ms</span>
+      </div>
+
+      <!-- Smart Starter Chips (Always easy to tap) -->
+      <div id="agent-starter-chips" class="px-4 py-2.5 border-b border-white/[0.07] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" data-agent-starter="briefing" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-sky-200 hover:text-white hover:bg-sky-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Daily Briefing</button>
+        <button type="button" data-agent-starter="pending_fees" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-rose-200 hover:text-white hover:bg-rose-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Pending Fees List</button>
+        <button type="button" data-agent-starter="low_att" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-amber-200 hover:text-white hover:bg-amber-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Low Attendance (&lt;75%)</button>
+        <button type="button" data-agent-starter="voice" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-violet-200 hover:text-white hover:bg-violet-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Voice Attendance</button>
+        <button type="button" data-agent-starter="whatsapp" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-emerald-200 hover:text-white hover:bg-emerald-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Draft WhatsApp Reminder</button>
+      </div>
+
+      <!-- Conversation / Action Stream -->
+      <div id="agent-messages" class="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 text-xs"></div>
+
+      <!-- Live Voice Transcript Preview -->
+      <div id="agent-voice-bar" class="hidden px-4 py-2 bg-rose-500/15 border-t border-rose-400/30 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center space-x-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse shrink-0"></span>
+          <span id="agent-voice-transcript" class="text-xs text-rose-100 truncate">Listening...</span>
+        </div>
+        <button id="btn-agent-voice-stop" type="button" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/30 text-white border border-rose-300/40 shrink-0">Stop</button>
+      </div>
+
+      <!-- Composer Bar (16px input to avoid iOS zoom) -->
+      <div class="p-3 sm:p-4 pb-[max(0.85rem,env(safe-area-inset-bottom))] border-t border-white/[0.1] bg-[#0a0f1d]/80 backdrop-blur-xl shrink-0 space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[10px] text-slate-400">Voice Lang:</span>
+          <div class="inline-flex items-center gap-1">
+            <button type="button" id="agent-lang-en" data-voice-lang="en-IN" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/25 text-sky-200 border border-sky-400/40">en-IN</button>
+            <button type="button" id="agent-lang-hi" data-voice-lang="hi-IN" class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.05] text-slate-400 border border-white/[0.1]">hi-IN</button>
+          </div>
+        </div>
+        <form id="agent-input-form" class="flex items-center gap-2">
+          <button id="btn-agent-voice" type="button" title="Voice Command (Speech Recognition)" class="glass-pill w-10 h-10 rounded-full flex items-center justify-center text-violet-200 hover:text-white active:scale-90 transition-all shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"/></svg>
+          </button>
+          <input id="agent-input" type="text" autocomplete="off"
+            placeholder="Aarav absent, baaki 10th present..."
+            class="glass-input flex-1 min-w-0 px-4 py-2.5 rounded-full text-white placeholder-slate-400 text-[16px]" />
+          <button id="btn-agent-send" type="submit" title="Run Local Agent" class="agent-sparkle-glow w-10 h-10 rounded-full text-white flex items-center justify-center ring-1 ring-white/25 active:scale-90 transition-all shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </aside>
   </div>
 
   <!-- Hidden JSON Backup Restore File Input -->
@@ -2376,6 +2517,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("mobile-glass-dock")?.classList.remove("hidden");
       document.getElementById("header-month-pill")?.classList.remove("hidden");
       document.getElementById("btn-open-tuition")?.classList.remove("hidden");
+      document.getElementById("btn-open-agent")?.classList.add("md:inline-flex");
 
       renderAuthSection();
       updateConnectionStatusUI();
@@ -2405,6 +2547,8 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("mobile-glass-dock")?.classList.add("hidden");
       document.getElementById("header-month-pill")?.classList.add("hidden");
       document.getElementById("btn-open-tuition")?.classList.add("hidden");
+      document.getElementById("btn-open-agent")?.classList.remove("md:inline-flex");
+      if (typeof ClassTrackAgent !== "undefined") ClassTrackAgent.close();
 
       renderAuthSection();
       updateConnectionStatusUI();
@@ -5495,10 +5639,2002 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
     }
 
     // =========================================================================
+    // CLASSTRACK AGENT — 100% CLIENT-SIDE, ZERO-API LOCAL AGENTIC AI ENGINE
+    // =========================================================================
+    const AgentNLU = (() => {
+      const DEVANAGARI_MAP = [
+        [/आज/g, "aaj"], [/कल/g, "kal"], [/परसों/g, "parso"],
+        [/और|एंड/g, "aur"], [/फिर|उसके बाद/g, "phir"],
+        [/बाकी|शेष/g, "baaki"], [/सब|सभी/g, "sab"],
+        [/अनुपस्थित|गैर\s*हाजिर|गैरहाजिर|नहीं\s*आया|नहीं\s*आई/g, "absent"],
+        [/उपस्थित|हाजिर|आया|आई/g, "present"],
+        [/छुट्टी/g, "leave"],
+        [/फीस|शुल्क|फी/g, "fee"],
+        [/जमा|भुगतान|पेड|भर\s*दी|दे\s*दी|दे\s*दिया/g, "paid"],
+        [/बकाया|पेंडिंग|ड्यू/g, "pending"],
+        [/रसीद|स्लिप/g, "receipt"],
+        [/व्हाट्सऐप|व्हाट्सएप/g, "whatsapp"],
+        [/खोलो|दिखाओ|बताओ/g, "show"],
+        [/भेजो/g, "send"],
+        [/रिपोर्ट|ब्रीफिंग|ऑडिट|जांच/g, "briefing"],
+        [/हटाओ|मिटाओ/g, "clear"],
+        [/पिछला\s*महीना/g, "pichla mahina"],
+        [/अगला\s*महीना/g, "agla mahina"],
+        [/क्लास|कक्षा/g, "class"],
+        [/बैच/g, "batch"],
+        [/छात्र|स्टूडेंट|विद्यार्थी/g, "student"],
+        [/जोड़ो|ऐड/g, "add"],
+        [/नाम/g, "name"],
+        [/₹/g, "₹ "]
+      ];
+
+      const MONTHS = {
+        jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3,
+        apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7,
+        aug: 8, august: 8, sep: 9, sept: 9, september: 9, oct: 10, october: 10,
+        nov: 11, november: 11, dec: 12, december: 12
+      };
+
+      const STOPWORDS = new Set([
+        "aaj", "kal", "parso", "today", "yesterday", "tomorrow", "aur", "and", "phir", "then",
+        "uske", "iske", "baad", "baaki", "baki", "rest", "other", "others", "remaining", "sab", "sabhi", "all",
+        "class", "cls", "std", "grade", "batch", "batches", "morning", "evening", "afternoon", "weekend",
+        "absent", "absentees", "absentee", "present", "leave", "chutti", "chhutti", "haazir", "hazir", "gair",
+        "nahi", "nahin", "ni", "aaya", "aayi", "aye", "hain", "hai", "ho", "hua", "hue", "hui", "tha", "thi",
+        "mark", "kar", "karo", "kardo", "karden", "karna", "do", "di", "de", "dena", "dijiye", "dona",
+        "ki", "ka", "ke", "ko", "se", "mein", "me", "par", "pe", "ne", "ya", "or", "bhi", "toh", "to",
+        "fee", "fees", "paid", "pending", "partial", "half", "aadhi", "aadha", "jama", "due", "dues", "unpaid",
+        "bhar", "mil", "gayi", "gaya", "receipt", "slip", "voucher", "bill", "whatsapp", "wa", "message", "msg",
+        "alert", "alerts", "reminder", "reminders", "bhejo", "bhej", "send", "draft", "likho",
+        "open", "kholo", "khol", "show", "dikhao", "dikha", "batao", "bata", "list", "total", "collection",
+        "collect", "collected", "kitna", "kitni", "kitne", "kiski", "kiska", "kiske", "kaun", "kon", "who",
+        "whose", "what", "which", "how", "much", "many", "wale", "wali", "wala",
+        "add", "naya", "naye", "new", "register", "create", "banao", "student", "students", "bachcha", "bachche",
+        "delete", "remove", "hatao", "unmark", "clear", "reset", "export", "download", "backup", "csv", "json",
+        "filter", "switch", "tab", "view", "grid", "roll", "call", "rollcall", "attendance", "attendence",
+        "month", "mahina", "mahine", "pichla", "pichle", "agla", "agle", "last", "prev", "previous", "next",
+        "this", "current", "tarikh", "tareekh", "date", "day", "days",
+        "report", "briefing", "daily", "audit", "check", "summary", "analytics", "analysis", "insight", "insights",
+        "rs", "inr", "rupee", "rupees", "amount", "amt", "upi", "gpay", "phonepe", "paytm", "online", "cash",
+        "nagad", "bank", "neft", "imps", "transfer", "mode", "by", "via",
+        "please", "pls", "plz", "sir", "mam", "maam", "bro", "yaar", "for", "the", "in", "on", "at", "of",
+        "is", "are", "was", "were", "with", "from", "into", "them", "they", "those", "these", "low", "below",
+        "less", "under", "kam", "zyada", "more", "above", "percent", "percentage", "pct", "sno", "number", "no",
+        "phone", "mobile", "contact", "parent", "parents", "name", "naam", "info", "profile", "drawer", "status",
+        "update", "change", "set", "lagao", "laga", "sabko", "inko", "unko", "iski", "uska", "uski", "unhe",
+        "id", "him", "her", "his", "their", "my", "our", "defaulter", "defaulters", "risk", "consecutive"
+      ]);
+
+      const PREDICATE_RE = /\b(absent|present|leave|chutti|chhutti|haazir|hazir|paid|pending|partial|jama|due|unpaid|mark|karo|kardo|kar\s+do|hain|hai|clear|unmark|hatao|kholo|khol|open|bhejo|send|draft|export|download|dikhao|batao|show|switch|change|filter|delete|remove|add|register)\b/i;
+      const NEW_INTENT_RE = /^(baaki|baki|rest|other|others|remaining|receipt|slip|whatsapp|wa\b|bhejo|send|draft|export|download|backup|open|kholo|show|dikhao|batao|switch|change|mark|add|naya|new|delete|remove|update|filter|clear|unmark|report|briefing|audit|check|absentees?|defaulters?|low|pending|total|collection|fee\b|fees\b)/i;
+
+      function normalizeText(raw) {
+        let s = String(raw || "").trim();
+        DEVANAGARI_MAP.forEach(([re, rep]) => { s = s.replace(re, ` ${rep} `); });
+        return s.replace(/\s+/g, " ").trim();
+      }
+
+      function phoneticKey(word) {
+        return String(word || "")
+          .toLowerCase()
+          .replace(/ee/g, "i")
+          .replace(/oo/g, "u")
+          .replace(/aa/g, "a")
+          .replace(/ph/g, "f")
+          .replace(/w/g, "v")
+          .replace(/([a-z])\1+/g, "$1");
+      }
+
+      function levenshtein(a, b) {
+        if (a === b) return 0;
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        if (Math.abs(m - n) > 3) return Math.max(m, n);
+        const prev = new Array(n + 1);
+        const curr = new Array(n + 1);
+        for (let j = 0; j <= n; j++) prev[j] = j;
+        for (let i = 1; i <= m; i++) {
+          curr[0] = i;
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+          }
+          for (let j = 0; j <= n; j++) prev[j] = curr[j];
+        }
+        return prev[n];
+      }
+
+      function splitClauses(rawText) {
+        const normalized = normalizeText(rawText);
+        if (!normalized) return [];
+
+        // Keep single comma-separated "add student ..." commands intact
+        if (/^(add|naya|new|register|create)\s+(student|bachcha|छात्र)\b/i.test(normalized) ||
+            /^add\s+[a-z][a-z\s]+,\s*(class|cls|std|\d)/i.test(normalized)) {
+          return [normalized];
+        }
+
+        // First split on explicit punctuation/newlines
+        const coarse = normalized.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+        const result = [];
+
+        coarse.forEach(chunk => {
+          // Smart split on aur/and/phir/then/uske baad without breaking "Aarav aur Kabir absent hain"
+          const tokens = chunk.split(/\s+/);
+          let buf = [];
+          for (let i = 0; i < tokens.length; i++) {
+            const tok = tokens[i].toLowerCase();
+            const isConn = tok === "aur" || tok === "and" || tok === "phir" || tok === "then";
+            const isPairConn = tok === "uske" && (tokens[i + 1] || "").toLowerCase() === "baad";
+
+            if (isPairConn && buf.length > 0) {
+              result.push(buf.join(" "));
+              buf = [];
+              i++;
+              continue;
+            }
+            if (isConn && buf.length > 0) {
+              const left = buf.join(" ");
+              const right = tokens.slice(i + 1).join(" ").trim();
+              if (right && (tok === "phir" || tok === "then" || PREDICATE_RE.test(left) || NEW_INTENT_RE.test(right))) {
+                result.push(left);
+                buf = [];
+                continue;
+              }
+            }
+            buf.push(tokens[i]);
+          }
+          if (buf.length > 0) result.push(buf.join(" "));
+        });
+
+        return result.map(s => s.trim()).filter(Boolean);
+      }
+
+      function extractClass(text) {
+        const lower = text.toLowerCase();
+        const dynamicClasses = getSortedClassesList();
+
+        // Direct dynamic label match first
+        for (const cls of dynamicClasses) {
+          const esc = cls.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          if (new RegExp(`\\b${esc}\\b`, "i").test(lower)) return cls;
+        }
+        // Shorthand: 10th, 12th, 9th, std 10, class 10, 10 class, xii, xi, x, ix
+        const romanMap = { xii: "12", xi: "11", x: "10", ix: "9", viii: "8", vii: "7" };
+        let num = null;
+        const m1 = lower.match(/\b(?:class|cls|std|grade)\s*(\d{1,2}|xii|xi|x|ix|viii|vii)\b/i);
+        const m2 = lower.match(/\b(\d{1,2})(?:st|nd|rd|th)\b/i);
+        const m3 = lower.match(/\b(\d{1,2})\s*(?:class|cls|std)\b/i);
+        if (m1) num = romanMap[m1[1].toLowerCase()] || m1[1];
+        else if (m2) num = m2[1];
+        else if (m3) num = m3[1];
+
+        if (num) {
+          const found = dynamicClasses.find(c => c.toLowerCase().replace(/[^0-9]/g, "") === String(num));
+          return found || `Class ${num}`;
+        }
+        return null;
+      }
+
+      function extractBatch(text) {
+        const lower = text.toLowerCase();
+        const batches = getSortedBatchesList();
+        if (!batches.length) return null;
+
+        let best = null;
+        let bestScore = 0;
+        batches.forEach(([id, b]) => {
+          const bName = (b.name || "").toLowerCase();
+          if (!bName) return;
+          if (lower.includes(bName)) {
+            best = { id, batch: b };
+            bestScore = 1;
+            return;
+          }
+          const bTokens = bName.split(/\s+/).filter(t => t.length >= 4);
+          let hits = 0;
+          bTokens.forEach(bt => {
+            if (lower.includes(bt)) hits++;
+          });
+          if (hits > 0 && bTokens.length > 0) {
+            const score = hits / bTokens.length;
+            if (score >= 0.5 && score > bestScore && /\bbatch\b|morning|evening|afternoon|weekend|maths|science|foundation/i.test(lower)) {
+              bestScore = score;
+              best = { id, batch: b };
+            }
+          }
+        });
+        return best;
+      }
+
+      function extractDateAndMonth(text, fallbackYM = state.activeYearMonth) {
+        const lower = text.toLowerCase();
+        const now = new Date();
+        const nowYM = getCurrentYearMonth();
+        let yearMonth = null;
+        let day = null;
+        let explicit = false;
+
+        // Relative months
+        if (/\b(pichla|pichle|last|prev|previous)\s*(mahina|mahine|month)\b/i.test(lower)) {
+          const [y, m] = fallbackYM.split("-").map(Number);
+          const d = new Date(y, m - 2, 1);
+          yearMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+          explicit = true;
+        } else if (/\b(agla|agle|next)\s*(mahina|mahine|month)\b/i.test(lower)) {
+          const [y, m] = fallbackYM.split("-").map(Number);
+          const d = new Date(y, m, 1);
+          yearMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+          explicit = true;
+        } else if (/\b(is\s+mahin[ea]|this\s+month|current\s+month)\b/i.test(lower)) {
+          yearMonth = nowYM;
+          explicit = true;
+        }
+
+        // Named month (+ optional year)
+        const monthRegex = /\b(january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\b(?:\s*(20\d{2}))?/i;
+        const mm = lower.match(monthRegex);
+        if (mm) {
+          const mNum = MONTHS[mm[1].toLowerCase()];
+          const yNum = mm[2] ? Number(mm[2]) : Number(fallbackYM.split("-")[0]);
+          if (mNum) {
+            yearMonth = `${yNum}-${String(mNum).padStart(2, "0")}`;
+            explicit = true;
+          }
+        }
+
+        // Relative day
+        if (/\b(aaj|today)\b/i.test(lower)) {
+          if (!yearMonth) yearMonth = nowYM;
+          day = now.getDate();
+          explicit = true;
+        } else if (/\b(kal|yesterday)\b/i.test(lower)) {
+          const yest = new Date(now);
+          yest.setDate(now.getDate() - 1);
+          yearMonth = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, "0")}`;
+          day = yest.getDate();
+          explicit = true;
+        }
+
+        // Explicit day number (avoid class 10th / phone / fee amounts)
+        if (day === null) {
+          const dMatch =
+            lower.match(/\b(\d{1,2})\s*(?:tarikh|tareekh|ko)\b/i) ||
+            lower.match(/\b(?:day|date|tarikh|tareekh)\s*(\d{1,2})\b/i) ||
+            lower.match(/\b(\d{1,2})\s*(?:january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\b/i);
+          if (dMatch) {
+            const dn = Number(dMatch[1]);
+            if (dn >= 1 && dn <= 31) {
+              day = dn;
+              explicit = true;
+            }
+          }
+        }
+
+        return { yearMonth, day, explicit };
+      }
+
+      function extractAttendanceStatus(text) {
+        const lower = text.toLowerCase();
+        if (/\b(clear|hatao|unmark|reset|mita\s*do)\b/i.test(lower) && !/\b(fee|fees|student|delete|filter)\b/i.test(lower)) {
+          return "";
+        }
+        if (/\b(nahi\s*aay[aei]|nahin\s*aay[aei]|ni\s*aay[aei]|gair\s*h[ae]zir|absent|absentees?)\b/i.test(lower)) {
+          return "A";
+        }
+        if (/\b(leave|chutti|chhutti)\b/i.test(lower)) {
+          return "L";
+        }
+        if (/\b(present|haazir|hazir|aay[aei])\b/i.test(lower)) {
+          return "P";
+        }
+        if (/\bmark\s+p\b/i.test(lower)) return "P";
+        if (/\bmark\s+a\b/i.test(lower)) return "A";
+        if (/\bmark\s+l\b/i.test(lower)) return "L";
+        return null;
+      }
+
+      function extractFeeEntities(text) {
+        const lower = text.toLowerCase();
+        let status = null;
+        if (/\b(partial|aadhi|aadha|half)\b/i.test(lower)) status = "Partial";
+        else if (/\b(paid|jama|de\s*di|de\s*diya|bhar\s*di|cleared|mil\s*gayi|mil\s*gaya)\b/i.test(lower)) status = "Paid";
+        else if (/\b(pending|baaki|baki|due|dues|unpaid|nahi\s*di)\b/i.test(lower)) status = "Pending";
+
+        let paymentMode = null;
+        if (/\b(upi|gpay|google\s*pay|phonepe|paytm|online)\b/i.test(lower)) paymentMode = "UPI";
+        else if (/\b(bank|neft|imps|rtgs|transfer)\b/i.test(lower)) paymentMode = "Bank";
+        else if (/\b(cash|nagad|rokad)\b/i.test(lower)) paymentMode = "Cash";
+
+        // Remove phone numbers and class markers before extracting rupee amount
+        const stripped = text
+          .replace(/(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/g, " ")
+          .replace(/\b20\d{2}\b/g, " ")
+          .replace(/\b(?:class|cls|std)\s*\d{1,2}\b/gi, " ");
+
+        let amount = null;
+        const amtMatch =
+          stripped.match(/(?:₹|rs\.?|inr)\s*(\d{2,6})/i) ||
+          stripped.match(/\b(?:fee|fees|amount|amt|rupees)\s*(?:of|is|hai|:|=)?\s*(\d{2,6})\b/i) ||
+          stripped.match(/\b(\d{3,6})\s*(?:rs\.?|rupees|inr|₹|\/-)\b/i);
+        if (amtMatch) {
+          amount = Number(amtMatch[1]);
+        } else {
+          // Fallback standalone 3-5 digit rupee-like number
+          const fb = stripped.match(/\b(\d{3,5})\b/);
+          if (fb && Number(fb[1]) >= 100) amount = Number(fb[1]);
+        }
+
+        return { status, paymentMode, amount };
+      }
+
+      function extractPhone(text) {
+        const m = String(text || "").match(/(?:\+91[\s-]?)?([6-9]\d{4}[\s-]?\d{5}|[6-9]\d{9})/);
+        return m ? m[1].replace(/[\s-]/g, "") : null;
+      }
+
+      function matchStudents(text) {
+        const entries = Object.entries(state.students || {});
+        if (!entries.length) return { matches: [], ambiguous: [] };
+
+        const lower = text.toLowerCase();
+        const foundIds = new Set();
+        const matches = [];
+        const ambiguous = [];
+
+        // 1. Exact serial number lookups: #3, roll 3, sno 3
+        const sNoRegex = /(?:#|roll\s*(?:no\.?|number)?\s*|s\.?no\.?\s*)(\d{1,4})\b/gi;
+        let sm;
+        while ((sm = sNoRegex.exec(lower)) !== null) {
+          const targetSNo = Number(sm[1]);
+          const hit = entries.find(([, s]) => Number(s.sNo) === targetSNo);
+          if (hit && !foundIds.has(hit[0])) {
+            foundIds.add(hit[0]);
+            matches.push({ id: hit[0], student: hit[1], score: 1.0, query: `#${targetSNo}` });
+          }
+        }
+
+        // 2. Full name direct substring matches
+        entries.forEach(([id, s]) => {
+          const fullName = (s.name || "").toLowerCase().trim();
+          if (fullName && lower.includes(fullName) && !foundIds.has(id)) {
+            foundIds.add(id);
+            matches.push({ id, student: s, score: 1.0, query: fullName });
+          }
+        });
+
+        // 3. Token-level fuzzy + prefix matching against remaining non-stopword tokens
+        const rawTokens = lower.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+        // Skip tokens already covered by full-name matches
+        const coveredWords = new Set();
+        matches.forEach(m => {
+          (m.student.name || "").toLowerCase().split(/\s+/).forEach(w => coveredWords.add(w));
+        });
+
+        // Dynamic batch/class words shouldn't match student names
+        const dynamicSkip = new Set();
+        getSortedClassesList().forEach(c => c.toLowerCase().split(/\s+/).forEach(w => dynamicSkip.add(w)));
+        getSortedBatchesList().forEach(([, b]) => (b.name || "").toLowerCase().split(/\s+/).forEach(w => dynamicSkip.add(w)));
+
+        rawTokens.forEach(tok => {
+          if (tok.length < 3 || /^\d+$/.test(tok)) return;
+          if (STOPWORDS.has(tok) || coveredWords.has(tok) || dynamicSkip.has(tok)) return;
+
+          const scored = [];
+          entries.forEach(([id, s]) => {
+            if (foundIds.has(id)) return;
+            const nameParts = (s.name || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+            let best = 0;
+            const pTok = phoneticKey(tok);
+            nameParts.forEach(part => {
+              const pPart = phoneticKey(part);
+              if (part === tok) {
+                best = Math.max(best, 0.96);
+              } else if (pPart && pTok && pPart === pTok) {
+                best = Math.max(best, 0.94);
+              } else if ((part.startsWith(tok) || pPart.startsWith(pTok)) && tok.length >= 3) {
+                best = Math.max(best, 0.88 + (tok.length / Math.max(part.length, tok.length)) * 0.05);
+              } else {
+                const dist = Math.min(levenshtein(tok, part), levenshtein(pTok, pPart));
+                const maxLen = Math.max(tok.length, part.length);
+                const sim = 1 - dist / maxLen;
+                if ((maxLen <= 4 && dist <= 1) || (maxLen >= 5 && dist <= 2) || sim >= 0.68) {
+                  best = Math.max(best, Math.max(sim, dist <= 2 && maxLen >= 5 ? 0.72 : 0));
+                }
+              }
+            });
+            if (best >= 0.68) scored.push({ id, student: s, score: best, query: tok });
+          });
+
+          if (!scored.length) return;
+          scored.sort((a, b) => b.score - a.score);
+
+          if (scored.length >= 2 && (scored[0].score - scored[1].score) <= 0.08 && scored[0].score < 0.96) {
+            ambiguous.push({
+              token: tok,
+              candidates: scored.slice(0, 4).map(c => ({ id: c.id, name: c.student.name, studentClass: c.student.studentClass || "Class 10", score: c.score }))
+            });
+          } else {
+            const top = scored[0];
+            foundIds.add(top.id);
+            matches.push(top);
+          }
+        });
+
+        return { matches, ambiguous };
+      }
+
+      function parseBulkStudentsText(rawText) {
+        let body = normalizeText(rawText)
+          .replace(/^(?:please\s+|pls\s+)?(?:add|register|create|naya|new)\s+(?:new\s+)?(?:students?|bachche|bachcha)\s*:?\s*/i, "")
+          .replace(/^(?:please\s+)?add\s+/i, "")
+          .trim();
+
+        // Support newline multi-student or single comma-separated student
+        const lines = body.includes("\n")
+          ? body.split("\n").map(l => l.trim()).filter(Boolean)
+          : [body];
+
+        const parsed = [];
+        lines.forEach(line => {
+          const phone = extractPhone(line) || "";
+          const studentClass = extractClass(line) || (state.studentClassFilter !== "all" ? state.studentClassFilter : "Class 10");
+          const feeInfo = extractFeeEntities(line);
+          const batchMatch = extractBatch(line);
+
+          // Extract name cleanly from first comma segment or leading words before class/phone/fee
+          let nameCandidate = line.split(",")[0]
+            .replace(/(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/g, "")
+            .replace(/\b(?:class|cls|std|grade)\s*\d{1,2}\b/gi, "")
+            .replace(/\b(?:fee|fees|rs\.?|inr|₹)\s*\d{2,6}\b/gi, "")
+            .replace(/\b(?:phone|mobile|contact)\s*:?/gi, "")
+            .replace(/[:\-]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+          // Title-case name
+          nameCandidate = nameCandidate.split(" ").filter(Boolean).map(w =>
+            w.charAt(0).toUpperCase() + w.slice(1)
+          ).join(" ");
+
+          if (nameCandidate && nameCandidate.length >= 2) {
+            parsed.push({
+              name: nameCandidate,
+              studentClass,
+              phone,
+              feeAmount: feeInfo.amount || 1500,
+              batches: batchMatch ? [batchMatch.id] : []
+            });
+          }
+        });
+        return parsed;
+      }
+
+      return {
+        normalizeText,
+        levenshtein,
+        splitClauses,
+        extractClass,
+        extractBatch,
+        extractDateAndMonth,
+        extractAttendanceStatus,
+        extractFeeEntities,
+        extractPhone,
+        matchStudents,
+        parseBulkStudentsText
+      };
+    })();
+
+    // =========================================================================
+    // MODULE C: PROACTIVE REGISTER ANALYST (DETERMINISTIC COACHING INSIGHTS)
+    // =========================================================================
+    const RegisterAnalyst = (() => {
+      function analyze(yearMonth = state.activeYearMonth, classFilter = "all", batchFilter = "all") {
+        const daysInMo = getDaysInMonth(yearMonth);
+        const nowYM = getCurrentYearMonth();
+        const todayDay = yearMonth === nowYM ? Math.min(new Date().getDate(), daysInMo) : getTargetAttendanceDay();
+
+        let entries = Object.entries(state.students || {});
+        if (classFilter && classFilter !== "all") {
+          entries = entries.filter(([, s]) => (s.studentClass || "Class 10") === classFilter);
+        }
+        if (batchFilter && batchFilter !== "all" && state.batches[batchFilter]) {
+          entries = entries.filter(([, s]) => getStudentBatchIds(s).includes(batchFilter));
+        }
+
+        const todaySnapshot = { day: todayDay, isHoliday: Boolean(state.holidays[todayDay]), p: 0, a: 0, l: 0, unmarked: 0, unmarkedIds: [], absentIds: [] };
+        const consecutiveAbsentees = [];
+        const lowAttendanceRisk = [];
+        const feeDefaulters = [];
+        const classPendingMap = {};
+        let totalExpected = 0, totalCollected = 0, totalPending = 0;
+
+        entries.forEach(([id, s]) => {
+          const cls = s.studentClass || "Class 10";
+          const fee = normalizeFeeRecord(s.feeStatus?.[yearMonth], s.feeAmount);
+          totalExpected += fee.totalFee;
+          totalCollected += fee.paidAmount;
+          totalPending += fee.balanceDue;
+
+          if (fee.balanceDue > 0) {
+            feeDefaulters.push({ id, student: s, fee });
+            classPendingMap[cls] = (classPendingMap[cls] || 0) + fee.balanceDue;
+          }
+
+          // Today's snapshot
+          if (!todaySnapshot.isHoliday) {
+            const tv = getAttendanceCellValue(id, todayDay, batchFilter, state.attendance, state.batchAttendance, s);
+            if (tv === "P") todaySnapshot.p++;
+            else if (tv === "A") { todaySnapshot.a++; todaySnapshot.absentIds.push(id); }
+            else if (tv === "L") todaySnapshot.l++;
+            else { todaySnapshot.unmarked++; todaySnapshot.unmarkedIds.push(id); }
+          }
+
+          // Monthly totals & consecutive absence streak (scan up to today for current month)
+          const scanMax = yearMonth === nowYM ? todayDay : daysInMo;
+          let p = 0, a = 0, l = 0;
+          let streak = 0, maxStreak = 0, recentStreak = 0;
+          const markedMarks = [];
+
+          for (let d = 1; d <= scanMax; d++) {
+            if (state.holidays[d]) continue;
+            const v = getAttendanceCellValue(id, d, batchFilter, state.attendance, state.batchAttendance, s);
+            if (v === "P") { p++; streak = 0; markedMarks.push({ d, v }); }
+            else if (v === "A") { a++; streak++; if (streak > maxStreak) maxStreak = streak; markedMarks.push({ d, v }); }
+            else if (v === "L") { l++; streak = 0; markedMarks.push({ d, v }); }
+          }
+
+          // Trailing consecutive absences from latest marked day
+          for (let i = markedMarks.length - 1; i >= 0; i--) {
+            if (markedMarks[i].v === "A") recentStreak++;
+            else break;
+          }
+          if (recentStreak >= 3 || maxStreak >= 3) {
+            consecutiveAbsentees.push({
+              id, student: s,
+              streak: recentStreak >= 3 ? recentStreak : maxStreak,
+              isActiveStreak: recentStreak >= 3
+            });
+          }
+
+          const total = p + a + l;
+          if (total > 0) {
+            const pct = Math.round((p / total) * 100);
+            if (pct < 75) {
+              // Exact math: (p + x)/(total + x) >= 0.75 => x >= 3*total - 4*p
+              const neededPresent = Math.max(1, Math.ceil(3 * total - 4 * p));
+              lowAttendanceRisk.push({ id, student: s, p, a, l, total, pct, neededPresent });
+            }
+          }
+        });
+
+        consecutiveAbsentees.sort((a, b) => b.streak - a.streak);
+        lowAttendanceRisk.sort((a, b) => a.pct - b.pct);
+        feeDefaulters.sort((a, b) => b.fee.balanceDue - a.fee.balanceDue);
+
+        const classPendingSorted = Object.entries(classPendingMap)
+          .map(([cls, due]) => ({ cls, due }))
+          .sort((a, b) => b.due - a.due);
+
+        const collectionRate = totalExpected > 0 ? Math.round((totalCollected / totalExpected) * 100) : 0;
+
+        return {
+          yearMonth,
+          totalStudents: entries.length,
+          todaySnapshot,
+          consecutiveAbsentees,
+          lowAttendanceRisk,
+          fee: {
+            totalExpected,
+            totalCollected,
+            totalPending,
+            collectionRate,
+            defaulterCount: feeDefaulters.length,
+            defaulters: feeDefaulters,
+            classPendingSorted
+          }
+        };
+      }
+
+      return { analyze };
+    })();
+
+    // =========================================================================
+    // MODULE D: SMART PARENT WHATSAPP DRAFTER + NATIVE BROWSER VOICE ENGINE
+    // =========================================================================
+    const WhatsAppDrafter = (() => {
+      function getStudentMonthStats(studentId, yearMonth) {
+        const student = state.students[studentId];
+        const daysCount = getDaysInMonth(yearMonth);
+        let p = 0, a = 0, l = 0;
+        for (let d = 1; d <= daysCount; d++) {
+          if (state.holidays[d]) continue;
+          const v = getAttendanceCellValue(studentId, d, "all", state.attendance, state.batchAttendance, student);
+          if (v === "P") p++;
+          else if (v === "A") a++;
+          else if (v === "L") l++;
+        }
+        const total = p + a + l;
+        const pct = total > 0 ? Math.round((p / total) * 100) : 0;
+        const neededPresent = total > 0 && pct < 75 ? Math.max(1, Math.ceil(3 * total - 4 * p)) : 0;
+        return { p, a, l, total, pct, neededPresent };
+      }
+
+      function generate({ studentId, scenario = "fee", language = "hinglish", tone = "polite", yearMonth = state.activeYearMonth, day = getTargetAttendanceDay() }) {
+        const s = state.students[studentId];
+        if (!s) return "";
+        const inst = getInstituteDisplayName();
+        const cls = s.studentClass || "Batch";
+        const monthLabel = getMonthLabel(yearMonth);
+        const fee = normalizeFeeRecord(s.feeStatus?.[yearMonth], s.feeAmount);
+        const stats = getStudentMonthStats(studentId, yearMonth);
+        const [y, m] = yearMonth.split("-").map(Number);
+        const dateLabel = new Date(y, m - 1, day).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+        if (scenario === "fee") {
+          const amtStr = fee.balanceDue > 0 ? formatCurrency(fee.balanceDue) : formatCurrency(fee.totalFee);
+          const partialNote = fee.status === "Partial" ? ` (${formatCurrency(fee.paidAmount)} jama ho chuka hai / received)` : "";
+          const partialNoteHi = fee.status === "Partial" ? ` (${formatCurrency(fee.paidAmount)} प्राप्त हो चुका है)` : "";
+          const partialNoteEn = fee.status === "Partial" ? ` (${formatCurrency(fee.paidAmount)} already received)` : "";
+
+          if (language === "hindi") {
+            if (tone === "formal") return `सादर अभिभावक,\n${inst} से सूचित किया जाता है कि ${s.name} (${cls}) की ${monthLabel} माह की ट्यूशन फीस ${amtStr}${partialNoteHi} बकाया है। कृपया शीघ्र भुगतान कर सहयोग करें।\nधन्यवाद,\n${inst}`;
+            if (tone === "firm") return `महत्वपूर्ण सूचना - ${inst}:\n${s.name} (${cls}) की ${monthLabel} की फीस ${amtStr}${partialNoteHi} अभी तक लंबित है। कृपया कक्षाओं को सुचारू रूप से जारी रखने के लिए शीघ्र फीस जमा करें।\n${inst}`;
+            return `नमस्ते जी,\n${inst} से विनम्र अनुरोध है कि ${s.name} (${cls}) की ${monthLabel} माह की ${amtStr} फीस${partialNoteHi} बकाया है। सुविधा अनुसार कृपया इसे जल्द जमा कर दें।\nधन्यवाद!`;
+          }
+          if (language === "english") {
+            if (tone === "formal") return `Dear Parent,\nThis is an official fee notice from ${inst}. The tuition fee of ${amtStr}${partialNoteEn} for ${s.name} (${cls}) for ${monthLabel} is pending. Kindly remit the dues at your earliest convenience.\nRegards,\n${inst}`;
+            if (tone === "firm") return `Urgent Fee Notice — ${inst}:\nThe tuition fee balance of ${amtStr}${partialNoteEn} for ${s.name} (${cls}) for ${monthLabel} remains overdue. Please clear the payment immediately to avoid disruption in classes.\nRegards,\n${inst}`;
+            return `Hello,\nGentle reminder from ${inst}: ${s.name}'s (${cls}) tuition fee of ${amtStr}${partialNoteEn} for ${monthLabel} is currently pending. Kindly clear it whenever convenient. Thank you!`;
+          }
+          // Hinglish
+          if (tone === "formal") return `Namaste Parent,\n${inst} se suuchna: ${s.name} (${cls}) ki ${monthLabel} ki tuition fee ${amtStr}${partialNote} pending hai. Kripya samay par jama karke sahyog karein.\nDhanyawad,\n${inst}`;
+          if (tone === "firm") return `Important Fee Reminder — ${inst}:\n${s.name} (${cls}) ki ${monthLabel} ki ${amtStr} fee${partialNote} abhi tak pending hai. Regular classes continue rakhne ke liye kripya turant clear karein.\nRegards,\n${inst}`;
+          return `Namaste ji,\n${inst} se gentle reminder: ${s.name} (${cls}) ki ${monthLabel} ki fee ${amtStr}${partialNote} pending hai. Kripya apni suvidha anusaar jaldi jama karwa dein. Thank you!`;
+        }
+
+        if (scenario === "absent") {
+          if (language === "hindi") {
+            if (tone === "formal") return `सादर अभिभावक,\n${inst} से सूचित किया जाता है कि ${s.name} (${cls}) आज (${dateLabel}) कक्षा में अनुपस्थित रहे। कृपया अनुपस्थिति का कारण साझा करें।\nधन्यवाद,\n${inst}`;
+            if (tone === "firm") return `अनुपस्थिति सूचना — ${inst}:\n${s.name} (${cls}) आज (${dateLabel}) बिना पूर्व सूचना के अनुपस्थित हैं। कृपया तुरंत कारण बताएं और नियमित उपस्थिति सुनिश्चित करें।\n${inst}`;
+            return `नमस्ते जी,\n${inst} से अपडेट: आपका बच्चा ${s.name} (${cls}) आज (${dateLabel}) क्लास में नहीं आया है। सब ठीक है ना? कृपया अपडेट दें।\nधन्यवाद!`;
+          }
+          if (language === "english") {
+            if (tone === "formal") return `Dear Parent,\nPlease note that ${s.name} (${cls}) was marked absent from ${inst} today (${dateLabel}). Kindly share the reason for the absence.\nRegards,\n${inst}`;
+            if (tone === "firm") return `Absence Alert — ${inst}:\n${s.name} (${cls}) is absent today (${dateLabel}) without prior notice. Please contact us immediately and ensure regular attendance.\nRegards,\n${inst}`;
+            return `Hello,\nQuick update from ${inst}: ${s.name} (${cls}) is marked absent today (${dateLabel}). Hope everything is fine—please keep us posted. Thank you!`;
+          }
+          if (tone === "formal") return `Namaste Parent,\n${inst} se suuchna: ${s.name} (${cls}) aaj (${dateLabel}) class mein ABSENT rahe. Kripya absence ka reason share karein.\nDhanyawad,\n${inst}`;
+          if (tone === "firm") return `Absent Alert — ${inst}:\n${s.name} (${cls}) aaj (${dateLabel}) bina kisi prior information ke ABSENT hain. Kripya turant call/reply karke update dein.\nRegards,\n${inst}`;
+          return `Namaste ji,\n${inst} se update: ${s.name} (${cls}) aaj (${dateLabel}) class mein nahi aaye hain. Sab theek hai na? Kripya inform karein. Thank you!`;
+        }
+
+        if (scenario === "low_attendance") {
+          const needTxt = stats.neededPresent > 0 ? `${stats.neededPresent}` : "regular";
+          if (language === "hindi") {
+            if (tone === "formal") return `सादर अभिभावक,\n${inst} में ${monthLabel} में ${s.name} (${cls}) की उपस्थिति केवल ${stats.pct}% (${stats.p}/${stats.total} दिन) रही है। 75% तक पहुँचने के लिए उन्हें लगातार ${needTxt} दिन उपस्थित रहना होगा।\nधन्यवाद,\n${inst}`;
+            if (tone === "firm") return `चेतावनी: कम उपस्थिति — ${inst}\n${s.name} (${cls}) की उपस्थिति घटकर ${stats.pct}% (${stats.p}/${stats.total}) हो गई है। परीक्षा/तैयारी पर असर से बचने के लिए लगातार ${needTxt} दिन कक्षा में अनिवार्य रूप से भेजें।\n${inst}`;
+            return `नमस्ते जी,\n${inst} से एक छोटा ध्यान दिलाना था: ${s.name} (${cls}) की ${monthLabel} में attendance ${stats.pct}% है। अगर वे लगातार ${needTxt} दिन आ जाएं तो फिर से 75%+ हो जाएगी। कृपया सहयोग करें!`;
+          }
+          if (language === "english") {
+            if (tone === "formal") return `Dear Parent,\n${s.name}'s (${cls}) attendance for ${monthLabel} at ${inst} stands at ${stats.pct}% (${stats.p}/${stats.total} days). Attending the next ${needTxt} consecutive classes is required to reach 75%.\nRegards,\n${inst}`;
+            if (tone === "firm") return `Low Attendance Warning — ${inst}:\n${s.name} (${cls}) is at ${stats.pct}% attendance (${stats.p}/${stats.total}). Regular attendance for the next ${needTxt} sessions is strictly advised to avoid academic lag.\nRegards,\n${inst}`;
+            return `Hello,\nFriendly check-in from ${inst}: ${s.name}'s (${cls}) attendance this month is ${stats.pct}% (${stats.p}/${stats.total} days). Coming for the next ${needTxt} classes in a row will bring it right back to 75%+!`;
+          }
+          if (tone === "formal") return `Namaste Parent,\n${inst} mein ${monthLabel} ke dauran ${s.name} (${cls}) ki attendance ${stats.pct}% (${stats.p}/${stats.total} days) hai. 75% touch karne ke liye lagatar ${needTxt} days present hona zaroori hai.\nDhanyawad,\n${inst}`;
+          if (tone === "firm") return `Low Attendance Warning — ${inst}:\n${s.name} (${cls}) ki attendance sirf ${stats.pct}% (${stats.p}/${stats.total}) reh gayi hai. Performance na bigde iske liye agle ${needTxt} din regular class bhejna zaroori hai.\nRegards,\n${inst}`;
+          return `Namaste ji,\n${inst} se update: ${s.name} (${cls}) ki ${monthLabel} attendance abhi ${stats.pct}% (${stats.p}/${stats.total}) hai. Lagatar ${needTxt} din aane se phir se 75%+ ho jayegi. Please regular bhejne mein help karein!`;
+        }
+
+        // monthly progress update
+        const feeText = fee.balanceDue > 0 ? `Fee Due: ${formatCurrency(fee.balanceDue)}` : "Fees: Paid";
+        if (language === "hindi") {
+          return `${tone === "formal" ? "सादर अभिभावक," : "नमस्ते जी,"}\n${inst} - ${monthLabel} प्रगति रिपोर्ट:\nछात्र: ${s.name} (${cls})\nउपस्थिति: ${stats.pct}% (${stats.p} उपस्थित, ${stats.a} अनुपस्थित, ${stats.l} अवकाश)\nशुल्क स्थिति: ${fee.balanceDue > 0 ? `बकाया ${formatCurrency(fee.balanceDue)}` : "पूर्ण भुगतान प्राप्त"}\n${tone === "firm" ? "कृपया नियमित उपस्थिति और समय पर शुल्क सुनिश्चित करें।" : "आपके निरंतर सहयोग के लिए धन्यवाद!"}`;
+        }
+        if (language === "english") {
+          return `${tone === "formal" ? "Dear Parent," : "Hello,"}\n${inst} — ${monthLabel} Monthly Update:\nStudent: ${s.name} (${cls})\nAttendance: ${stats.pct}% (${stats.p} Present, ${stats.a} Absent, ${stats.l} Leave)\n${feeText}\n${tone === "firm" ? "Please ensure consistent attendance and timely fee settlement." : "Thank you for your continued support!"}`;
+        }
+        return `${tone === "formal" ? "Namaste Parent," : "Namaste ji,"}\n${inst} — ${monthLabel} Progress Update:\nStudent: ${s.name} (${cls})\nAttendance: ${stats.pct}% (${stats.p} Present, ${stats.a} Absent, ${stats.l} Leave)\n${feeText}\n${tone === "firm" ? "Kripya regular attendance aur timely fee payment maintain rakhein." : "Aapke support ke liye dhanyawad!"}`;
+      }
+
+      return { generate, getStudentMonthStats };
+    })();
+
+    const AgentVoice = (() => {
+      let recognition = null;
+      let isListening = false;
+      let lang = "en-IN";
+
+      function isSupported() {
+        return Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+      }
+
+      function setLang(newLang) {
+        lang = newLang === "hi-IN" ? "hi-IN" : "en-IN";
+        const enBtn = document.getElementById("agent-lang-en");
+        const hiBtn = document.getElementById("agent-lang-hi");
+        const onCls = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/25 text-sky-200 border border-sky-400/40";
+        const offCls = "px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.05] text-slate-400 border border-white/[0.1]";
+        if (enBtn) enBtn.className = lang === "en-IN" ? onCls : offCls;
+        if (hiBtn) hiBtn.className = lang === "hi-IN" ? onCls : offCls;
+      }
+
+      function stop() {
+        isListening = false;
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        document.getElementById("btn-agent-voice")?.classList.remove("voice-listening");
+        document.getElementById("agent-voice-bar")?.classList.add("hidden");
+      }
+
+      function start(onFinalTranscript) {
+        if (isListening) { stop(); return; }
+        if (!isSupported()) {
+          showToast("Voice input not supported in this browser. Please type your command.", "warning", 4000);
+          ClassTrackAgent.appendMessageHTML(`
+            <div class="agent-msg-in glass-card rounded-[18px] p-3 border-amber-400/35 text-amber-100">
+              <p class="font-bold text-xs">Voice Recognition Unavailable</p>
+              <p class="text-[11px] text-amber-200/85 mt-1">Your browser does not expose the Web Speech API. Use Chrome/Edge/Safari or type Hinglish commands below.</p>
+            </div>`);
+          return;
+        }
+
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SR();
+        recognition.lang = lang;
+        recognition.interimResults = true;
+        recognition.continuous = false;
+        recognition.maxAlternatives = 1;
+
+        let finalTranscript = "";
+        isListening = true;
+        document.getElementById("btn-agent-voice")?.classList.add("voice-listening");
+        document.getElementById("agent-voice-bar")?.classList.remove("hidden");
+        const prevEl = document.getElementById("agent-voice-transcript");
+        if (prevEl) prevEl.textContent = `Listening (${lang})...`;
+
+        recognition.onresult = (event) => {
+          let interim = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) finalTranscript += res[0].transcript + " ";
+            else interim += res[0].transcript;
+          }
+          const display = (finalTranscript + interim).trim();
+          if (prevEl) prevEl.textContent = display || "Listening...";
+          const input = document.getElementById("agent-input");
+          if (input) input.value = display;
+        };
+
+        recognition.onerror = (event) => {
+          stop();
+          showToast(`Voice error: ${event.error || "microphone blocked"}`, "warning");
+        };
+
+        recognition.onend = () => {
+          stop();
+          const text = finalTranscript.trim();
+          if (text && typeof onFinalTranscript === "function") {
+            onFinalTranscript(text);
+          }
+        };
+
+        try {
+          recognition.start();
+        } catch (err) {
+          stop();
+          showToast("Could not start microphone: " + err.message, "error");
+        }
+      }
+
+      return { isSupported, setLang, start, stop, getLang: () => lang };
+    })();
+
+    // =========================================================================
+    // MODULE B: TOOL REGISTRY, 3-TIER SAFETY LOOP & LIQUID GLASS UI CONTROLLER
+    // =========================================================================
+    const ClassTrackAgent = (() => {
+      const pendingPlans = new Map();
+      let planCounter = 1;
+      let initialized = false;
+
+      function setTrace(text, elapsedMs) {
+        const bar = document.getElementById("agent-trace-bar");
+        const txt = document.getElementById("agent-trace-text");
+        const ms = document.getElementById("agent-trace-ms");
+        if (!bar || !txt || !ms) return;
+        bar.classList.remove("hidden");
+        txt.textContent = text;
+        ms.textContent = `${Number(elapsedMs || 0).toFixed(1)}ms`;
+      }
+
+      function scrollToBottom() {
+        const box = document.getElementById("agent-messages");
+        if (box) requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+      }
+
+      function appendMessageHTML(html) {
+        const box = document.getElementById("agent-messages");
+        if (!box) return null;
+        const wrap = document.createElement("div");
+        wrap.innerHTML = html;
+        const node = wrap.firstElementChild;
+        if (node) {
+          box.appendChild(node);
+          scrollToBottom();
+        }
+        return node;
+      }
+
+      function appendUserBubble(text) {
+        appendMessageHTML(`
+          <div class="agent-msg-in flex justify-end">
+            <div class="max-w-[88%] px-3.5 py-2 rounded-2xl rounded-tr-sm bg-gradient-to-r from-sky-500/35 to-blue-600/35 border border-sky-300/35 text-white text-xs leading-relaxed">${escapeHtml(text)}</div>
+          </div>`);
+      }
+
+      function showWelcomeIfEmpty() {
+        const box = document.getElementById("agent-messages");
+        if (!box || box.children.length > 0) return;
+        appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[20px] p-4 space-y-2">
+            <p class="font-display font-bold text-sm text-white">Namaste! I'm ClassTrack Agent</p>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              100% local Hinglish / Hindi / English engine — zero API keys, instant offline execution, and mandatory Approval Cards before any write.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[10px]">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Tier 1: Auto Read &amp; UI</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/25">Tier 2: Approve + Undo</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/25">Tier 3: Delete Lock</span>
+            </div>
+          </div>`);
+      }
+
+      function open() {
+        const drawer = document.getElementById("agent-drawer");
+        if (!drawer) return;
+        drawer.classList.remove("hidden");
+        showWelcomeIfEmpty();
+        setTimeout(() => document.getElementById("agent-input")?.focus(), 180);
+      }
+
+      function close() {
+        AgentVoice.stop();
+        document.getElementById("agent-drawer")?.classList.add("hidden");
+      }
+
+      function applyFeeFilterPillUI(status) {
+        state.filterStatus = status;
+        const buttons = document.querySelectorAll("#fee-filter-segmented .filter-btn");
+        let activeBtn = null;
+        buttons.forEach(b => {
+          const isMatch = b.dataset.filter === status;
+          b.className = isMatch
+            ? "filter-btn segmented-btn active px-3 py-1.5 text-xs font-semibold text-white rounded-full"
+            : "filter-btn segmented-btn px-3 py-1.5 text-xs font-medium text-slate-400 rounded-full";
+          if (isMatch) activeBtn = b;
+        });
+        if (activeBtn) positionSegmentedIndicator("fee-filter-segmented", "fee-filter-indicator", activeBtn);
+      }
+
+      // Render Tool Outputs ----------------------------------------------------
+      function renderBriefingCard(report) {
+        const ymLabel = getMonthLabel(report.yearMonth);
+        const snap = report.todaySnapshot;
+        const topClassesHtml = report.fee.classPendingSorted.length
+          ? report.fee.classPendingSorted.map(c =>
+              `<div class="flex items-center justify-between text-[11px] py-0.5 tabular-nums">
+                <button type="button" data-agent-filter-class="${escapeHtml(c.cls)}" class="text-sky-300 hover:underline font-medium">${escapeHtml(c.cls)}</button>
+                <span class="font-mono font-bold text-rose-300">${formatCurrency(c.due)}</span>
+              </div>`).join("")
+          : `<p class="text-[11px] text-emerald-300">Zero pending dues this month!</p>`;
+
+        const streakHtml = report.consecutiveAbsentees.length
+          ? report.consecutiveAbsentees.map(item =>
+              `<div class="flex items-center justify-between gap-2 py-1 text-[11px]">
+                <button type="button" data-agent-open-profile="${escapeHtml(item.id)}" class="text-white hover:text-sky-300 font-semibold truncate">${escapeHtml(item.student.name)} <span class="text-slate-400 font-normal">(${escapeHtml(item.student.studentClass || "Class")})</span></button>
+                <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 font-mono text-[10px] shrink-0">${item.streak}d streak</span>
+              </div>`).join("")
+          : `<p class="text-[11px] text-emerald-300">No 3+ consecutive absence streaks found.</p>`;
+
+        const lowHtml = report.lowAttendanceRisk.length
+          ? report.lowAttendanceRisk.map(item =>
+              `<div class="flex items-center justify-between gap-2 py-1.5 border-t border-white/[0.06] first:border-t-0 text-[11px]">
+                <div class="min-w-0">
+                  <button type="button" data-agent-open-profile="${escapeHtml(item.id)}" class="text-white hover:text-sky-300 font-semibold truncate block">${escapeHtml(item.student.name)} <span class="text-slate-400 font-normal">(${escapeHtml(item.student.studentClass || "Class")})</span></button>
+                  <p class="text-[10px] text-amber-200/80 font-mono tabular-nums">${item.pct}% (${item.p}/${item.total}) • Needs ${item.neededPresent} straight P for 75%</p>
+                </div>
+                <button type="button" data-agent-draft-wa="${escapeHtml(item.id)}" data-agent-wa-scenario="low_attendance" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold shrink-0">Draft WA</button>
+              </div>`).join("")
+          : `<p class="text-[11px] text-emerald-300">All tracked students are at 75%+ attendance!</p>`;
+
+        const node = appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-3 border-sky-400/25">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-display font-bold text-sm text-white">Daily Briefing &amp; Audit</h4>
+                <p class="text-[10px] text-slate-400">${escapeHtml(ymLabel)} • ${report.totalStudents} active students</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-sky-500/20 text-sky-200 border border-sky-400/30">${report.fee.collectionRate}% Fees</span>
+            </div>
+
+            <!-- Today's Snapshot -->
+            <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.08] space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold text-white">Day ${snap.day} Snapshot</span>
+                ${snap.isHoliday ? `<span class="px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-200 text-[10px]">Holiday</span>` : ""}
+              </div>
+              ${snap.isHoliday ? `<p class="text-[11px] text-violet-200">Marked as Holiday (H).</p>` : `
+                <div class="grid grid-cols-4 gap-1.5 text-center font-mono tabular-nums text-[10px]">
+                  <div class="p-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 font-bold">${snap.p}<span class="block text-[9px] font-normal opacity-80">P</span></div>
+                  <div class="p-1.5 rounded-xl bg-rose-500/15 text-rose-300 font-bold">${snap.a}<span class="block text-[9px] font-normal opacity-80">A</span></div>
+                  <div class="p-1.5 rounded-xl bg-amber-500/15 text-amber-200 font-bold">${snap.l}<span class="block text-[9px] font-normal opacity-80">L</span></div>
+                  <div class="p-1.5 rounded-xl bg-white/[0.08] text-slate-300 font-bold">${snap.unmarked}<span class="block text-[9px] font-normal opacity-80">Unm</span></div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${snap.unmarkedIds.length > 0 ? `<button type="button" data-agent-mark-remaining="1" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/25 text-sky-200 border border-sky-400/35 hover:bg-sky-500/35">Mark Remaining Present (${snap.unmarkedIds.length})</button>` : ""}
+                  ${snap.absentIds.length > 0 ? `<button type="button" data-agent-draft-wa="${escapeHtml(snap.absentIds[0])}" data-agent-wa-scenario="absent" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Draft Absent Alert</button>` : ""}
+                </div>
+              `}
+            </div>
+
+            <!-- Fee Breakdown -->
+            <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.08] space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold text-white">Fees &amp; Defaulters (${report.fee.defaulterCount})</span>
+                <span class="font-mono text-emerald-300 tabular-nums">${formatCurrency(report.fee.totalCollected)} / <span class="text-rose-300">${formatCurrency(report.fee.totalPending)} due</span></span>
+              </div>
+              ${topClassesHtml}
+              ${report.fee.defaulterCount > 0 ? `
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <button type="button" data-agent-filter-pending="1" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30">Filter Pending Fees</button>
+                  <button type="button" data-agent-draft-wa="${escapeHtml(report.fee.defaulters[0].id)}" data-agent-wa-scenario="fee" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Draft Fee Reminders</button>
+                </div>` : ""}
+            </div>
+
+            <!-- Consecutive Absence -->
+            <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.08] space-y-1">
+              <h5 class="text-[11px] font-semibold text-white">3+ Consecutive Absences (${report.consecutiveAbsentees.length})</h5>
+              ${streakHtml}
+            </div>
+
+            <!-- Low Attendance Risk -->
+            <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.08] space-y-1">
+              <h5 class="text-[11px] font-semibold text-white">Low Attendance Risk &lt;75% (${report.lowAttendanceRisk.length})</h5>
+              ${lowHtml}
+            </div>
+          </div>`);
+
+        if (!node) return;
+        node.querySelectorAll("[data-agent-filter-pending]").forEach(b => b.addEventListener("click", () => {
+          switchMainTab("students");
+          applyFeeFilterPillUI("Pending");
+          renderStudentsView();
+          updateStats();
+          showToast("Filtered to Pending fees", "info");
+        }));
+        node.querySelectorAll("[data-agent-filter-class]").forEach(b => b.addEventListener("click", () => {
+          switchMainTab("students");
+          state.studentClassFilter = b.dataset.agentFilterClass;
+          refreshClassChips();
+          renderStudentsView();
+          updateStats();
+          showToast(`Filtered to ${state.studentClassFilter}`, "info");
+        }));
+        node.querySelectorAll("[data-agent-open-profile]").forEach(b => b.addEventListener("click", () => {
+          openStudentProfileDrawer(b.dataset.agentOpenProfile);
+        }));
+        node.querySelectorAll("[data-agent-draft-wa]").forEach(b => b.addEventListener("click", () => {
+          renderWhatsAppDrafterCard({ studentId: b.dataset.agentDraftWa, scenario: b.dataset.agentWaScenario });
+        }));
+        node.querySelectorAll("[data-agent-mark-remaining]").forEach(b => b.addEventListener("click", () => {
+          const items = snap.unmarkedIds.map(sid => ({
+            studentId: sid,
+            name: state.students[sid]?.name || sid,
+            oldVal: "",
+            newVal: "P"
+          }));
+          renderApprovalCard({
+            title: `Mark Remaining Present (Day ${snap.day})`,
+            summary: `${items.length} unmarked student(s) will be marked Present (P).`,
+            actions: [{ type: "mark_attendance_batch", yearMonth: report.yearMonth, day: snap.day, batchId: null, items }],
+            postApproveActions: []
+          });
+        }));
+      }
+
+      function renderQueryResultCard({ title, subtitle, rows, emptyText, summaryLine, footerActions = [] }) {
+        const rowsHtml = rows.length
+          ? rows.map(r => `
+            <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <button type="button" data-q-profile="${escapeHtml(r.id)}" class="font-semibold text-white hover:text-sky-300 text-left truncate block">${escapeHtml(r.title)}</button>
+                <p class="text-[10px] text-slate-400 tabular-nums">${escapeHtml(r.meta)}</p>
+              </div>
+              <div class="flex items-center space-x-1 shrink-0">
+                ${r.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${r.badgeCls}">${escapeHtml(r.badge)}</span>` : ""}
+                ${r.waAction ? `<button type="button" data-q-wa-id="${escapeHtml(r.id)}" data-q-wa-scen="${escapeHtml(r.waScenario || "fee")}" title="Send WhatsApp" class="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-bold hover:bg-emerald-500/35 active:scale-95">WA</button>` : ""}
+                ${r.receiptAction ? `<button type="button" data-q-receipt="${escapeHtml(r.id)}" title="Open Receipt" class="px-2 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15 text-[10px] font-semibold hover:bg-white/20">Slip</button>` : ""}
+              </div>
+            </div>`).join("")
+          : `<p class="text-[11px] text-emerald-300 py-1">${escapeHtml(emptyText || "No matching records found.")}</p>`;
+
+        const footerHtml = footerActions.length
+          ? `<div class="flex flex-wrap gap-1.5 pt-1">${footerActions.map((a, i) =>
+              `<button type="button" data-q-foot="${i}" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/30 hover:bg-sky-500/30">${escapeHtml(a.label)}</button>`
+            ).join("")}</div>`
+          : "";
+
+        const node = appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-display font-bold text-sm text-white">${escapeHtml(title)}</h4>
+                ${subtitle ? `<p class="text-[10px] text-slate-400">${escapeHtml(subtitle)}</p>` : ""}
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/10 text-slate-200 tabular-nums shrink-0">${rows.length}</span>
+            </div>
+            ${summaryLine ? `<p class="text-[11px] font-mono text-sky-200 tabular-nums">${escapeHtml(summaryLine)}</p>` : ""}
+            <div class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">${rowsHtml}</div>
+            ${footerHtml}
+          </div>`);
+
+        if (!node) return;
+        node.querySelectorAll("[data-q-profile]").forEach(b => b.addEventListener("click", () => openStudentProfileDrawer(b.dataset.qProfile)));
+        node.querySelectorAll("[data-q-receipt]").forEach(b => b.addEventListener("click", () => openReceiptModal(b.dataset.qReceipt, state.activeYearMonth)));
+        node.querySelectorAll("[data-q-wa-id]").forEach(b => b.addEventListener("click", () => {
+          const sid = b.dataset.qWaId;
+          const st = state.students[sid];
+          if (!st) return;
+          if (b.dataset.qWaScen === "fee") openWhatsAppMessage(st.phone, buildFeeWhatsAppMessage(st, state.activeYearMonth));
+          else renderWhatsAppDrafterCard({ studentId: sid, scenario: b.dataset.qWaScen });
+        }));
+        node.querySelectorAll("[data-q-foot]").forEach(b => b.addEventListener("click", () => {
+          const act = footerActions[Number(b.dataset.qFoot)];
+          if (act?.onClick) act.onClick();
+        }));
+      }
+
+      function renderWhatsAppDrafterCard({ studentId = null, scenario = "fee", language = "hinglish", tone = "polite" } = {}) {
+        const entries = Object.entries(state.students || {}).sort((a, b) => (Number(a[1].sNo) || 0) - (Number(b[1].sNo) || 0));
+        if (!entries.length) {
+          appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-slate-300 text-xs">Add students first to draft parent WhatsApp messages.</div>`);
+          return;
+        }
+        let chosenId = studentId && state.students[studentId] ? studentId : null;
+        if (!chosenId) {
+          const report = RegisterAnalyst.analyze();
+          if (scenario === "fee" && report.fee.defaulters.length) chosenId = report.fee.defaulters[0].id;
+          else if (scenario === "absent" && report.todaySnapshot.absentIds.length) chosenId = report.todaySnapshot.absentIds[0];
+          else if (scenario === "low_attendance" && report.lowAttendanceRisk.length) chosenId = report.lowAttendanceRisk[0].id;
+          else chosenId = entries[0][0];
+        }
+
+        const drafterState = { studentId: chosenId, scenario, language, tone };
+        const initialMsg = WhatsAppDrafter.generate(drafterState);
+        const uid = "wa_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+
+        const node = appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-2.5 border-emerald-400/30">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-sm text-emerald-200">Smart WhatsApp Drafter</h4>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Zero API</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <select id="${uid}-student" class="glass-input px-2.5 py-1.5 rounded-xl text-white text-xs bg-slate-900/70">
+                ${entries.map(([id, s]) => `<option value="${escapeHtml(id)}" class="bg-slate-900" ${id === chosenId ? "selected" : ""}>${escapeHtml(s.name)} (${escapeHtml(s.studentClass || "")})</option>`).join("")}
+              </select>
+              <select id="${uid}-scenario" class="glass-input px-2.5 py-1.5 rounded-xl text-white text-xs bg-slate-900/70">
+                <option value="fee" class="bg-slate-900" ${scenario === "fee" ? "selected" : ""}>Fee Reminder</option>
+                <option value="absent" class="bg-slate-900" ${scenario === "absent" ? "selected" : ""}>Today's Absence</option>
+                <option value="low_attendance" class="bg-slate-900" ${scenario === "low_attendance" ? "selected" : ""}>Low Attendance</option>
+                <option value="monthly" class="bg-slate-900" ${scenario === "monthly" ? "selected" : ""}>Monthly Update</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+              <div class="flex items-center gap-1" data-wa-lang-group>
+                ${["hinglish", "hindi", "english"].map(l =>
+                  `<button type="button" data-wa-lang="${l}" class="px-2 py-0.5 rounded-full border capitalize ${l === language ? "bg-sky-500/25 text-sky-200 border-sky-400/40 font-bold" : "bg-white/[0.04] text-slate-400 border-white/[0.1]"}">${l}</button>`
+                ).join("")}
+              </div>
+              <div class="flex items-center gap-1" data-wa-tone-group>
+                ${["polite", "formal", "firm"].map(t =>
+                  `<button type="button" data-wa-tone="${t}" class="px-2 py-0.5 rounded-full border capitalize ${t === tone ? "bg-violet-500/25 text-violet-200 border-violet-400/40 font-bold" : "bg-white/[0.04] text-slate-400 border-white/[0.1]"}">${t}</button>`
+                ).join("")}
+              </div>
+            </div>
+
+            <textarea id="${uid}-text" rows="5" class="glass-input w-full px-3 py-2 rounded-2xl text-white text-[13px] leading-relaxed">${escapeHtml(initialMsg)}</textarea>
+
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" id="${uid}-copy" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-200 hover:text-white active:scale-95 transition-all">Copy</button>
+              <button type="button" id="${uid}-send" class="px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-400 to-teal-600 text-white shadow-md active:scale-95 transition-all">Send on WhatsApp</button>
+            </div>
+          </div>`);
+
+        if (!node) return;
+        const textEl = document.getElementById(`${uid}-text`);
+        const regen = () => { if (textEl) textEl.value = WhatsAppDrafter.generate(drafterState); };
+
+        document.getElementById(`${uid}-student`)?.addEventListener("change", (e) => { drafterState.studentId = e.target.value; regen(); });
+        document.getElementById(`${uid}-scenario`)?.addEventListener("change", (e) => { drafterState.scenario = e.target.value; regen(); });
+        node.querySelectorAll("[data-wa-lang]").forEach(btn => btn.addEventListener("click", () => {
+          drafterState.language = btn.dataset.waLang;
+          node.querySelectorAll("[data-wa-lang]").forEach(b => {
+            b.className = `px-2 py-0.5 rounded-full border capitalize ${b.dataset.waLang === drafterState.language ? "bg-sky-500/25 text-sky-200 border-sky-400/40 font-bold" : "bg-white/[0.04] text-slate-400 border-white/[0.1]"}`;
+          });
+          regen();
+        }));
+        node.querySelectorAll("[data-wa-tone]").forEach(btn => btn.addEventListener("click", () => {
+          drafterState.tone = btn.dataset.waTone;
+          node.querySelectorAll("[data-wa-tone]").forEach(b => {
+            b.className = `px-2 py-0.5 rounded-full border capitalize ${b.dataset.waTone === drafterState.tone ? "bg-violet-500/25 text-violet-200 border-violet-400/40 font-bold" : "bg-white/[0.04] text-slate-400 border-white/[0.1]"}`;
+          });
+          regen();
+        }));
+        document.getElementById(`${uid}-copy`)?.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(textEl?.value || "");
+            showToast("Message copied!", "success");
+          } catch (e) {
+            textEl?.select();
+            document.execCommand?.("copy");
+            showToast("Message copied!", "success");
+          }
+        });
+        document.getElementById(`${uid}-send`)?.addEventListener("click", () => {
+          const st = state.students[drafterState.studentId];
+          if (st) openWhatsAppMessage(st.phone, textEl?.value || "");
+        });
+      }
+
+      // Tier 2 Approval Card + Atomic Execute + 6s Undo Snapshot --------------
+      function renderApprovalCard(plan) {
+        const planId = `plan_${planCounter++}`;
+        pendingPlans.set(planId, plan);
+
+        const diffsHtml = plan.actions.map(act => {
+          if (act.type === "mark_attendance_batch") {
+            const batchTag = act.batchId && state.batches[act.batchId] ? ` • ${state.batches[act.batchId].name}` : "";
+            return `
+              <div class="space-y-1">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Attendance • ${escapeHtml(getMonthLabel(act.yearMonth, true))} Day ${act.day}${escapeHtml(batchTag)}</p>
+                ${act.items.map(it => {
+                  const oldLbl = it.oldVal || "—";
+                  const newLbl = it.newVal || "Clear";
+                  const newCls = it.newVal === "P" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35"
+                    : it.newVal === "A" ? "bg-rose-500/20 text-rose-300 border-rose-400/35"
+                    : it.newVal === "L" ? "bg-amber-500/20 text-amber-200 border-amber-400/35"
+                    : "bg-white/10 text-slate-300 border-white/15";
+                  return `
+                    <div class="flex items-center justify-between py-1 px-2.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-[11px]">
+                      <span class="font-semibold text-white truncate">${escapeHtml(it.name)}</span>
+                      <span class="flex items-center space-x-1.5 font-mono shrink-0">
+                        <span class="text-slate-400">${escapeHtml(oldLbl)}</span>
+                        <span class="text-slate-500">&rarr;</span>
+                        <span class="px-2 py-0.5 rounded-full font-bold border ${newCls}">${escapeHtml(newLbl)}</span>
+                      </span>
+                    </div>`;
+                }).join("")}
+              </div>`;
+          }
+          if (act.type === "update_fee_status") {
+            return `
+              <div class="space-y-1">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Fee Update • ${escapeHtml(getMonthLabel(act.yearMonth, true))}</p>
+                ${act.items.map(it => `
+                  <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-[11px]">
+                    <span class="font-semibold text-white truncate">${escapeHtml(it.name)}</span>
+                    <span class="font-mono text-[10px] shrink-0 tabular-nums">
+                      <span class="text-slate-400">${escapeHtml(it.oldFee.status)} (${formatCurrency(it.oldFee.paidAmount)})</span>
+                      <span class="text-slate-500"> &rarr; </span>
+                      <span class="${it.newStatus === "Paid" ? "text-emerald-300" : it.newStatus === "Partial" ? "text-amber-200" : "text-rose-300"} font-bold">${escapeHtml(it.newStatus)} (${formatCurrency(it.paidAmount)})${it.paymentMode ? ` • ${escapeHtml(it.paymentMode)}` : ""}</span>
+                    </span>
+                  </div>`).join("")}
+              </div>`;
+          }
+          if (act.type === "add_students_bulk") {
+            return `
+              <div class="space-y-1">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-violet-300">Add New Student(s)</p>
+                ${act.items.map(it => `
+                  <div class="py-1.5 px-2.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-[11px] space-y-0.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-white">#${it.sNo} ${escapeHtml(it.name)}</span>
+                      <span class="font-mono text-emerald-300">${formatCurrency(it.feeAmount)}/mo</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 font-mono">${escapeHtml(it.studentClass)} • ${escapeHtml(it.phone || "No phone")}${it.batches?.length ? ` • ${it.batches.map(bid => state.batches[bid]?.name || bid).join(", ")}` : ""}</p>
+                    ${it.duplicateWarning ? `<p class="text-[10px] text-amber-300 font-semibold">⚠ ${escapeHtml(it.duplicateWarning)}</p>` : ""}
+                  </div>`).join("")}
+              </div>`;
+          }
+          return "";
+        }).join("");
+
+        const postHtml = plan.postApproveActions?.length
+          ? `<div class="pt-1 text-[10px] text-sky-300 flex items-center space-x-1.5">
+               <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+               <span>Then automatically: ${plan.postApproveActions.map(a => escapeHtml(a.label)).join(" • ")}</span>
+             </div>`
+          : "";
+
+        const node = appendMessageHTML(`
+          <div data-plan-card="${planId}" class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-3 border-amber-400/40">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center space-x-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/35">TIER 2 APPROVAL</span>
+                  <h4 class="font-display font-bold text-xs sm:text-sm text-white">${escapeHtml(plan.title)}</h4>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-1">${escapeHtml(plan.summary)}</p>
+              </div>
+            </div>
+            <div class="space-y-2 max-h-56 overflow-y-auto pr-0.5">${diffsHtml}</div>
+            ${postHtml}
+            <div class="flex items-center justify-end gap-2 pt-1 border-t border-white/[0.08]">
+              <button type="button" data-plan-cancel="${planId}" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white active:scale-95 transition-all">Cancel</button>
+              <button type="button" data-plan-approve="${planId}" class="px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-400 to-teal-600 text-white shadow-lg shadow-emerald-600/25 active:scale-95 transition-all">Approve &amp; Apply</button>
+            </div>
+          </div>`);
+
+        if (!node) return;
+        node.querySelector(`[data-plan-cancel="${planId}"]`)?.addEventListener("click", () => {
+          pendingPlans.delete(planId);
+          node.classList.add("opacity-60");
+          const btns = node.querySelector(`[data-plan-approve="${planId}"]`)?.parentElement;
+          if (btns) btns.innerHTML = `<span class="text-[11px] text-slate-400 font-semibold">Cancelled — no changes written.</span>`;
+        });
+        node.querySelector(`[data-plan-approve="${planId}"]`)?.addEventListener("click", async () => {
+          const p = pendingPlans.get(planId);
+          if (!p) return;
+          pendingPlans.delete(planId);
+          await executeApprovedPlan(p, node);
+        });
+      }
+
+      async function executeApprovedPlan(plan, cardNode) {
+        const uid = state.currentUser?.uid;
+        if (!uid) { showToast("Please sign in or launch Demo Mode first.", "warning"); return; }
+
+        // Deep snapshot of affected data for deterministic 6s Undo
+        const rollback = {
+          attendanceCells: [],   // { ym, sid, day, prevOverall, batchId, prevBatch }
+          feeEntries: [],        // { sid, ym, prevRaw }
+          addedStudentIds: [],   // sid
+          rtdbUpdates: {}
+        };
+        const rtdbUpdates = {};
+
+        for (const act of plan.actions) {
+          if (act.type === "mark_attendance_batch") {
+            const ym = act.yearMonth;
+            const day = act.day;
+            const batchId = act.batchId && state.batches[act.batchId] ? act.batchId : null;
+            if (state.activeYearMonth !== ym) setMonthAndYear(ym);
+
+            act.items.forEach(it => {
+              const sid = it.studentId;
+              const prevOverall = state.attendance[sid]?.[day] || null;
+              const enrolled = getStudentBatchIds(state.students[sid]);
+              const mirrorBatchId = !batchId && enrolled.length === 1 ? enrolled[0] : batchId;
+              const prevBatch = mirrorBatchId ? (state.batchAttendance[mirrorBatchId]?.[sid]?.[day] || null) : null;
+
+              rollback.attendanceCells.push({ ym, sid, day, prevOverall, batchId: mirrorBatchId, prevBatch });
+
+              let nextOverall = it.newVal;
+              if (mirrorBatchId) {
+                if (!state.batchAttendance[mirrorBatchId]) state.batchAttendance[mirrorBatchId] = {};
+                if (!state.batchAttendance[mirrorBatchId][sid]) state.batchAttendance[mirrorBatchId][sid] = {};
+                if (it.newVal) state.batchAttendance[mirrorBatchId][sid][day] = it.newVal;
+                else delete state.batchAttendance[mirrorBatchId][sid][day];
+                rtdbUpdates[`attendance/${uid}/batchRecords/${ym}/${mirrorBatchId}/${sid}/${day}`] = it.newVal || null;
+                if (batchId) nextOverall = computeOverallMarkFromBatches(sid, day, state.batchAttendance);
+              }
+              if (!state.attendance[sid]) state.attendance[sid] = {};
+              if (nextOverall) state.attendance[sid][day] = nextOverall;
+              else delete state.attendance[sid][day];
+              rtdbUpdates[`attendance/${uid}/records/${ym}/${sid}/${day}`] = nextOverall || null;
+            });
+          } else if (act.type === "update_fee_status") {
+            const ym = act.yearMonth;
+            const todayIso = new Date().toISOString().split("T")[0];
+            act.items.forEach(it => {
+              const st = state.students[it.studentId];
+              if (!st) return;
+              const prevRaw = st.feeStatus?.[ym] ? JSON.parse(JSON.stringify(st.feeStatus[ym])) : null;
+              rollback.feeEntries.push({ sid: it.studentId, ym, prevRaw });
+
+              const feeEntry = {
+                status: it.newStatus,
+                amount: it.totalFee,
+                paidAmount: it.paidAmount,
+                paidDate: it.newStatus === "Pending" ? "" : todayIso,
+                paymentMode: it.newStatus === "Pending" ? "" : (it.paymentMode || "Cash")
+              };
+              if (!st.feeStatus) st.feeStatus = {};
+              st.feeStatus[ym] = feeEntry;
+              rtdbUpdates[`attendance/${uid}/students/${it.studentId}/feeStatus/${ym}`] = feeEntry;
+            });
+          } else if (act.type === "add_students_bulk") {
+            const now = Date.now();
+            const joining = new Date().toISOString().split("T")[0];
+            act.items.forEach((it, idx) => {
+              const sid = state.isDemoMode ? `std_${now + idx}` : push(ref(database, `attendance/${uid}/students`)).key;
+              const cleanBatches = Array.from(new Set((it.batches || []).filter(bid => Boolean(state.batches[bid]))));
+              const rec = {
+                sNo: it.sNo,
+                name: it.name,
+                studentClass: it.studentClass || "Class 10",
+                phone: it.phone || "",
+                dateOfJoining: joining,
+                feeAmount: Number(it.feeAmount) || 1500,
+                batches: cleanBatches,
+                feeStatus: {},
+                createdAt: now + idx
+              };
+              state.students[sid] = rec;
+              rollback.addedStudentIds.push(sid);
+              rtdbUpdates[`attendance/${uid}/students/${sid}`] = rec;
+            });
+          }
+        }
+
+        if (state.isDemoMode) {
+          saveDemoState();
+        } else if (database && Object.keys(rtdbUpdates).length > 0) {
+          try {
+            await update(ref(database), rtdbUpdates);
+          } catch (err) {
+            showToast("Cloud sync error: " + err.message, "error");
+            return;
+          }
+        }
+
+        refreshClassChips();
+        refreshBatchChips();
+        renderStudentsView();
+        renderAttendanceViews();
+        updateStats();
+        if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) {
+          renderStudentDrawerContent(state.activeDrawerStudentId);
+        }
+
+        // Mark Approval Card applied
+        if (cardNode) {
+          cardNode.classList.remove("border-amber-400/40");
+          cardNode.classList.add("border-emerald-400/40");
+          const footer = cardNode.querySelector("[data-plan-approve]")?.parentElement;
+          if (footer) footer.innerHTML = `<span class="text-[11px] font-bold text-emerald-300">✓ Applied successfully</span>`;
+        }
+
+        // Deterministic 6-second Undo rollback
+        const undoFn = async () => {
+          const undoUpdates = {};
+          rollback.attendanceCells.forEach(({ ym, sid, day, prevOverall, batchId, prevBatch }) => {
+            if (!state.attendance[sid]) state.attendance[sid] = {};
+            if (prevOverall) state.attendance[sid][day] = prevOverall;
+            else delete state.attendance[sid][day];
+            undoUpdates[`attendance/${uid}/records/${ym}/${sid}/${day}`] = prevOverall || null;
+
+            if (batchId) {
+              if (!state.batchAttendance[batchId]) state.batchAttendance[batchId] = {};
+              if (!state.batchAttendance[batchId][sid]) state.batchAttendance[batchId][sid] = {};
+              if (prevBatch) state.batchAttendance[batchId][sid][day] = prevBatch;
+              else delete state.batchAttendance[batchId][sid][day];
+              undoUpdates[`attendance/${uid}/batchRecords/${ym}/${batchId}/${sid}/${day}`] = prevBatch || null;
+            }
+          });
+          rollback.feeEntries.forEach(({ sid, ym, prevRaw }) => {
+            const st = state.students[sid];
+            if (st) {
+              if (!st.feeStatus) st.feeStatus = {};
+              if (prevRaw) st.feeStatus[ym] = prevRaw;
+              else delete st.feeStatus[ym];
+            }
+            undoUpdates[`attendance/${uid}/students/${sid}/feeStatus/${ym}`] = prevRaw || null;
+          });
+          rollback.addedStudentIds.forEach(sid => {
+            delete state.students[sid];
+            undoUpdates[`attendance/${uid}/students/${sid}`] = null;
+          });
+
+          if (state.isDemoMode) {
+            saveDemoState();
+          } else if (database && Object.keys(undoUpdates).length > 0) {
+            await update(ref(database), undoUpdates);
+          }
+
+          refreshClassChips();
+          refreshBatchChips();
+          renderStudentsView();
+          renderAttendanceViews();
+          updateStats();
+          if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) {
+            renderStudentDrawerContent(state.activeDrawerStudentId);
+          }
+          showToast("Agent changes undone", "info");
+        };
+
+        showToast(`${plan.title} applied`, "success", 6000, undoFn);
+
+        // Run chained Tier 1 post-approve actions (e.g., open receipt after fee paid!)
+        if (plan.postApproveActions?.length) {
+          for (const post of plan.postApproveActions) {
+            if (typeof post.run === "function") post.run();
+          }
+        }
+      }
+
+      // Main Agent Orchestrator (Parse -> Plan -> Execute 3-Tier Loop) --------
+      function processCommand(rawText) {
+        const text = String(rawText || "").trim();
+        if (!text) return;
+        if (!state.currentUser) {
+          showToast("Sign in or click Try Interactive Demo first.", "warning");
+          return;
+        }
+
+        const t0 = performance.now();
+        appendUserBubble(text);
+
+        const clauses = AgentNLU.splitClauses(text);
+        const ctx = {
+          yearMonth: state.activeYearMonth,
+          day: state.activeYearMonth === getCurrentYearMonth() ? new Date().getDate() : getTargetAttendanceDay(),
+          activeClass: null,
+          activeBatch: null,
+          lastStudentIds: [],
+          assignedAttendance: {} // { day: { sid: mark } }
+        };
+
+        const tier2Actions = [];
+        const postApproveActions = [];
+        const traceTags = [];
+        const matchedStudentNames = new Set();
+        let handledAnything = false;
+
+        const mergeAttendanceItems = (ym, day, batchId, newItems) => {
+          const existing = tier2Actions.find(a => a.type === "mark_attendance_batch" && a.yearMonth === ym && a.day === day && (a.batchId || null) === (batchId || null));
+          if (existing) {
+            newItems.forEach(ni => {
+              const idx = existing.items.findIndex(x => x.studentId === ni.studentId);
+              if (idx >= 0) existing.items[idx] = ni;
+              else existing.items.push(ni);
+            });
+          } else {
+            tier2Actions.push({ type: "mark_attendance_batch", yearMonth: ym, day, batchId: batchId || null, items: newItems });
+          }
+        };
+
+        for (const clause of clauses) {
+          const lower = clause.toLowerCase();
+          const dateInfo = AgentNLU.extractDateAndMonth(clause, ctx.yearMonth);
+          if (dateInfo.yearMonth) ctx.yearMonth = dateInfo.yearMonth;
+          if (dateInfo.day !== null) ctx.day = dateInfo.day;
+
+          const cls = AgentNLU.extractClass(clause);
+          if (cls) ctx.activeClass = cls;
+          const bat = AgentNLU.extractBatch(clause);
+          if (bat) ctx.activeBatch = bat;
+
+          // 1. Briefing / Audit (Tier 1)
+          if (/\b(briefing|audit|daily\s*brief|register\s*check|check\s*register|insights?|analytics|report\s*do|give\s*report|summary)\b/i.test(lower) &&
+              !/\b(fee\s*summary|collection)\b/i.test(lower)) {
+            const rep = RegisterAnalyst.analyze(ctx.yearMonth, cls || "all", bat?.id || "all");
+            renderBriefingCard(rep);
+            traceTags.push("analyze_register");
+            handledAnything = true;
+            continue;
+          }
+
+          // 2. Delete Student (Tier 3 Destructive Lock)
+          if (/\b(delete|remove)\b/i.test(lower) && !/\b(holiday|filter)\b/i.test(lower)) {
+            const sm = AgentNLU.matchStudents(clause);
+            if (sm.ambiguous.length) {
+              renderDisambiguationCard(text, sm.ambiguous[0]);
+              handledAnything = true;
+              continue;
+            }
+            const targetId = sm.matches[0]?.id || ctx.lastStudentIds[0];
+            if (targetId && state.students[targetId]) {
+              traceTags.push("delete_student(locked)");
+              appendMessageHTML(`
+                <div class="agent-msg-in glass-card rounded-[20px] p-3 border-rose-400/35 text-xs space-y-1">
+                  <p class="font-bold text-rose-300">Tier 3 Destructive Lock</p>
+                  <p class="text-slate-300">I never delete students automatically. Opening confirmation dialog for <strong>${escapeHtml(state.students[targetId].name)}</strong>.</p>
+                </div>`);
+              openDeleteModal(targetId);
+              handledAnything = true;
+              continue;
+            }
+          }
+
+          // 3. Add Student(s) (Tier 2)
+          if (/\b(add|register|create|naya|new)\s+(?:new\s+)?(?:students?|bachch[ae])/i.test(lower) ||
+              /^add\s+[a-z][a-z\s]+,\s*(?:class|cls|std|\d)/i.test(lower)) {
+            const parsedList = AgentNLU.parseBulkStudentsText(clause);
+            if (parsedList.length > 0) {
+              const existingSNos = Object.values(state.students).map(s => Number(s.sNo) || 0);
+              let nextSNo = existingSNos.length ? Math.max(...existingSNos) + 1 : 1;
+              const items = parsedList.map(st => {
+                const dupName = Object.values(state.students).find(ex => (ex.name || "").toLowerCase().trim() === st.name.toLowerCase().trim());
+                const dupPhone = st.phone && Object.values(state.students).find(ex => String(ex.phone || "").replace(/\D/g, "").slice(-10) === st.phone.slice(-10));
+                const warnParts = [];
+                if (dupName) warnParts.push(`Possible duplicate name: ${dupName.name} (#${dupName.sNo})`);
+                if (dupPhone) warnParts.push(`Phone already used by ${dupPhone.name}`);
+                matchedStudentNames.add(st.name);
+                return {
+                  ...st,
+                  sNo: nextSNo++,
+                  duplicateWarning: warnParts.join(" • ")
+                };
+              });
+              tier2Actions.push({ type: "add_students_bulk", items });
+              traceTags.push(`add_students_bulk(${items.length})`);
+              handledAnything = true;
+              continue;
+            }
+          }
+
+          // 4. Export Data (Tier 1)
+          if (/\b(export|download|backup)\b/i.test(lower)) {
+            if (/\b(json|backup|full)\b/i.test(lower)) {
+              exportFullBackupJSON();
+              traceTags.push("export_data(json)");
+            } else if (/\b(attendance|attendence|register)\b/i.test(lower)) {
+              exportAttendanceCSV();
+              traceTags.push("export_data(attendance_csv)");
+            } else {
+              exportStudentsCSV();
+              traceTags.push("export_data(students_csv)");
+            }
+            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-emerald-200 text-xs font-semibold">✓ Export triggered locally.</div>`);
+            handledAnything = true;
+            continue;
+          }
+
+          // 5. Open Receipt (Tier 1 — chains after Tier 2 fee update if present!)
+          if (/\b(receipt|slip|voucher|bill)\b/i.test(lower) && /\b(kholo|khol|open|show|dikhao|print|de)\b|receipt$/i.test(lower)) {
+            const sm = AgentNLU.matchStudents(clause);
+            const targetId = sm.matches[0]?.id || ctx.lastStudentIds[0];
+            if (targetId && state.students[targetId]) {
+              const targetYM = ctx.yearMonth;
+              const sName = state.students[targetId].name;
+              matchedStudentNames.add(sName);
+              const hasFeeWrite = tier2Actions.some(a => a.type === "update_fee_status" && a.items.some(i => i.studentId === targetId));
+              if (hasFeeWrite) {
+                postApproveActions.push({
+                  label: `Open ${sName}'s Fee Receipt`,
+                  run: () => openReceiptModal(targetId, targetYM)
+                });
+                traceTags.push(`open_receipt(chained:${sName})`);
+              } else {
+                openReceiptModal(targetId, targetYM);
+                traceTags.push(`open_receipt(${sName})`);
+                appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-sky-200 text-xs font-semibold">✓ Opened receipt for ${escapeHtml(sName)}.</div>`);
+              }
+              handledAnything = true;
+              continue;
+            }
+          }
+
+          // 6. WhatsApp Draft / Send (Tier 1)
+          if (/\b(whatsapp|wa\b|msg|message|draft|reminder|alert|bhejo)\b/i.test(lower)) {
+            const sm = AgentNLU.matchStudents(clause);
+            let scenario = "fee";
+            if (/\b(absent|absentees?|nahi\s*aay)\b/i.test(lower)) scenario = "absent";
+            else if (/\b(low|75|kam\s*attendance|warning)\b/i.test(lower)) scenario = "low_attendance";
+            else if (/\b(monthly|progress|report)\b/i.test(lower)) scenario = "monthly";
+
+            const lang = /\bhindi\b/i.test(lower) ? "hindi" : /\benglish\b/i.test(lower) ? "english" : "hinglish";
+            const tone = /\bformal\b/i.test(lower) ? "formal" : /\b(firm|strict|urgent)\b/i.test(lower) ? "firm" : "polite";
+
+            const targetId = sm.matches[0]?.id || (scenario === "absent" && ctx.lastStudentIds[0]) || ctx.lastStudentIds[0] || null;
+            renderWhatsAppDrafterCard({ studentId: targetId, scenario, language: lang, tone });
+            traceTags.push(`draft_whatsapp(${scenario})`);
+            handledAnything = true;
+            continue;
+          }
+
+          // 7. Query Students: Pending/Partial/Paid Fees, Total Collection, Low Attendance (Tier 1)
+          const isQuestion = /\b(kiski|kiska|kiske|kaun|kon|who|whose|kitna|kitni|kitne|which|list|dikhao|batao|show|pending\s+fees?\s+list|total\s+collection|collection|low\s+attendance|75%|<\s*\d+%)\b/i.test(lower);
+          const isFeeWriteCue = /\b(mark|karo|kardo|kar\s+do|update|set|de\s*di|de\s*diya|jama\s*kar|bhar\s*di)\b/i.test(lower) && /\b(paid|pending|partial|jama)\b/i.test(lower);
+          if (isQuestion && !isFeeWriteCue) {
+            // 7a. Low Attendance Query
+            if (/\b(attendance|attendence|kam|low|below|less|under|75|%)\b/i.test(lower)) {
+              const thMatch = lower.match(/(\d{1,3})\s*%/);
+              const threshold = thMatch ? Math.min(100, Math.max(10, Number(thMatch[1]))) : 75;
+              const rep = RegisterAnalyst.analyze(ctx.yearMonth, cls || "all", bat?.id || "all");
+              const flagged = Object.entries(state.students)
+                .filter(([, s]) => (!cls || (s.studentClass || "Class 10") === cls) && (!bat || getStudentBatchIds(s).includes(bat.id)))
+                .map(([id, s]) => ({ id, s, st: WhatsAppDrafter.getStudentMonthStats(id, ctx.yearMonth) }))
+                .filter(x => x.st.total > 0 && x.st.pct < threshold)
+                .sort((a, b) => a.st.pct - b.st.pct);
+
+              renderQueryResultCard({
+                title: `Low Attendance (<${threshold}%)`,
+                subtitle: `${cls || "All Classes"} • ${getMonthLabel(ctx.yearMonth, true)}`,
+                rows: flagged.map(x => ({
+                  id: x.id,
+                  title: `${x.s.name} (${x.s.studentClass || "Class"})`,
+                  meta: `${x.st.p}P / ${x.st.a}A / ${x.st.l}L • Needs ${x.st.neededPresent} straight P`,
+                  badge: `${x.st.pct}%`,
+                  badgeCls: x.st.pct < 50 ? "bg-rose-500/20 text-rose-300 border-rose-400/35" : "bg-amber-500/20 text-amber-200 border-amber-400/35",
+                  waAction: true,
+                  waScenario: "low_attendance"
+                })),
+                emptyText: `Everyone tracked in ${cls || "All Classes"} has >= ${threshold}% attendance!`,
+                footerActions: flagged.length ? [{
+                  label: "Draft Low-Attendance Alert",
+                  onClick: () => renderWhatsAppDrafterCard({ studentId: flagged[0].id, scenario: "low_attendance" })
+                }] : []
+              });
+              traceTags.push(`query_students(low_att<${threshold}%)`);
+              handledAnything = true;
+              continue;
+            }
+
+            // 7b. Fee / Collection Query
+            if (/\b(fee|fees|pending|baaki|baki|due|paid|partial|collection|jama)\b/i.test(lower)) {
+              const scopeLabel = [cls || "All Classes", bat?.batch?.name].filter(Boolean).join(" • ");
+              const entries = Object.entries(state.students)
+                .filter(([, s]) => (!cls || (s.studentClass || "Class 10") === cls) && (!bat || getStudentBatchIds(s).includes(bat.id)))
+                .map(([id, s]) => ({ id, s, fee: normalizeFeeRecord(s.feeStatus?.[ctx.yearMonth], s.feeAmount) }))
+                .sort((a, b) => (Number(a.s.sNo) || 0) - (Number(b.s.sNo) || 0));
+
+              const totalCol = entries.reduce((sum, x) => sum + x.fee.paidAmount, 0);
+              const totalDue = entries.reduce((sum, x) => sum + x.fee.balanceDue, 0);
+
+              if (/\b(collection|total|summary)\b/i.test(lower) && !/\b(pending|kiski|baaki|due)\b/i.test(lower)) {
+                renderQueryResultCard({
+                  title: "Fee Collection Summary",
+                  subtitle: `${scopeLabel} • ${getMonthLabel(ctx.yearMonth)}`,
+                  summaryLine: `Collected: ${formatCurrency(totalCol)} • Pending Due: ${formatCurrency(totalDue)}`,
+                  rows: entries.map(x => ({
+                    id: x.id,
+                    title: `${x.s.name} (${x.s.studentClass || "Class"})`,
+                    meta: `Paid ${formatCurrency(x.fee.paidAmount)} / ${formatCurrency(x.fee.totalFee)}${x.fee.paymentMode ? ` • ${x.fee.paymentMode}` : ""}`,
+                    badge: x.fee.status,
+                    badgeCls: x.fee.status === "Paid" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35"
+                      : x.fee.status === "Partial" ? "bg-amber-500/20 text-amber-200 border-amber-400/35"
+                      : "bg-rose-500/20 text-rose-300 border-rose-400/35",
+                    waAction: x.fee.balanceDue > 0,
+                    waScenario: "fee",
+                    receiptAction: true
+                  })),
+                  emptyText: "No students in this scope."
+                });
+                traceTags.push("query_students(collection)");
+              } else {
+                const wantPaidOnly = /\bpaid\b/i.test(lower) && !/\bpending|due|baaki\b/i.test(lower);
+                const wantPartialOnly = /\bpartial\b/i.test(lower);
+                const filtered = entries.filter(x => {
+                  if (wantPaidOnly) return x.fee.status === "Paid";
+                  if (wantPartialOnly) return x.fee.status === "Partial";
+                  return x.fee.balanceDue > 0; // Pending + Partial with balance due
+                });
+                renderQueryResultCard({
+                  title: wantPaidOnly ? "Paid Fees List" : wantPartialOnly ? "Partial Fees List" : "Pending & Due Fees",
+                  subtitle: `${scopeLabel} • ${getMonthLabel(ctx.yearMonth, true)}`,
+                  summaryLine: `Total Due: ${formatCurrency(totalDue)} • Collected: ${formatCurrency(totalCol)}`,
+                  rows: filtered.map(x => ({
+                    id: x.id,
+                    title: `${x.s.name} (${x.s.studentClass || "Class"})`,
+                    meta: x.fee.status === "Partial"
+                      ? `Paid ${formatCurrency(x.fee.paidAmount)} of ${formatCurrency(x.fee.totalFee)} • Due ${formatCurrency(x.fee.balanceDue)}`
+                      : `Total Due ${formatCurrency(x.fee.balanceDue)}`,
+                    badge: `${x.fee.status} ${formatCurrency(wantPaidOnly ? x.fee.paidAmount : x.fee.balanceDue)}`,
+                    badgeCls: x.fee.status === "Paid" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35"
+                      : x.fee.status === "Partial" ? "bg-amber-500/20 text-amber-200 border-amber-400/35"
+                      : "bg-rose-500/20 text-rose-300 border-rose-400/35",
+                    waAction: x.fee.balanceDue > 0,
+                    waScenario: "fee",
+                    receiptAction: true
+                  })),
+                  emptyText: `No ${wantPaidOnly ? "paid" : "pending"} fees in ${scopeLabel}.`,
+                  footerActions: !wantPaidOnly && filtered.length ? [{
+                    label: `Filter ${cls || "Pending"} on Dashboard`,
+                    onClick: () => {
+                      switchMainTab("students");
+                      if (cls) { state.studentClassFilter = cls; refreshClassChips(); }
+                      applyFeeFilterPillUI("Pending");
+                      renderStudentsView();
+                      updateStats();
+                    }
+                  }] : []
+                });
+                traceTags.push(`query_students(fees:${cls || "all"})`);
+              }
+              handledAnything = true;
+              continue;
+            }
+          }
+
+          // 8. Fee Status Update (Tier 2 Approval)
+          const feeInfo = AgentNLU.extractFeeEntities(clause);
+          if (feeInfo.status && (/\bfee|fees|paid|jama|pending|partial\b/i.test(lower)) && !isQuestion) {
+            const sm = AgentNLU.matchStudents(clause);
+            if (sm.ambiguous.length) {
+              renderDisambiguationCard(text, sm.ambiguous[0]);
+              handledAnything = true;
+              continue;
+            }
+            let targets = sm.matches.map(m => ({ id: m.id, s: m.student }));
+            if (!targets.length && cls) {
+              targets = Object.entries(state.students)
+                .filter(([, s]) => (s.studentClass || "Class 10") === cls)
+                .map(([id, s]) => ({ id, s }));
+            }
+            if (!targets.length && ctx.lastStudentIds.length) {
+              targets = ctx.lastStudentIds.filter(id => state.students[id]).map(id => ({ id, s: state.students[id] }));
+            }
+            if (targets.length) {
+              const feeItems = targets.map(({ id, s }) => {
+                ctx.lastStudentIds = [id];
+                matchedStudentNames.add(s.name);
+                const oldFee = normalizeFeeRecord(s.feeStatus?.[ctx.yearMonth], s.feeAmount);
+                const totalFee = feeInfo.status === "Partial"
+                  ? oldFee.totalFee
+                  : (feeInfo.amount || oldFee.totalFee);
+                const paidAmount = feeInfo.status === "Paid"
+                  ? totalFee
+                  : feeInfo.status === "Pending"
+                    ? 0
+                    : Math.min(totalFee, feeInfo.amount || Math.round(totalFee / 2));
+                return {
+                  studentId: id,
+                  name: s.name,
+                  oldFee,
+                  totalFee,
+                  newStatus: feeInfo.status,
+                  paidAmount,
+                  paymentMode: feeInfo.paymentMode || oldFee.paymentMode || "Cash"
+                };
+              });
+              tier2Actions.push({ type: "update_fee_status", yearMonth: ctx.yearMonth, items: feeItems });
+              traceTags.push(`update_fee_status(${feeItems.length})`);
+              handledAnything = true;
+              continue;
+            }
+          }
+
+          // 9. Attendance Batch Mark (Tier 2 Approval + Complement Logic)
+          const attStatus = AgentNLU.extractAttendanceStatus(clause);
+          if (attStatus !== null && !/\b(fee|fees)\b/i.test(lower)) {
+            const isComplement = /\b(baaki|baki|rest|other|others|remaining)\b/i.test(lower);
+            const isAllScope = /\b(sab|sabhi|all|everyone)\b/i.test(lower);
+            const targetDay = ctx.day;
+            const targetYM = ctx.yearMonth;
+
+            if (targetYM === state.activeYearMonth && state.holidays[targetDay]) {
+              appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 border-violet-400/35 text-violet-200 text-xs">Day ${targetDay} is marked as <strong>Holiday (H)</strong>. Unmark Holiday first to mark attendance.</div>`);
+              handledAnything = true;
+              continue;
+            }
+
+            if (!ctx.assignedAttendance[targetDay]) ctx.assignedAttendance[targetDay] = {};
+            const targetBatchId = bat?.id || (state.attendanceBatchFilter !== "all" ? state.attendanceBatchFilter : null);
+
+            if (isComplement || (isAllScope && !AgentNLU.matchStudents(clause).matches.length)) {
+              const scopeClass = cls || ctx.activeClass || (state.attendanceClassFilter !== "all" ? state.attendanceClassFilter : null);
+              let pool = Object.entries(state.students);
+              if (scopeClass) pool = pool.filter(([, s]) => (s.studentClass || "Class 10") === scopeClass);
+              if (targetBatchId) pool = pool.filter(([, s]) => getStudentBatchIds(s).includes(targetBatchId));
+
+              const items = [];
+              pool.forEach(([sid, s]) => {
+                if (isComplement && Object.prototype.hasOwnProperty.call(ctx.assignedAttendance[targetDay], sid)) return;
+                const oldVal = getAttendanceCellValue(sid, targetDay, targetBatchId || "all", state.attendance, state.batchAttendance, s);
+                ctx.assignedAttendance[targetDay][sid] = attStatus;
+                items.push({ studentId: sid, name: s.name, oldVal, newVal: attStatus });
+                matchedStudentNames.add(s.name);
+              });
+
+              if (items.length) {
+                mergeAttendanceItems(targetYM, targetDay, targetBatchId, items);
+                traceTags.push(`mark_attendance_batch(complement:${items.length})`);
+                handledAnything = true;
+              }
+              continue;
+            }
+
+            // Explicit students named
+            const sm = AgentNLU.matchStudents(clause);
+            if (sm.ambiguous.length) {
+              renderDisambiguationCard(text, sm.ambiguous[0]);
+              handledAnything = true;
+              continue;
+            }
+            if (sm.matches.length) {
+              ctx.lastStudentIds = sm.matches.map(m => m.id);
+              const items = sm.matches.map(m => {
+                const oldVal = getAttendanceCellValue(m.id, targetDay, targetBatchId || "all", state.attendance, state.batchAttendance, m.student);
+                ctx.assignedAttendance[targetDay][m.id] = attStatus;
+                matchedStudentNames.add(m.student.name);
+                return { studentId: m.id, name: m.student.name, oldVal, newVal: attStatus };
+              });
+              mergeAttendanceItems(targetYM, targetDay, targetBatchId, items);
+              traceTags.push(`mark_attendance_batch(${items.length})`);
+              handledAnything = true;
+              continue;
+            }
+          }
+
+          // 10. UI Navigation: Switch Tab / View (Tier 1)
+          if (/\b(attendance|attendence|roll\s*call|rollcall|grid|register)\b/i.test(lower) && /\b(tab|view|kholo|open|switch|go|show|dikhao)\b/i.test(lower)) {
+            if (/\broll\s*call|rollcall\b/i.test(lower)) {
+              state.userSetAttendanceViewMode = true;
+              state.attendanceViewMode = "rollcall";
+            } else if (/\bgrid\b/i.test(lower)) {
+              state.userSetAttendanceViewMode = true;
+              state.attendanceViewMode = "grid";
+            }
+            switchMainTab("attendance");
+            renderAttendanceViews(state.attendanceViewMode === "grid");
+            traceTags.push(`switch_tab(attendance:${state.attendanceViewMode})`);
+            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-sky-200 text-xs font-semibold">✓ Switched to Attendance (${state.attendanceViewMode === "rollcall" ? "Today's Roll Call" : "Monthly Grid"}).</div>`);
+            handledAnything = true;
+            continue;
+          }
+          if (/\bstudents?\b/i.test(lower) && /\b(tab|kholo|open|switch|go)\b/i.test(lower)) {
+            switchMainTab("students");
+            traceTags.push("switch_tab(students)");
+            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-sky-200 text-xs font-semibold">✓ Switched to Students &amp; Fees tab.</div>`);
+            handledAnything = true;
+            continue;
+          }
+
+          // 11. Change Month (Tier 1)
+          if (dateInfo.yearMonth && /\b(month|mahina|mahine|switch|open|kholo|go|dikhao|show|jump|change)\b/i.test(lower)) {
+            setMonthAndYear(dateInfo.yearMonth);
+            traceTags.push(`change_month(${dateInfo.yearMonth})`);
+            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-sky-200 text-xs font-semibold">✓ Switched active month to ${escapeHtml(getMonthLabel(dateInfo.yearMonth))}.</div>`);
+            handledAnything = true;
+            continue;
+          }
+
+          // 12. Apply Filters (Tier 1)
+          if (/\bfilter\b/i.test(lower)) {
+            if (/\bclear|reset|all\b/i.test(lower) && !cls) {
+              state.studentClassFilter = "all";
+              state.studentBatchFilter = "all";
+              applyFeeFilterPillUI("all");
+            } else {
+              if (cls) state.studentClassFilter = cls;
+              if (bat) state.studentBatchFilter = bat.id;
+              if (feeInfo.status) applyFeeFilterPillUI(feeInfo.status);
+            }
+            refreshClassChips();
+            refreshBatchChips();
+            renderStudentsView();
+            updateStats();
+            traceTags.push("apply_filters");
+            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-sky-200 text-xs font-semibold">✓ Filters updated.</div>`);
+            handledAnything = true;
+          }
+        }
+
+        // Render unified Tier 2 Approval Card if any write actions were queued
+        if (tier2Actions.length > 0) {
+          const totalChanges = tier2Actions.reduce((s, a) => s + a.items.length, 0);
+          const hasAtt = tier2Actions.some(a => a.type === "mark_attendance_batch");
+          const hasFee = tier2Actions.some(a => a.type === "update_fee_status");
+          const hasAdd = tier2Actions.some(a => a.type === "add_students_bulk");
+          const title = hasAtt && !hasFee && !hasAdd ? "Approve Attendance Plan"
+            : hasFee && !hasAtt && !hasAdd ? "Approve Fee Update"
+            : hasAdd && !hasAtt && !hasFee ? "Approve New Student(s)"
+            : "Approve Multi-Step Action Plan";
+
+          renderApprovalCard({
+            title,
+            summary: `${totalChanges} record change(s) prepared. Review below before writing.`,
+            actions: tier2Actions,
+            postApproveActions
+          });
+        }
+
+        if (!handledAnything) {
+          appendMessageHTML(`
+            <div class="agent-msg-in glass-card rounded-[20px] p-3.5 space-y-2 text-xs text-slate-300">
+              <p class="font-bold text-white">Try asking in Hinglish, Hindi, or English:</p>
+              <ul class="space-y-1 text-[11px] text-sky-200/90 list-disc pl-4">
+                <li>"Aaj Aarav aur Kabir absent hain, baaki Class 10 present mark kar do"</li>
+                <li>"Diya Patel ki fee paid mark karo aur receipt kholo"</li>
+                <li>"Class 12 mein kiski fee pending hai?"</li>
+                <li>"Add student Aman Verma, Class 10, 9876501234, fee 1800"</li>
+                <li>"Daily Briefing" / "75% se kam attendance wale kaun hain?"</li>
+              </ul>
+            </div>`);
+        }
+
+        const elapsed = performance.now() - t0;
+        const matchSummary = matchedStudentNames.size
+          ? `Matched ${matchedStudentNames.size} student${matchedStudentNames.size > 1 ? "s" : ""}`
+          : (ctx.activeClass ? ctx.activeClass : "Local NLU");
+        setTrace(`Parsed ${clauses.length} step${clauses.length > 1 ? "s" : ""} • ${traceTags.join(" → ") || matchSummary}`, elapsed);
+      }
+
+      function renderDisambiguationCard(originalText, ambiguity) {
+        const node = appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[20px] p-3.5 border-amber-400/35 space-y-2">
+            <p class="text-xs font-bold text-amber-200">Did you mean which student for "${escapeHtml(ambiguity.token)}"?</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${ambiguity.candidates.map(c =>
+                `<button type="button" data-disambig-name="${escapeHtml(c.name)}" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold text-white hover:bg-sky-500/25 active:scale-95">${escapeHtml(c.name)} <span class="text-slate-400 text-[10px]">(${escapeHtml(c.studentClass)})</span></button>`
+              ).join("")}
+            </div>
+          </div>`);
+        node?.querySelectorAll("[data-disambig-name]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chosenName = btn.dataset.disambigName;
+            const replaced = originalText.replace(new RegExp(`\\b${ambiguity.token}\\b`, "i"), chosenName);
+            processCommand(replaced);
+          });
+        });
+      }
+
+      function init() {
+        if (initialized) return;
+        initialized = true;
+
+        document.getElementById("btn-open-agent")?.addEventListener("click", open);
+        document.getElementById("dock-btn-agent")?.addEventListener("click", open);
+        document.getElementById("btn-close-agent")?.addEventListener("click", close);
+        document.getElementById("agent-backdrop")?.addEventListener("click", close);
+
+        document.getElementById("btn-agent-clear")?.addEventListener("click", () => {
+          pendingPlans.clear();
+          const box = document.getElementById("agent-messages");
+          if (box) box.innerHTML = "";
+          document.getElementById("agent-trace-bar")?.classList.add("hidden");
+          showWelcomeIfEmpty();
+        });
+
+        document.getElementById("agent-input-form")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("agent-input");
+          const val = (input?.value || "").trim();
+          if (!val) return;
+          input.value = "";
+          processCommand(val);
+        });
+
+        document.getElementById("agent-starter-chips")?.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-agent-starter]");
+          if (!btn) return;
+          const act = btn.dataset.agentStarter;
+          if (act === "briefing") processCommand("Daily Briefing");
+          else if (act === "pending_fees") processCommand("Kiski fee pending hai?");
+          else if (act === "low_att") processCommand("75% se kam attendance wale kaun hain?");
+          else if (act === "voice") AgentVoice.start((text) => processCommand(text));
+          else if (act === "whatsapp") renderWhatsAppDrafterCard({ scenario: "fee" });
+        });
+
+        document.getElementById("btn-agent-voice")?.addEventListener("click", () => {
+          AgentVoice.start((text) => processCommand(text));
+        });
+        document.getElementById("btn-agent-voice-stop")?.addEventListener("click", () => AgentVoice.stop());
+        document.getElementById("agent-lang-en")?.addEventListener("click", () => AgentVoice.setLang("en-IN"));
+        document.getElementById("agent-lang-hi")?.addEventListener("click", () => AgentVoice.setLang("hi-IN"));
+      }
+
+      return {
+        init, open, close, processCommand, appendMessageHTML, renderWhatsAppDrafterCard,
+        _nlu: AgentNLU, _analyst: RegisterAnalyst, _drafter: WhatsAppDrafter
+      };
+    })();
+
+    // =========================================================================
     // INITIALIZATION & EVENT LISTENERS
     // =========================================================================
     document.addEventListener("DOMContentLoaded", async () => {
       registerPWA();
+      AgentVoice.setLang("en-IN");
+      ClassTrackAgent.init();
       await loadVercelEnvConfig();
 
       // Close user menu on outside click (single global listener)
@@ -5518,6 +7654,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           closeReceiptModal();
           closeConfirmModal();
           closeBatchesModal();
+          ClassTrackAgent.close();
           document.getElementById("modal-absent-alerts")?.classList.add("hidden");
           closeStudentDrawer();
         }
