@@ -1615,9 +1615,6 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           </div>
           <div class="min-w-0">
             <h3 class="text-sm sm:text-base font-display font-bold text-white leading-tight">ClassTrack Agent</h3>
-            <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 whitespace-nowrap">Local Engine &bull; Instant &amp; Offline</span>
-            </div>
           </div>
         </div>
         <div class="flex items-center space-x-1 shrink-0">
@@ -1637,15 +1634,6 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           <span id="agent-trace-text" class="truncate">Ready</span>
         </div>
         <span id="agent-trace-ms" class="text-[10px] text-emerald-300 shrink-0">0ms</span>
-      </div>
-
-      <!-- Smart Starter Chips (Always easy to tap) -->
-      <div id="agent-starter-chips" class="px-4 py-2.5 border-b border-white/[0.07] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        <button type="button" data-agent-starter="briefing" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-sky-200 hover:text-white hover:bg-sky-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Daily Briefing</button>
-        <button type="button" data-agent-starter="pending_fees" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-rose-200 hover:text-white hover:bg-rose-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Pending Fees List</button>
-        <button type="button" data-agent-starter="low_att" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-amber-200 hover:text-white hover:bg-amber-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Low Attendance (&lt;75%)</button>
-        <button type="button" data-agent-starter="voice" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-violet-200 hover:text-white hover:bg-violet-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Voice Attendance</button>
-        <button type="button" data-agent-starter="whatsapp" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-semibold text-emerald-200 hover:text-white hover:bg-emerald-500/20 whitespace-nowrap active:scale-95 transition-all shrink-0">Draft WhatsApp Reminder</button>
       </div>
 
       <!-- Conversation / Action Stream -->
@@ -8182,17 +8170,6 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           if (!val) return;
           input.value = "";
           processCommand(val);
-        });
-
-        document.getElementById("agent-starter-chips")?.addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-agent-starter]");
-          if (!btn) return;
-          const act = btn.dataset.agentStarter;
-          if (act === "briefing") processCommand("Daily Briefing");
-          else if (act === "pending_fees") processCommand("Kiski fee pending hai?");
-          else if (act === "low_att") processCommand("75% se kam attendance wale kaun hain?");
-          else if (act === "voice") AgentVoice.start((text) => processCommand(text));
-          else if (act === "whatsapp") renderWhatsAppDrafterCard({ scenario: "fee" });
         });
 
         document.getElementById("btn-agent-voice")?.addEventListener("click", () => {
