@@ -2547,7 +2547,10 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       document.getElementById("header-month-pill")?.classList.add("hidden");
       document.getElementById("btn-open-tuition")?.classList.add("hidden");
       document.getElementById("btn-open-agent")?.classList.remove("md:inline-flex");
-      if (typeof ClassTrackAgent !== "undefined") ClassTrackAgent.close();
+      if (typeof ClassTrackAgent !== "undefined") {
+        ClassTrackAgent.resetMemory();
+        ClassTrackAgent.close();
+      }
 
       renderAuthSection();
       updateConnectionStatusUI();
@@ -5700,16 +5703,54 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         "is", "are", "was", "were", "with", "from", "into", "them", "they", "those", "these", "low", "below",
         "less", "under", "kam", "zyada", "more", "above", "percent", "percentage", "pct", "sno", "number", "no",
         "phone", "mobile", "contact", "parent", "parents", "name", "naam", "info", "profile", "drawer", "status",
-        "update", "change", "set", "lagao", "laga", "sabko", "inko", "unko", "iski", "uska", "uski", "unhe",
-        "id", "him", "her", "his", "their", "my", "our", "defaulter", "defaulters", "risk", "consecutive"
+        "update", "change", "set", "lagao", "laga", "sabko", "inko", "unko", "iski", "uska", "uski", "uske", "usko", "unhe", "unki", "unka", "unke",
+        "id", "him", "her", "his", "their", "my", "our", "defaulter", "defaulters", "risk", "consecutive",
+        "sabse", "highest", "lowest", "best", "worst", "topper", "top", "compare", "comparison", "versus",
+        "wise", "breakdown", "unmarked", "kya", "kab", "kaise", "kahan", "father", "mother", "guardian",
+        "mummy", "papa", "dalo", "daalo", "undo", "wapas", "revert", "help", "sakte", "bhai", "saare", "sara",
+        "only", "sirf", "holiday", "holidays", "details", "detail", "full", "aajkal", "abhi", "bta", "btao"
       ]);
 
-      const PREDICATE_RE = /\b(absent|present|leave|chutti|chhutti|haazir|hazir|paid|pending|partial|jama|due|unpaid|mark|karo|kardo|kar\s+do|hain|hai|clear|unmark|hatao|kholo|khol|open|bhejo|send|draft|export|download|dikhao|batao|show|switch|change|filter|delete|remove|add|register)\b/i;
-      const NEW_INTENT_RE = /^(baaki|baki|rest|other|others|remaining|receipt|slip|whatsapp|wa\b|bhejo|send|draft|export|download|backup|open|kholo|show|dikhao|batao|switch|change|mark|add|naya|new|delete|remove|update|filter|clear|unmark|report|briefing|audit|check|absentees?|defaulters?|low|pending|total|collection|fee\b|fees\b)/i;
+      const TYPO_ASR_MAP = [
+        [/\b(atendence|attendnce|attndnce|attandance|hazri|hajri)\b/gi, "attendance"],
+        [/\b(panding|pendng|pendin)\b/gi, "pending"],
+        [/\b(paidd|payed)\b/gi, "paid"],
+        [/\b(reciept|resipt|receit|recipt)\b/gi, "receipt"],
+        [/\b(whatsap|watsapp|whtsap|watsap|whastapp)\b/gi, "whatsapp"],
+        [/\b(brifing|brefing)\b/gi, "briefing"],
+        [/\b(defolter|defolters)\b/gi, "defaulter"],
+        [/\b(bacth|bach)\b/gi, "batch"],
+        [/\b(stuent|studnt|studnts)\b/gi, "student"],
+        [/\b(feesh|fes|fee's)\b/gi, "fee"],
+        [/\b(dashvin|dasvi|daswi)\b/gi, "class 10"],
+        [/\b(barahvin|barvi|barwi|baahrvi)\b/gi, "class 12"],
+        [/\b(gyarahvin|gyarvi|gyarwi)\b/gi, "class 11"],
+        [/\b(nauvi|nauwi)\b/gi, "class 9"],
+        [/\b(numbr|no\.|phn)\b/gi, "phone"],
+        [/\b(class|cls|std)\s+twelve\b/gi, "class 12"],
+        [/\b(class|cls|std)\s+eleven\b/gi, "class 11"],
+        [/\b(class|cls|std)\s+ten\b/gi, "class 10"],
+        [/\b(class|cls|std)\s+nine\b/gi, "class 9"],
+        [/\b(class|cls|std)\s+eight\b/gi, "class 8"],
+        [/\bdedh\s*haza+r\b/gi, "1500"],
+        [/\bdo\s*haza+r\b/gi, "2000"],
+        [/\bteen\s*haza+r\b/gi, "3000"],
+        [/\bek\s*haza+r\b/gi, "1000"],
+        [/\bpaanch\s*sau\b|\bpanch\s*sau\b/gi, "500"],
+        [/\btwo\s+thousand\b/gi, "2000"],
+        [/\bone\s+thousand\s+five\s+hundred\b/gi, "1500"],
+        [/\bone\s+thousand\b/gi, "1000"],
+        [/\bfive\s+hundred\b/gi, "500"],
+        [/\b(\d+(?:\.\d+)?)\s*k\b/gi, (_, n) => String(Math.round(Number(n) * 1000))]
+      ];
+
+      const PREDICATE_RE = /\b(absent|present|leave|chutti|chhutti|haazir|hazir|paid|pending|partial|jama|due|unpaid|mark|karo|kardo|kar\s+do|dalo|daalo|hain|hai|clear|unmark|hatao|kholo|khol|open|bhejo|send|draft|export|download|dikhao|batao|show|switch|change|filter|delete|remove|add|register|holiday)\b/i;
+      const NEW_INTENT_RE = /^(baaki|baki|rest|other|others|remaining|receipt|slip|whatsapp|wa\b|bhejo|send|draft|export|download|backup|open|kholo|show|dikhao|batao|switch|change|mark|add|naya|new|delete|remove|update|filter|clear|unmark|report|briefing|audit|check|absentees?|defaulters?|low|pending|total|collection|fee\b|fees\b|holiday|undo|compare)/i;
 
       function normalizeText(raw) {
         let s = String(raw || "").trim();
         DEVANAGARI_MAP.forEach(([re, rep]) => { s = s.replace(re, ` ${rep} `); });
+        TYPO_ASR_MAP.forEach(([re, rep]) => { s = s.replace(re, rep); });
         return s.replace(/\s+/g, " ").trim();
       }
 
@@ -5838,7 +5879,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           });
           if (hits > 0 && bTokens.length > 0) {
             const score = hits / bTokens.length;
-            if (score >= 0.5 && score > bestScore && /\bbatch\b|morning|evening|afternoon|weekend|maths|science|foundation/i.test(lower)) {
+            if (score >= 0.5 && score > bestScore && /\bbatch|batches|morning|evening|afternoon|weekend|maths|science|foundation|doubt\b/i.test(lower)) {
               bestScore = score;
               best = { id, batch: b };
             }
@@ -6438,6 +6479,57 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       const pendingPlans = new Map();
       let planCounter = 1;
       let initialized = false;
+      const memory = {
+        lastStudentIds: [],
+        lastQueryResultIds: [],
+        lastClass: null,
+        lastBatchId: null,
+        lastYearMonth: null,
+        lastDay: null,
+        lastIntent: null,
+        lastUndoFn: null,
+        lastUndoLabel: ""
+      };
+
+      function resetMemory() {
+        memory.lastStudentIds = [];
+        memory.lastQueryResultIds = [];
+        memory.lastClass = null;
+        memory.lastBatchId = null;
+        memory.lastYearMonth = null;
+        memory.lastDay = null;
+        memory.lastIntent = null;
+        memory.lastUndoFn = null;
+        memory.lastUndoLabel = "";
+      }
+
+      function appendFollowUpChips(chips = []) {
+        if (!chips || !chips.length) return;
+        const node = appendMessageHTML(`
+          <div class="agent-msg-in flex flex-wrap gap-1.5 pl-1">
+            ${chips.map((c, i) => `<button type="button" data-followup-idx="${i}" class="glass-pill px-2.5 py-1 rounded-full text-[10px] font-semibold text-sky-200 hover:text-white hover:bg-sky-500/20 border border-sky-400/25 active:scale-95 transition-all">${escapeHtml(c.label)}</button>`).join("")}
+          </div>`);
+        node?.querySelectorAll("[data-followup-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = chips[Number(btn.dataset.followupIdx)];
+            if (item?.onClick) item.onClick();
+            else if (item?.prompt) processCommand(item.prompt);
+          });
+        });
+      }
+
+      function resolvePronounStudents(lower) {
+        const hasPlural = /\b(unko|unki|unka|unke|unhe|inko|inki|inhe|in\s+sab|sabko|them|these|those|they)\b/i.test(lower);
+        const hasSingular = /\b(uska|uski|uske|usko|use|iski|isko|ise|his|her|him|he|she|wo|woh)\b/i.test(lower);
+        if (hasPlural && (memory.lastQueryResultIds.length || memory.lastStudentIds.length)) {
+          const ids = memory.lastQueryResultIds.length ? memory.lastQueryResultIds : memory.lastStudentIds;
+          return { ids: ids.filter(id => Boolean(state.students[id])), usedPronoun: "plural" };
+        }
+        if (hasSingular && memory.lastStudentIds.length) {
+          return { ids: [memory.lastStudentIds[0]].filter(id => Boolean(state.students[id])), usedPronoun: "singular" };
+        }
+        return { ids: [], usedPronoun: null };
+      }
 
       function setTrace(text, elapsedMs) {
         const bar = document.getElementById("agent-trace-bar");
@@ -6851,6 +6943,28 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                   </div>`).join("")}
               </div>`;
           }
+          if (act.type === "toggle_holiday") {
+            return `
+              <div class="space-y-1">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-violet-300">Holiday Marker • ${escapeHtml(getMonthLabel(act.yearMonth, true))}</p>
+                <div class="flex items-center justify-between py-1.5 px-2.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-[11px]">
+                  <span class="font-semibold text-white">Day ${act.day}</span>
+                  <span class="font-mono"><span class="text-slate-400">${act.oldHoliday ? "Holiday (H)" : "Working Day"}</span> <span class="text-slate-500">&rarr;</span> <span class="${act.newHoliday ? "text-violet-300" : "text-emerald-300"} font-bold">${act.newHoliday ? "Holiday (H)" : "Working Day"}</span></span>
+                </div>
+              </div>`;
+          }
+          if (act.type === "assign_batch") {
+            const bName = state.batches[act.batchId]?.name || act.batchId;
+            return `
+              <div class="space-y-1">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-violet-300">Batch Enrollment • ${escapeHtml(bName)}</p>
+                ${act.items.map(it => `
+                  <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-[11px]">
+                    <span class="font-semibold text-white truncate">${escapeHtml(it.name)}</span>
+                    <span class="font-mono text-[10px] text-sky-200 shrink-0">${it.remove ? "Remove from" : "Add to"} ${escapeHtml(bName)}</span>
+                  </div>`).join("")}
+              </div>`;
+          }
           return "";
         }).join("");
 
@@ -6904,6 +7018,8 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           attendanceCells: [],   // { ym, sid, day, prevOverall, batchId, prevBatch }
           feeEntries: [],        // { sid, ym, prevRaw }
           addedStudentIds: [],   // sid
+          holidayChanges: [],    // { ym, day, prev }
+          batchChanges: [],      // { sid, prevBatches }
           rtdbUpdates: {}
         };
         const rtdbUpdates = {};
@@ -6979,6 +7095,25 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
               rollback.addedStudentIds.push(sid);
               rtdbUpdates[`attendance/${uid}/students/${sid}`] = rec;
             });
+          } else if (act.type === "toggle_holiday") {
+            const ym = act.yearMonth;
+            if (state.activeYearMonth !== ym) setMonthAndYear(ym);
+            rollback.holidayChanges.push({ ym, day: act.day, prev: Boolean(state.holidays[act.day]) });
+            if (act.newHoliday) state.holidays[act.day] = true;
+            else delete state.holidays[act.day];
+            rtdbUpdates[`attendance/${uid}/holidays/${ym}/${act.day}`] = act.newHoliday ? true : null;
+          } else if (act.type === "assign_batch") {
+            act.items.forEach(it => {
+              const st = state.students[it.studentId];
+              if (!st) return;
+              const prevBatches = Array.isArray(st.batches) ? [...st.batches] : [];
+              rollback.batchChanges.push({ sid: it.studentId, prevBatches });
+              const nextBatches = it.remove
+                ? prevBatches.filter(b => b !== act.batchId)
+                : Array.from(new Set([...prevBatches, act.batchId]));
+              st.batches = nextBatches;
+              rtdbUpdates[`attendance/${uid}/students/${it.studentId}/batches`] = nextBatches.length ? nextBatches : null;
+            });
           }
         }
 
@@ -7040,6 +7175,16 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             delete state.students[sid];
             undoUpdates[`attendance/${uid}/students/${sid}`] = null;
           });
+          rollback.holidayChanges.forEach(({ ym, day, prev }) => {
+            if (prev) state.holidays[day] = true;
+            else delete state.holidays[day];
+            undoUpdates[`attendance/${uid}/holidays/${ym}/${day}`] = prev ? true : null;
+          });
+          rollback.batchChanges.forEach(({ sid, prevBatches }) => {
+            const st = state.students[sid];
+            if (st) st.batches = prevBatches;
+            undoUpdates[`attendance/${uid}/students/${sid}/batches`] = prevBatches.length ? prevBatches : null;
+          });
 
           if (state.isDemoMode) {
             saveDemoState();
@@ -7055,9 +7200,13 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           if (state.activeDrawerStudentId && state.students[state.activeDrawerStudentId]) {
             renderStudentDrawerContent(state.activeDrawerStudentId);
           }
+          memory.lastUndoFn = null;
+          memory.lastUndoLabel = "";
           showToast("Agent changes undone", "info");
         };
 
+        memory.lastUndoFn = undoFn;
+        memory.lastUndoLabel = plan.title;
         showToast(`${plan.title} applied`, "success", 6000, undoFn);
 
         // Run chained Tier 1 post-approve actions (e.g., open receipt after fee paid!)
@@ -7068,7 +7217,192 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         }
       }
 
-      // Main Agent Orchestrator (Parse -> Plan -> Execute 3-Tier Loop) --------
+      // Rich Intelligence Cards: Student Detail, Rankings, Modes, Comparison, Help
+      function renderStudentDetailCard(studentId, ym = state.activeYearMonth) {
+        const s = state.students[studentId];
+        if (!s) return;
+        const fee = normalizeFeeRecord(s.feeStatus?.[ym], s.feeAmount);
+        const st = WhatsAppDrafter.getStudentMonthStats(studentId, ym);
+        const batches = getStudentBatches(s);
+        const feeBadgeCls = fee.status === "Paid"
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35"
+          : fee.status === "Partial"
+            ? "bg-amber-500/20 text-amber-200 border-amber-400/35"
+            : "bg-rose-500/20 text-rose-300 border-rose-400/35";
+        const attColor = st.pct >= 75 ? "text-emerald-300" : st.pct >= 50 ? "text-amber-300" : "text-rose-300";
+
+        const node = appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-3 border-sky-400/30">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="squircle w-10 h-10 bg-gradient-to-br ${getAvatarGradient(s.name)} text-white font-bold text-xs flex items-center justify-center shrink-0">${getInitials(s.name)}</div>
+                <div class="min-w-0">
+                  <h4 class="font-display font-bold text-sm text-white truncate">${escapeHtml(s.name)}</h4>
+                  <p class="text-[10px] text-slate-400 font-mono">#${s.sNo || "-"} • ${escapeHtml(s.studentClass || "Class 10")} • ${escapeHtml(getMonthLabel(ym, true))}</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${feeBadgeCls}">${escapeHtml(fee.status)}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="rounded-xl p-2 bg-white/[0.04] border border-white/[0.08]">
+                <p class="text-[9px] text-slate-400 uppercase font-semibold">Attendance</p>
+                <p class="font-mono font-bold text-sm ${attColor} tabular-nums">${st.total > 0 ? `${st.pct}%` : "No data"}</p>
+                <p class="text-[10px] text-slate-400 font-mono">${st.p}P ${st.a}A ${st.l}L${st.neededPresent > 0 ? ` • Need ${st.neededPresent}P` : ""}</p>
+              </div>
+              <div class="rounded-xl p-2 bg-white/[0.04] border border-white/[0.08]">
+                <p class="text-[9px] text-slate-400 uppercase font-semibold">Fees (${escapeHtml(getMonthLabel(ym, true))})</p>
+                <p class="font-mono font-bold text-sm text-white tabular-nums">${formatCurrency(fee.paidAmount)} / ${formatCurrency(fee.totalFee)}</p>
+                <p class="text-[10px] ${fee.balanceDue > 0 ? "text-rose-300" : "text-emerald-300"} font-mono">${fee.balanceDue > 0 ? `Due ${formatCurrency(fee.balanceDue)}` : "Cleared"}${fee.paymentMode ? ` • ${escapeHtml(fee.paymentMode)}` : ""}</p>
+              </div>
+            </div>
+
+            <div class="space-y-1 text-[11px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">Phone:</span>
+                <a href="tel:${escapeHtml(s.phone || "")}" class="font-mono text-sky-300 hover:underline tabular-nums">${escapeHtml(s.phone || "Not saved")}</a>
+              </div>
+              ${s.parentName ? `<div class="flex items-center justify-between gap-2"><span class="text-slate-400">Parent:</span><span class="text-slate-200 font-medium truncate">${escapeHtml(s.parentName)}</span></div>` : ""}
+              <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                <span class="text-slate-400 mr-1">Batches (${batches.length}):</span>
+                ${batches.length ? batches.map(b => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${getBatchColorClasses(b.color).pill}">${escapeHtml(b.name)}</span>`).join("") : `<span class="text-slate-500 text-[10px]">None assigned</span>`}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-white/[0.08]">
+              <button type="button" data-sd-profile="${escapeHtml(studentId)}" class="glass-pill px-2.5 py-1 rounded-full text-[10px] font-semibold text-white">Profile</button>
+              <button type="button" data-sd-receipt="${escapeHtml(studentId)}" class="glass-pill px-2.5 py-1 rounded-full text-[10px] font-semibold text-sky-200">Slip</button>
+              <button type="button" data-sd-fee="${escapeHtml(studentId)}" class="glass-pill px-2.5 py-1 rounded-full text-[10px] font-semibold text-amber-200">Edit Fee</button>
+              <button type="button" data-sd-wa="${escapeHtml(studentId)}" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">Draft WA</button>
+            </div>
+          </div>`);
+
+        node?.querySelector("[data-sd-profile]")?.addEventListener("click", () => openStudentProfileDrawer(studentId));
+        node?.querySelector("[data-sd-receipt]")?.addEventListener("click", () => openReceiptModal(studentId, ym));
+        node?.querySelector("[data-sd-fee]")?.addEventListener("click", () => openFeeModal(studentId, ym));
+        node?.querySelector("[data-sd-wa]")?.addEventListener("click", () => renderWhatsAppDrafterCard({ studentId, scenario: fee.balanceDue > 0 ? "fee" : (st.pct < 75 && st.total > 0 ? "low_attendance" : "monthly") }));
+
+        const chips = [];
+        if (fee.balanceDue > 0) chips.push({ label: "Uski fee paid mark karo", prompt: "Uski fee paid mark karo" });
+        chips.push({ label: "Uska receipt kholo", prompt: "Uska receipt kholo" });
+        if (st.total > 0 && st.pct < 75) chips.push({ label: "Low-att alert draft", onClick: () => renderWhatsAppDrafterCard({ studentId, scenario: "low_attendance" }) });
+        appendFollowUpChips(chips);
+      }
+
+      function renderPaymentModeCard(ym = state.activeYearMonth) {
+        const modes = { UPI: { amt: 0, count: 0, cls: "from-sky-400 to-blue-500" }, Cash: { amt: 0, count: 0, cls: "from-emerald-400 to-teal-500" }, Bank: { amt: 0, count: 0, cls: "from-violet-400 to-purple-500" }, Other: { amt: 0, count: 0, cls: "from-amber-400 to-orange-500" } };
+        let total = 0;
+        Object.values(state.students).forEach(s => {
+          const f = normalizeFeeRecord(s.feeStatus?.[ym], s.feeAmount);
+          if (f.paidAmount > 0) {
+            const key = modes[f.paymentMode] ? f.paymentMode : "Other";
+            modes[key].amt += f.paidAmount;
+            modes[key].count++;
+            total += f.paidAmount;
+          }
+        });
+        appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-sm text-white">Payment Mode Breakdown</h4>
+              <span class="font-mono text-xs font-bold text-emerald-300 tabular-nums">${formatCurrency(total)}</span>
+            </div>
+            <p class="text-[10px] text-slate-400">${escapeHtml(getMonthLabel(ym))}</p>
+            <div class="space-y-2">
+              ${Object.entries(modes).filter(([k, v]) => k !== "Other" || v.amt > 0).map(([mode, v]) => {
+                const pct = total > 0 ? Math.round((v.amt / total) * 100) : 0;
+                return `
+                  <div class="space-y-1 text-[11px] tabular-nums">
+                    <div class="flex justify-between">
+                      <span class="font-semibold text-white">${escapeHtml(mode)} <span class="text-slate-400 font-normal">(${v.count})</span></span>
+                      <span class="font-mono text-slate-200">${formatCurrency(v.amt)} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r ${v.cls}" style="width:${pct}%"></div>
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>`);
+      }
+
+      function renderComparisonCard(mode = "class", ym = state.activeYearMonth) {
+        const groups = mode === "batch"
+          ? getSortedBatchesList().map(([id, b]) => ({
+              label: b.name,
+              entries: Object.entries(state.students).filter(([, s]) => getStudentBatchIds(s).includes(id)),
+              batchId: id
+            }))
+          : getSortedClassesList()
+              .map(cls => ({
+                label: cls,
+                entries: Object.entries(state.students).filter(([, s]) => (s.studentClass || "Class 10") === cls),
+                batchId: "all"
+              }))
+              .filter(g => g.entries.length > 0);
+
+        const daysInMo = getDaysInMonth(ym);
+        const rowsHtml = groups.length ? groups.map(g => {
+          let collected = 0, pending = 0, p = 0, tot = 0;
+          g.entries.forEach(([id, s]) => {
+            const f = normalizeFeeRecord(s.feeStatus?.[ym], s.feeAmount);
+            collected += f.paidAmount;
+            pending += f.balanceDue;
+            for (let d = 1; d <= daysInMo; d++) {
+              if (state.holidays[d]) continue;
+              const v = getAttendanceCellValue(id, d, g.batchId, state.attendance, state.batchAttendance, s);
+              if (v === "P") { p++; tot++; }
+              else if (v === "A" || v === "L") tot++;
+            }
+          });
+          const attPct = tot > 0 ? Math.round((p / tot) * 100) : 0;
+          const feePct = (collected + pending) > 0 ? Math.round((collected / (collected + pending)) * 100) : 0;
+          return `
+            <div class="rounded-2xl p-2.5 bg-white/[0.04] border border-white/[0.08] space-y-1.5 text-[11px] tabular-nums">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white">${escapeHtml(g.label)} <span class="text-slate-400 font-normal">(${g.entries.length} students)</span></span>
+                <span class="font-mono text-sky-300 font-bold">${attPct}% att</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono">
+                <span class="text-emerald-300">Paid: ${formatCurrency(collected)} (${feePct}%)</span>
+                <span class="text-rose-300">Due: ${formatCurrency(pending)}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400" style="width:${feePct}%"></div>
+              </div>
+            </div>`;
+        }).join("") : `<p class="text-[11px] text-slate-400">No ${mode === "batch" ? "batches" : "classes"} with students found.</p>`;
+
+        appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-2.5">
+            <h4 class="font-display font-bold text-sm text-white">${mode === "batch" ? "Batch-wise Overview" : "Class-wise Comparison"}</h4>
+            <p class="text-[10px] text-slate-400">${escapeHtml(getMonthLabel(ym))}</p>
+            <div class="space-y-2">${rowsHtml}</div>
+          </div>`);
+      }
+
+      function renderHelpCard() {
+        const examples = [
+          "Daily Briefing",
+          "Aarav aur Kabir absent, baaki Class 10 present",
+          "Diya ki fee paid mark karo aur receipt kholo",
+          "Class 12 mein kiski fee pending hai?",
+          "Sabse kam attendance kiski hai?",
+          "UPI vs Cash breakdown",
+          "Class wise report",
+          "Batch wise overview",
+          "Aaj kaun absent hai?",
+          "Aarav ka phone aur batch details"
+        ];
+        appendMessageHTML(`
+          <div class="agent-msg-in glass-card rounded-[22px] p-3.5 space-y-2">
+            <h4 class="font-display font-bold text-sm text-white">What I Can Do (100% Local)</h4>
+            <p class="text-[11px] text-slate-300">I remember context across turns — try asking <em>"Class 12 mein kiski fee pending hai?"</em> then <em>"aur Class 10 ka?"</em> or <em>"unko WhatsApp draft karo"</em>.</p>
+          </div>`);
+        appendFollowUpChips(examples.map(q => ({ label: q, prompt: q })));
+      }
+
+      // Main Agent Orchestrator (Parse -> Memory -> Plan -> 3-Tier Loop) ----
       function processCommand(rawText) {
         const text = String(rawText || "").trim();
         if (!text) return;
@@ -7080,6 +7414,62 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         const t0 = performance.now();
         appendUserBubble(text);
 
+        const normalizedFull = AgentNLU.normalizeText(text);
+        const lowerFull = normalizedFull.toLowerCase();
+
+        // Direct chat Undo shortcut
+        if (/^(undo|wapas\s*karo|wapas|revert|last\s*action\s*undo|pichla\s*undo)\b/i.test(lowerFull)) {
+          if (typeof memory.lastUndoFn === "function") {
+            const label = memory.lastUndoLabel;
+            memory.lastUndoFn();
+            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-sky-200 text-xs font-semibold">↩ Undid: ${escapeHtml(label)}</div>`);
+            setTrace("undo_last_action", performance.now() - t0);
+          } else {
+            appendMessageHTML(`<div class="agent-msg-in glass-card rounded-[18px] p-3 text-slate-300 text-xs">No recent agent write action available to undo.</div>`);
+            setTrace("undo(none)", performance.now() - t0);
+          }
+          return;
+        }
+
+        // Help shortcut
+        if (/^(help|commands|kya\s*kar\s*sakte\s*ho|examples?|guide|\?)\b/i.test(lowerFull)) {
+          renderHelpCard();
+          setTrace("show_help", performance.now() - t0);
+          return;
+        }
+
+        // Ellipsis follow-up detection (e.g., "aur Class 10 ka?", "Class 10?", "last month?")
+        const isShortFollowUp = normalizedFull.split(/\s+/).length <= 5 && memory.lastIntent &&
+          !/\b(absent|present|leave|paid|mark|add|delete|receipt|whatsapp|briefing|audit|holiday|export|backup)\b/i.test(lowerFull);
+        if (isShortFollowUp) {
+          const fCls = AgentNLU.extractClass(normalizedFull);
+          const fBat = AgentNLU.extractBatch(normalizedFull);
+          const fDate = AgentNLU.extractDateAndMonth(normalizedFull, memory.lastYearMonth || state.activeYearMonth);
+          if (fCls || fBat || fDate.explicit) {
+            const scopeCls = fCls || memory.lastClass || "";
+            const scopeBat = fBat ? fBat.batch.name : "";
+            const monthPhrase = fDate.yearMonth ? ` ${getMonthLabel(fDate.yearMonth)}` : "";
+            let rewritten = "";
+            if (memory.lastIntent === "pending_fees") rewritten = `${scopeCls} ${scopeBat}${monthPhrase} mein kiski fee pending hai?`;
+            else if (memory.lastIntent === "low_attendance") rewritten = `${scopeCls} ${scopeBat}${monthPhrase} low attendance 75%`;
+            else if (memory.lastIntent === "collection") rewritten = `${scopeCls} ${scopeBat}${monthPhrase} total collection summary`;
+            else if (memory.lastIntent === "briefing") rewritten = `${scopeCls} ${scopeBat}${monthPhrase} daily briefing`;
+            else if (memory.lastIntent === "absent_list") rewritten = `${scopeCls} ${scopeBat}${monthPhrase} aaj kaun absent hai`;
+            if (rewritten) {
+              setTrace(`Follow-up (${memory.lastIntent}) → ${scopeCls || scopeBat || monthPhrase.trim()}`, performance.now() - t0);
+              const prevTag = memory.lastIntent;
+              // Recurse cleanly by reusing rewritten command silently without double user bubble
+              const origAppend = appendUserBubble;
+              const inner = processCommandInternal(rewritten.trim(), t0, `Memory(${prevTag}) • `);
+              return inner;
+            }
+          }
+        }
+
+        return processCommandInternal(text, t0, "");
+      }
+
+      function processCommandInternal(text, t0, tracePrefix = "") {
         const clauses = AgentNLU.splitClauses(text);
         const ctx = {
           yearMonth: state.activeYearMonth,
@@ -7087,7 +7477,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           activeClass: null,
           activeBatch: null,
           lastStudentIds: [],
-          assignedAttendance: {} // { day: { sid: mark } }
+          assignedAttendance: {}
         };
 
         const tier2Actions = [];
@@ -7120,25 +7510,81 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
           const bat = AgentNLU.extractBatch(clause);
           if (bat) ctx.activeBatch = bat;
 
+          // Resolve pronouns if no explicit student matched
+          const pronounRes = resolvePronounStudents(lower);
+
+          // 0. Payment Mode Breakdown (UPI / Cash / Bank)
+          if (/\b(upi|cash|bank|payment\s*mode|modes?)\b/i.test(lower) && /\b(kitn[aei]|breakdown|report|total|collect|summary|vs|show|dikhao|batao)\b/i.test(lower)) {
+            renderPaymentModeCard(ctx.yearMonth);
+            traceTags.push("payment_modes");
+            memory.lastIntent = "collection";
+            handledAnything = true;
+            continue;
+          }
+
+          // 0b. Class-wise / Batch-wise Comparison
+          if (/\b(compare|comparison|class\s*wise|batch\s*wise|batches?\s+dikhao|all\s+batches|batch\s+overview|batch\s+report|class\s+report)\b/i.test(lower)) {
+            const isBatch = /\bbatch/i.test(lower);
+            renderComparisonCard(isBatch ? "batch" : "class", ctx.yearMonth);
+            traceTags.push(isBatch ? "compare_batches" : "compare_classes");
+            handledAnything = true;
+            continue;
+          }
+
+          // 0c. Holiday Toggle (Tier 2 Approval)
+          if (/\bholiday\b/i.test(lower) || (/\bchutti|chhutti\b/i.test(lower) && !AgentNLU.matchStudents(clause).matches.length && dateInfo.explicit)) {
+            const removeHol = /\b(hatao|remove|unmark|cancel|working|off\s*nahi)\b/i.test(lower);
+            const targetDay = ctx.day;
+            const targetYM = ctx.yearMonth;
+            const oldHoliday = Boolean(state.holidays[targetDay]);
+            tier2Actions.push({ type: "toggle_holiday", yearMonth: targetYM, day: targetDay, oldHoliday, newHoliday: !removeHol });
+            traceTags.push(`toggle_holiday(D${targetDay})`);
+            handledAnything = true;
+            continue;
+          }
+
+          // 0d. Assign / Remove Student Batch (Tier 2 Approval)
+          if (bat && /\b(batch\s*mein|batch\s*me|batch\s*add|batch\s*assign|add\s+to\s+batch|assign|dalo|daalo|remove\s+from)\b/i.test(lower)) {
+            const sm = AgentNLU.matchStudents(clause);
+            const targets = sm.matches.length ? sm.matches.map(m => m.id) : pronounRes.ids;
+            if (targets.length) {
+              const isRemove = /\b(remove|hatao|nikalo)\b/i.test(lower);
+              const items = targets.map(sid => {
+                matchedStudentNames.add(state.students[sid]?.name || sid);
+                return { studentId: sid, name: state.students[sid]?.name || sid, remove: isRemove };
+              });
+              tier2Actions.push({ type: "assign_batch", batchId: bat.id, items });
+              memory.lastStudentIds = targets;
+              memory.lastBatchId = bat.id;
+              traceTags.push(`assign_batch(${items.length})`);
+              handledAnything = true;
+              continue;
+            }
+          }
+
           // 1. Briefing / Audit (Tier 1)
-          if (/\b(briefing|audit|daily\s*brief|register\s*check|check\s*register|insights?|analytics|report\s*do|give\s*report|summary)\b/i.test(lower) &&
-              !/\b(fee\s*summary|collection)\b/i.test(lower)) {
+          if (/\b(briefing|audit|daily\s*brief|register\s*check|check\s*register|insights?|analytics|report\s*do|give\s*report|overall\s*report|summary)\b/i.test(lower) &&
+              !/\b(fee\s*summary|collection)\b/i.test(lower) && !AgentNLU.matchStudents(clause).matches.length) {
             const rep = RegisterAnalyst.analyze(ctx.yearMonth, cls || "all", bat?.id || "all");
             renderBriefingCard(rep);
+            memory.lastIntent = "briefing";
+            memory.lastClass = cls;
+            memory.lastBatchId = bat?.id || null;
+            memory.lastYearMonth = ctx.yearMonth;
             traceTags.push("analyze_register");
             handledAnything = true;
             continue;
           }
 
           // 2. Delete Student (Tier 3 Destructive Lock)
-          if (/\b(delete|remove)\b/i.test(lower) && !/\b(holiday|filter)\b/i.test(lower)) {
+          if (/\b(delete|remove)\b/i.test(lower) && !/\b(holiday|filter|batch)\b/i.test(lower)) {
             const sm = AgentNLU.matchStudents(clause);
             if (sm.ambiguous.length) {
               renderDisambiguationCard(text, sm.ambiguous[0]);
               handledAnything = true;
               continue;
             }
-            const targetId = sm.matches[0]?.id || ctx.lastStudentIds[0];
+            const targetId = sm.matches[0]?.id || pronounRes.ids[0] || ctx.lastStudentIds[0];
             if (targetId && state.students[targetId]) {
               traceTags.push("delete_student(locked)");
               appendMessageHTML(`
@@ -7196,14 +7642,15 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             continue;
           }
 
-          // 5. Open Receipt (Tier 1 — chains after Tier 2 fee update if present!)
+          // 5. Open Receipt (Tier 1 — chains after Tier 2 fee update!)
           if (/\b(receipt|slip|voucher|bill)\b/i.test(lower) && /\b(kholo|khol|open|show|dikhao|print|de)\b|receipt$/i.test(lower)) {
             const sm = AgentNLU.matchStudents(clause);
-            const targetId = sm.matches[0]?.id || ctx.lastStudentIds[0];
+            const targetId = sm.matches[0]?.id || ctx.lastStudentIds[0] || pronounRes.ids[0] || memory.lastStudentIds[0];
             if (targetId && state.students[targetId]) {
               const targetYM = ctx.yearMonth;
               const sName = state.students[targetId].name;
               matchedStudentNames.add(sName);
+              memory.lastStudentIds = [targetId];
               const hasFeeWrite = tier2Actions.some(a => a.type === "update_fee_status" && a.items.some(i => i.studentId === targetId));
               if (hasFeeWrite) {
                 postApproveActions.push({
@@ -7232,27 +7679,166 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             const lang = /\bhindi\b/i.test(lower) ? "hindi" : /\benglish\b/i.test(lower) ? "english" : "hinglish";
             const tone = /\bformal\b/i.test(lower) ? "formal" : /\b(firm|strict|urgent)\b/i.test(lower) ? "firm" : "polite";
 
-            const targetId = sm.matches[0]?.id || (scenario === "absent" && ctx.lastStudentIds[0]) || ctx.lastStudentIds[0] || null;
+            const targetId = sm.matches[0]?.id || ctx.lastStudentIds[0] || pronounRes.ids[0] || memory.lastStudentIds[0] || null;
             renderWhatsAppDrafterCard({ studentId: targetId, scenario, language: lang, tone });
             traceTags.push(`draft_whatsapp(${scenario})`);
             handledAnything = true;
             continue;
           }
 
+          // 6b. Rankings & Extremes ("sabse kam attendance", "topper", "sabse zyada fee due")
+          if (/\b(sabse\s*(?:kam|zyada|jyada|acchi|kharab)|highest|lowest|worst|best|topper|top\s*defaulter|most\s*absent)\b/i.test(lower)) {
+            const scopeEntries = Object.entries(state.students)
+              .filter(([, s]) => (!cls || (s.studentClass || "Class 10") === cls) && (!bat || getStudentBatchIds(s).includes(bat.id)));
+
+            if (/\b(fee|fees|due|pending|baaki|baki|defaulter)\b/i.test(lower)) {
+              const ranked = scopeEntries.map(([id, s]) => ({ id, s, fee: normalizeFeeRecord(s.feeStatus?.[ctx.yearMonth], s.feeAmount) }))
+                .filter(x => x.fee.balanceDue > 0)
+                .sort((a, b) => b.fee.balanceDue - a.fee.balanceDue);
+              memory.lastQueryResultIds = ranked.map(x => x.id);
+              memory.lastStudentIds = ranked.length ? [ranked[0].id] : memory.lastStudentIds;
+              memory.lastIntent = "pending_fees";
+              renderQueryResultCard({
+                title: "Highest Fee Dues Ranking",
+                subtitle: `${cls || "All Classes"} • ${getMonthLabel(ctx.yearMonth, true)}`,
+                rows: ranked.map((x, idx) => ({
+                  id: x.id,
+                  title: `#${idx + 1} ${x.s.name} (${x.s.studentClass || "Class"})`,
+                  meta: `Status: ${x.fee.status} • Paid ${formatCurrency(x.fee.paidAmount)} / ${formatCurrency(x.fee.totalFee)}`,
+                  badge: `Due ${formatCurrency(x.fee.balanceDue)}`,
+                  badgeCls: "bg-rose-500/20 text-rose-300 border-rose-400/35",
+                  waAction: true, waScenario: "fee", receiptAction: true
+                })),
+                emptyText: "Zero pending fee dues!"
+              });
+              traceTags.push("rank_fee_dues");
+              handledAnything = true;
+              continue;
+            }
+
+            const wantHigh = /\b(zyada|jyada|acchi|best|topper|highest)\b/i.test(lower) && !/\babsent\b/i.test(lower);
+            const ranked = scopeEntries
+              .map(([id, s]) => ({ id, s, st: WhatsAppDrafter.getStudentMonthStats(id, ctx.yearMonth) }))
+              .filter(x => x.st.total > 0)
+              .sort((a, b) => wantHigh ? b.st.pct - a.st.pct : a.st.pct - b.st.pct);
+            memory.lastQueryResultIds = ranked.map(x => x.id);
+            memory.lastStudentIds = ranked.length ? [ranked[0].id] : memory.lastStudentIds;
+            renderQueryResultCard({
+              title: wantHigh ? "Top Attendance Ranking" : "Lowest Attendance Ranking",
+              subtitle: `${cls || "All Classes"} • ${getMonthLabel(ctx.yearMonth, true)}`,
+              rows: ranked.map((x, idx) => ({
+                id: x.id,
+                title: `#${idx + 1} ${x.s.name} (${x.s.studentClass || "Class"})`,
+                meta: `${x.st.p}P ${x.st.a}A ${x.st.l}L${!wantHigh && x.st.neededPresent > 0 ? ` • Needs ${x.st.neededPresent}P for 75%` : ""}`,
+                badge: `${x.st.pct}%`,
+                badgeCls: x.st.pct >= 75 ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35" : "bg-rose-500/20 text-rose-300 border-rose-400/35",
+                waAction: !wantHigh, waScenario: "low_attendance"
+              })),
+              emptyText: "No marked attendance records yet."
+            });
+            traceTags.push(wantHigh ? "rank_attendance(high)" : "rank_attendance(low)");
+            handledAnything = true;
+            continue;
+          }
+
+          // 6c. Student-Specific Deep Q&A ("Aarav ka phone number?", "Diya ka parent?", "Aarav ki attendance kitni hai?")
+          const isFeeWriteCue = /\b(mark|karo|kardo|kar\s+do|update|set|de\s*di|de\s*diya|jama\s*kar|bhar\s*di)\b/i.test(lower) && /\b(paid|pending|partial|jama)\b/i.test(lower);
+          const isAttWriteCue = /\b(mark|karo|kardo|kar\s+do|laga|lagao)\b/i.test(lower) && /\b(present|absent|leave|chutti|haazir|hazir)\b/i.test(lower);
+          const isSingleInfoQ = /\b(phone|mobile|contact|number|parent|papa|mummy|guardian|details?|detail|info|profile|summary|kitni\s+attendance|attendance\s+kitni|kitne\s+batch|kis\s+batch|kitni\s+fee\s+b[ao]?a?ki|fee\s+status|kitne\s+din\s+aay)\b/i.test(lower);
+          if (isSingleInfoQ && !isFeeWriteCue && !isAttWriteCue) {
+            const sm = AgentNLU.matchStudents(clause);
+            if (sm.ambiguous.length) {
+              renderDisambiguationCard(text, sm.ambiguous[0]);
+              handledAnything = true;
+              continue;
+            }
+            const targetId = sm.matches[0]?.id || pronounRes.ids[0];
+            if (targetId && state.students[targetId]) {
+              memory.lastStudentIds = [targetId];
+              memory.lastIntent = "student_detail";
+              matchedStudentNames.add(state.students[targetId].name);
+              renderStudentDetailCard(targetId, ctx.yearMonth);
+              traceTags.push(`query_student_detail(${state.students[targetId].name})`);
+              handledAnything = true;
+              continue;
+            }
+          }
+
+          // 6d. Day-Specific Attendance List ("aaj kaun absent hai?", "kal kaun absent tha?", "unmarked kaun hain?", "kitne bachche hain?")
+          const isCountQ = /\b(kitne\s+(?:bachch[ae]|students?)|total\s+(?:students?|bachch[ae]|strength))\b/i.test(lower);
+          if (isCountQ && !/\bfee|pending|collection\b/i.test(lower)) {
+            const pool = Object.entries(state.students)
+              .filter(([, s]) => (!cls || (s.studentClass || "Class 10") === cls) && (!bat || getStudentBatchIds(s).includes(bat.id)));
+            const scopeLbl = [cls || "All Classes", bat?.batch?.name].filter(Boolean).join(" • ");
+            memory.lastQueryResultIds = pool.map(([id]) => id);
+            renderQueryResultCard({
+              title: `Student Strength: ${pool.length}`,
+              subtitle: scopeLbl,
+              rows: pool.map(([id, s]) => ({
+                id,
+                title: `${s.name} (${s.studentClass || "Class"})`,
+                meta: `#${s.sNo || "-"} • ${getStudentBatches(s).map(b => b.name).join(", ") || "No batch"}`,
+                badge: `${getStudentBatchIds(s).length}B`,
+                badgeCls: "bg-violet-500/20 text-violet-200 border-violet-400/30"
+              })),
+              emptyText: `No students in ${scopeLbl}.`
+            });
+            traceTags.push(`query_count(${pool.length})`);
+            handledAnything = true;
+            continue;
+          }
+
+          if (/\b(kaun|kon|who|list|dikhao|batao|show)\b/i.test(lower) && /\b(absent|present|leave|unmarked|nahi\s*aay|aaye\s*hain)\b/i.test(lower) && !isAttWriteCue) {
+            const wantStatus = /\bunmarked\b/i.test(lower) ? "" : /\bleave|chutti\b/i.test(lower) ? "L" : /\bpresent|aaye\b/i.test(lower) ? "P" : "A";
+            const pool = Object.entries(state.students)
+              .filter(([, s]) => (!cls || (s.studentClass || "Class 10") === cls) && (!bat || getStudentBatchIds(s).includes(bat.id)))
+              .filter(([id, s]) => getAttendanceCellValue(id, ctx.day, bat?.id || "all", state.attendance, state.batchAttendance, s) === wantStatus);
+            const labelMap = { A: "Absent", P: "Present", L: "On Leave", "": "Unmarked" };
+            memory.lastQueryResultIds = pool.map(([id]) => id);
+            memory.lastIntent = wantStatus === "A" ? "absent_list" : "attendance_list";
+            memory.lastClass = cls;
+            memory.lastBatchId = bat?.id || null;
+            renderQueryResultCard({
+              title: `${labelMap[wantStatus]} Students • Day ${ctx.day}`,
+              subtitle: `${[cls || "All Classes", bat?.batch?.name].filter(Boolean).join(" • ")} • ${getMonthLabel(ctx.yearMonth, true)}`,
+              rows: pool.map(([id, s]) => ({
+                id,
+                title: `${s.name} (${s.studentClass || "Class"})`,
+                meta: s.phone || "No phone",
+                badge: wantStatus || "—",
+                badgeCls: wantStatus === "P" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35"
+                  : wantStatus === "A" ? "bg-rose-500/20 text-rose-300 border-rose-400/35"
+                  : "bg-amber-500/20 text-amber-200 border-amber-400/35",
+                waAction: wantStatus === "A", waScenario: "absent"
+              })),
+              emptyText: `No students marked ${labelMap[wantStatus]} on Day ${ctx.day}.`
+            });
+            if (pool.length && wantStatus === "A") {
+              appendFollowUpChips([{ label: "Draft Absent WhatsApp", onClick: () => renderWhatsAppDrafterCard({ studentId: pool[0][0], scenario: "absent" }) }]);
+            }
+            traceTags.push(`query_day_list(${labelMap[wantStatus]}:${pool.length})`);
+            handledAnything = true;
+            continue;
+          }
+
           // 7. Query Students: Pending/Partial/Paid Fees, Total Collection, Low Attendance (Tier 1)
           const isQuestion = /\b(kiski|kiska|kiske|kaun|kon|who|whose|kitna|kitni|kitne|which|list|dikhao|batao|show|pending\s+fees?\s+list|total\s+collection|collection|low\s+attendance|75%|<\s*\d+%)\b/i.test(lower);
-          const isFeeWriteCue = /\b(mark|karo|kardo|kar\s+do|update|set|de\s*di|de\s*diya|jama\s*kar|bhar\s*di)\b/i.test(lower) && /\b(paid|pending|partial|jama)\b/i.test(lower);
           if (isQuestion && !isFeeWriteCue) {
-            // 7a. Low Attendance Query
             if (/\b(attendance|attendence|kam|low|below|less|under|75|%)\b/i.test(lower)) {
               const thMatch = lower.match(/(\d{1,3})\s*%/);
               const threshold = thMatch ? Math.min(100, Math.max(10, Number(thMatch[1]))) : 75;
-              const rep = RegisterAnalyst.analyze(ctx.yearMonth, cls || "all", bat?.id || "all");
               const flagged = Object.entries(state.students)
                 .filter(([, s]) => (!cls || (s.studentClass || "Class 10") === cls) && (!bat || getStudentBatchIds(s).includes(bat.id)))
                 .map(([id, s]) => ({ id, s, st: WhatsAppDrafter.getStudentMonthStats(id, ctx.yearMonth) }))
                 .filter(x => x.st.total > 0 && x.st.pct < threshold)
                 .sort((a, b) => a.st.pct - b.st.pct);
+
+              memory.lastQueryResultIds = flagged.map(x => x.id);
+              memory.lastStudentIds = flagged.length ? [flagged[0].id] : memory.lastStudentIds;
+              memory.lastIntent = "low_attendance";
+              memory.lastClass = cls;
+              memory.lastBatchId = bat?.id || null;
+              memory.lastYearMonth = ctx.yearMonth;
 
               renderQueryResultCard({
                 title: `Low Attendance (<${threshold}%)`,
@@ -7263,8 +7849,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                   meta: `${x.st.p}P / ${x.st.a}A / ${x.st.l}L • Needs ${x.st.neededPresent} straight P`,
                   badge: `${x.st.pct}%`,
                   badgeCls: x.st.pct < 50 ? "bg-rose-500/20 text-rose-300 border-rose-400/35" : "bg-amber-500/20 text-amber-200 border-amber-400/35",
-                  waAction: true,
-                  waScenario: "low_attendance"
+                  waAction: true, waScenario: "low_attendance"
                 })),
                 emptyText: `Everyone tracked in ${cls || "All Classes"} has >= ${threshold}% attendance!`,
                 footerActions: flagged.length ? [{
@@ -7277,7 +7862,6 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
               continue;
             }
 
-            // 7b. Fee / Collection Query
             if (/\b(fee|fees|pending|baaki|baki|due|paid|partial|collection|jama)\b/i.test(lower)) {
               const scopeLabel = [cls || "All Classes", bat?.batch?.name].filter(Boolean).join(" • ");
               const entries = Object.entries(state.students)
@@ -7287,8 +7871,13 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
               const totalCol = entries.reduce((sum, x) => sum + x.fee.paidAmount, 0);
               const totalDue = entries.reduce((sum, x) => sum + x.fee.balanceDue, 0);
+              memory.lastClass = cls;
+              memory.lastBatchId = bat?.id || null;
+              memory.lastYearMonth = ctx.yearMonth;
 
               if (/\b(collection|total|summary)\b/i.test(lower) && !/\b(pending|kiski|baaki|due)\b/i.test(lower)) {
+                memory.lastQueryResultIds = entries.map(x => x.id);
+                memory.lastIntent = "collection";
                 renderQueryResultCard({
                   title: "Fee Collection Summary",
                   subtitle: `${scopeLabel} • ${getMonthLabel(ctx.yearMonth)}`,
@@ -7301,12 +7890,11 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                     badgeCls: x.fee.status === "Paid" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35"
                       : x.fee.status === "Partial" ? "bg-amber-500/20 text-amber-200 border-amber-400/35"
                       : "bg-rose-500/20 text-rose-300 border-rose-400/35",
-                    waAction: x.fee.balanceDue > 0,
-                    waScenario: "fee",
-                    receiptAction: true
+                    waAction: x.fee.balanceDue > 0, waScenario: "fee", receiptAction: true
                   })),
                   emptyText: "No students in this scope."
                 });
+                appendFollowUpChips([{ label: "UPI vs Cash breakdown", prompt: "UPI vs Cash breakdown" }, { label: "Class wise report", prompt: "Class wise report" }]);
                 traceTags.push("query_students(collection)");
               } else {
                 const wantPaidOnly = /\bpaid\b/i.test(lower) && !/\bpending|due|baaki\b/i.test(lower);
@@ -7314,8 +7902,11 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                 const filtered = entries.filter(x => {
                   if (wantPaidOnly) return x.fee.status === "Paid";
                   if (wantPartialOnly) return x.fee.status === "Partial";
-                  return x.fee.balanceDue > 0; // Pending + Partial with balance due
+                  return x.fee.balanceDue > 0;
                 });
+                memory.lastQueryResultIds = filtered.map(x => x.id);
+                memory.lastStudentIds = filtered.length ? [filtered[0].id] : memory.lastStudentIds;
+                memory.lastIntent = wantPaidOnly ? "paid_fees" : "pending_fees";
                 renderQueryResultCard({
                   title: wantPaidOnly ? "Paid Fees List" : wantPartialOnly ? "Partial Fees List" : "Pending & Due Fees",
                   subtitle: `${scopeLabel} • ${getMonthLabel(ctx.yearMonth, true)}`,
@@ -7330,9 +7921,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                     badgeCls: x.fee.status === "Paid" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/35"
                       : x.fee.status === "Partial" ? "bg-amber-500/20 text-amber-200 border-amber-400/35"
                       : "bg-rose-500/20 text-rose-300 border-rose-400/35",
-                    waAction: x.fee.balanceDue > 0,
-                    waScenario: "fee",
-                    receiptAction: true
+                    waAction: x.fee.balanceDue > 0, waScenario: "fee", receiptAction: true
                   })),
                   emptyText: `No ${wantPaidOnly ? "paid" : "pending"} fees in ${scopeLabel}.`,
                   footerActions: !wantPaidOnly && filtered.length ? [{
@@ -7346,6 +7935,11 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
                     }
                   }] : []
                 });
+                const fChips = [];
+                if (cls !== "Class 10") fChips.push({ label: "Aur Class 10 ka?", prompt: "aur Class 10 ka?" });
+                if (cls !== "Class 12") fChips.push({ label: "Aur Class 12 ka?", prompt: "aur Class 12 ka?" });
+                if (filtered.length) fChips.push({ label: "Unko WA draft karo", prompt: "Unko WhatsApp reminder draft karo" });
+                appendFollowUpChips(fChips);
                 traceTags.push(`query_students(fees:${cls || "all"})`);
               }
               handledAnything = true;
@@ -7353,7 +7947,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             }
           }
 
-          // 8. Fee Status Update (Tier 2 Approval)
+          // 8. Fee Status Update (Tier 2 Approval + pronoun resolution!)
           const feeInfo = AgentNLU.extractFeeEntities(clause);
           if (feeInfo.status && (/\bfee|fees|paid|jama|pending|partial\b/i.test(lower)) && !isQuestion) {
             const sm = AgentNLU.matchStudents(clause);
@@ -7363,6 +7957,10 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
               continue;
             }
             let targets = sm.matches.map(m => ({ id: m.id, s: m.student }));
+            if (!targets.length && pronounRes.ids.length) {
+              targets = pronounRes.ids.map(id => ({ id, s: state.students[id] })).filter(x => x.s);
+              if (targets.length) traceTags.push(`memory(${pronounRes.usedPronoun})`);
+            }
             if (!targets.length && cls) {
               targets = Object.entries(state.students)
                 .filter(([, s]) => (s.studentClass || "Class 10") === cls)
@@ -7374,23 +7972,16 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             if (targets.length) {
               const feeItems = targets.map(({ id, s }) => {
                 ctx.lastStudentIds = [id];
+                memory.lastStudentIds = [id];
                 matchedStudentNames.add(s.name);
                 const oldFee = normalizeFeeRecord(s.feeStatus?.[ctx.yearMonth], s.feeAmount);
-                const totalFee = feeInfo.status === "Partial"
-                  ? oldFee.totalFee
-                  : (feeInfo.amount || oldFee.totalFee);
-                const paidAmount = feeInfo.status === "Paid"
-                  ? totalFee
-                  : feeInfo.status === "Pending"
-                    ? 0
-                    : Math.min(totalFee, feeInfo.amount || Math.round(totalFee / 2));
+                const totalFee = feeInfo.status === "Partial" ? oldFee.totalFee : (feeInfo.amount || oldFee.totalFee);
+                const paidAmount = feeInfo.status === "Paid" ? totalFee
+                  : feeInfo.status === "Pending" ? 0
+                  : Math.min(totalFee, feeInfo.amount || Math.round(totalFee / 2));
                 return {
-                  studentId: id,
-                  name: s.name,
-                  oldFee,
-                  totalFee,
-                  newStatus: feeInfo.status,
-                  paidAmount,
+                  studentId: id, name: s.name, oldFee, totalFee,
+                  newStatus: feeInfo.status, paidAmount,
                   paymentMode: feeInfo.paymentMode || oldFee.paymentMode || "Cash"
                 };
               });
@@ -7401,7 +7992,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             }
           }
 
-          // 9. Attendance Batch Mark (Tier 2 Approval + Complement Logic)
+          // 9. Attendance Batch Mark (Tier 2 Approval + Complement + Pronoun resolution!)
           const attStatus = AgentNLU.extractAttendanceStatus(clause);
           if (attStatus !== null && !/\b(fee|fees)\b/i.test(lower)) {
             const isComplement = /\b(baaki|baki|rest|other|others|remaining)\b/i.test(lower);
@@ -7418,7 +8009,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
             if (!ctx.assignedAttendance[targetDay]) ctx.assignedAttendance[targetDay] = {};
             const targetBatchId = bat?.id || (state.attendanceBatchFilter !== "all" ? state.attendanceBatchFilter : null);
 
-            if (isComplement || (isAllScope && !AgentNLU.matchStudents(clause).matches.length)) {
+            if (isComplement || (isAllScope && !AgentNLU.matchStudents(clause).matches.length && !pronounRes.ids.length)) {
               const scopeClass = cls || ctx.activeClass || (state.attendanceClassFilter !== "all" ? state.attendanceClassFilter : null);
               let pool = Object.entries(state.students);
               if (scopeClass) pool = pool.filter(([, s]) => (s.studentClass || "Class 10") === scopeClass);
@@ -7441,16 +8032,20 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
               continue;
             }
 
-            // Explicit students named
             const sm = AgentNLU.matchStudents(clause);
             if (sm.ambiguous.length) {
               renderDisambiguationCard(text, sm.ambiguous[0]);
               handledAnything = true;
               continue;
             }
-            if (sm.matches.length) {
-              ctx.lastStudentIds = sm.matches.map(m => m.id);
-              const items = sm.matches.map(m => {
+            const explicitMatches = sm.matches.length
+              ? sm.matches
+              : pronounRes.ids.map(id => ({ id, student: state.students[id] })).filter(x => x.student);
+            if (explicitMatches.length) {
+              if (!sm.matches.length && pronounRes.usedPronoun) traceTags.push(`memory(${pronounRes.usedPronoun})`);
+              ctx.lastStudentIds = explicitMatches.map(m => m.id);
+              memory.lastStudentIds = [...ctx.lastStudentIds];
+              const items = explicitMatches.map(m => {
                 const oldVal = getAttendanceCellValue(m.id, targetDay, targetBatchId || "all", state.attendance, state.batchAttendance, m.student);
                 ctx.assignedAttendance[targetDay][m.id] = attStatus;
                 matchedStudentNames.add(m.student.name);
@@ -7519,14 +8114,15 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
         // Render unified Tier 2 Approval Card if any write actions were queued
         if (tier2Actions.length > 0) {
-          const totalChanges = tier2Actions.reduce((s, a) => s + a.items.length, 0);
-          const hasAtt = tier2Actions.some(a => a.type === "mark_attendance_batch");
-          const hasFee = tier2Actions.some(a => a.type === "update_fee_status");
-          const hasAdd = tier2Actions.some(a => a.type === "add_students_bulk");
-          const title = hasAtt && !hasFee && !hasAdd ? "Approve Attendance Plan"
-            : hasFee && !hasAtt && !hasAdd ? "Approve Fee Update"
-            : hasAdd && !hasAtt && !hasFee ? "Approve New Student(s)"
-            : "Approve Multi-Step Action Plan";
+          const totalChanges = tier2Actions.reduce((s, a) => s + (a.items ? a.items.length : 1), 0);
+          const types = new Set(tier2Actions.map(a => a.type));
+          const title = types.size > 1 ? "Approve Multi-Step Action Plan"
+            : types.has("mark_attendance_batch") ? "Approve Attendance Plan"
+            : types.has("update_fee_status") ? "Approve Fee Update"
+            : types.has("add_students_bulk") ? "Approve New Student(s)"
+            : types.has("toggle_holiday") ? "Approve Holiday Change"
+            : types.has("assign_batch") ? "Approve Batch Enrollment"
+            : "Approve Action Plan";
 
           renderApprovalCard({
             title,
@@ -7537,24 +8133,14 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
         }
 
         if (!handledAnything) {
-          appendMessageHTML(`
-            <div class="agent-msg-in glass-card rounded-[20px] p-3.5 space-y-2 text-xs text-slate-300">
-              <p class="font-bold text-white">Try asking in Hinglish, Hindi, or English:</p>
-              <ul class="space-y-1 text-[11px] text-sky-200/90 list-disc pl-4">
-                <li>"Aaj Aarav aur Kabir absent hain, baaki Class 10 present mark kar do"</li>
-                <li>"Diya Patel ki fee paid mark karo aur receipt kholo"</li>
-                <li>"Class 12 mein kiski fee pending hai?"</li>
-                <li>"Add student Aman Verma, Class 10, 9876501234, fee 1800"</li>
-                <li>"Daily Briefing" / "75% se kam attendance wale kaun hain?"</li>
-              </ul>
-            </div>`);
+          renderHelpCard();
         }
 
         const elapsed = performance.now() - t0;
         const matchSummary = matchedStudentNames.size
           ? `Matched ${matchedStudentNames.size} student${matchedStudentNames.size > 1 ? "s" : ""}`
           : (ctx.activeClass ? ctx.activeClass : "Local NLU");
-        setTrace(`Parsed ${clauses.length} step${clauses.length > 1 ? "s" : ""} • ${traceTags.join(" → ") || matchSummary}`, elapsed);
+        setTrace(`${tracePrefix}Parsed ${clauses.length} step${clauses.length > 1 ? "s" : ""} • ${traceTags.join(" → ") || matchSummary}`, elapsed);
       }
 
       function renderDisambiguationCard(originalText, ambiguity) {
@@ -7587,6 +8173,7 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
 
         document.getElementById("btn-agent-clear")?.addEventListener("click", () => {
           pendingPlans.clear();
+          resetMemory();
           const box = document.getElementById("agent-messages");
           if (box) box.innerHTML = "";
           document.getElementById("agent-trace-bar")?.classList.add("hidden");
@@ -7622,8 +8209,8 @@ Kabir Verma, Class 10, 9765432109, 1500"></textarea>
       }
 
       return {
-        init, open, close, processCommand, appendMessageHTML, renderWhatsAppDrafterCard,
-        _nlu: AgentNLU, _analyst: RegisterAnalyst, _drafter: WhatsAppDrafter
+        init, open, close, processCommand, appendMessageHTML, renderWhatsAppDrafterCard, resetMemory,
+        _nlu: AgentNLU, _analyst: RegisterAnalyst, _drafter: WhatsAppDrafter, _memory: memory
       };
     })();
 
